@@ -412,7 +412,7 @@ def test_bilingual_case_playbooks_integrity() -> None:
     link_re = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)\s]*)?\)")
     py_fence_re = re.compile(r"```python\s*\n(.*?)```", re.S)
 
-    disallowed_meta = ("拒绝凭空臆造", "零臆造", "抄作业", "作战卡", "外行", "真实翻车现场")
+    disallowed_meta = ("拒绝凭空臆造", "零臆造", "抄作业", "作战卡", "外行", "翻车")
     for root_doc in (REPO_ROOT / "README.md", REPO_ROOT / "README.zh-CN.md", cases_root / "README.md", cases_root / "zh" / "README.md"):
         doc_txt = root_doc.read_text(encoding="utf-8")
         for bad in disallowed_meta:
@@ -423,13 +423,17 @@ def test_bilingual_case_playbooks_integrity() -> None:
             txt = md_file.read_text(encoding="utf-8")
             for bad in disallowed_meta:
                 assert bad not in txt, f"Meta-slogan '{bad}' found in {md_file}"
+            assert "本书" not in txt, f"Book-prerequisite reference '本书' leaked in standalone case {md_file}"
             if lang == "en":
                 assert not re.search(r"[\u4e00-\u9fff]", txt), f"CJK character leaked in {md_file}"
-                assert "## 1. How the Failure Happens in Practice" in txt, (
+                en_word_count = len(re.findall(r"[A-Za-z0-9]+", txt))
+                assert en_word_count >= 1800, f"English case study too brief ({en_word_count} words): {md_file}"
+                assert "## 1. How the Failure Happens" in txt, (
                     f"Missing clear narrative Section 1 heading in {md_file}"
                 )
             else:
-                assert len(re.findall(r"[\u4e00-\u9fff]", txt)) >= 1500, f"Too short Chinese case study: {md_file}"
+                cjk_count = len(re.findall(r"[\u4e00-\u9fff]", txt))
+                assert cjk_count >= 3200, f"Chinese case study too brief ({cjk_count} CJK chars): {md_file}"
                 assert "## 一、问题是怎么发生的" in txt, (
                     f"Missing clear narrative Section 1 heading in {md_file}"
                 )

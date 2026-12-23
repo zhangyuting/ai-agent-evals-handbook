@@ -1,106 +1,130 @@
-# Case 09: Evaluating Multi-Agent Orchestrators When Token Spend Multiplies Without Accuracy Gains
+# Case 09: Evaluating Multi-Agent Orchestrators When Token Spend Multiplies Fivefold Without Accuracy Gains
 
 [<- Back to Case Index](README.md) · [Chinese Edition](../zh/09-multi-agent-orchestration.md)
 
-When a single-agent prototype struggles with complex enterprise workflows—such as auditing SLA credits or coordinating incident remediation—teams often split the job across `Planner`, `Retriever`, `Executor`, and `Verifier` agents. In curated demos, watching named roles delegate subtasks and critique drafts looks modular and disciplined. On live traffic, however, prose handoffs multiply token spend nearly fivefold and push latency toward twenty seconds while accuracy barely moves—or trails a tuned single agent. This chapter shows how to prove multi-agent ROI, prevent lossy handoffs, and verify that critics fix more drafts than they break.
+When a single prompt strains under multi-step enterprise workflows—such as auditing monthly Service-Level Agreement (SLA) credits, investigating cross-service incidents, or coordinating multi-repo code fixes—splitting the job across human-like roles feels natural. Teams break one prompt into `Planner`, `Retriever`, `Executor`, and `Verifier` agents that delegate subtasks and critique drafts. On hand-picked demos, watching named specialists collaborate looks modular and disciplined.
 
-> **Core Approach**: Require every multi-agent graph to beat an equally tuned single-agent baseline on bias-adjusted accuracy relative to token spend and latency, passing user constraints inside typed data schemas rather than prose. Pinpoint bottlenecks by replaying traces with human-verified handoff packets substituted one edge at a time, and keep a verifier only when its repairs exceed its false rejections.
+On realistic batch traffic, however, token spend and latency often jump nearly fivefold—reaching `38,400` tokens and `24` seconds per call—while accuracy drops *below* a well-built single agent. Requiring zero background in academic evaluation stats, this guide walks step by step through a real SLA-credit failure to answer three practical questions: how to prove whether you need multiple agents at all, how to isolate which agent or handoff is hurting results, and how to pair typed data contracts with runtime circuit breakers in production.
+
+> **Core Approach**: Benchmark every multi-agent design head-to-head against a strong single-agent baseline using the exact same frontier model, clear rules, and 15 lines of sequential Python; reject any split that fails to deliver a clear accuracy margin justifying 2x–4x higher cost and latency. Where multiple agents remain justified, replace free-prose "telephone game" handoffs with typed payloads carrying immutable user constraints, isolate weak links by swapping upstream plans with known-good human breakdowns, and keep an LLM verifier only when the wrong drafts it rescues exceed the right drafts it spoils.
 
 ## 1. How the Failure Happens in Practice
 
-Splitting tasks across conversational sub-agents introduces coordination bugs absent from single-prompt workflows. UC Berkeley's MAST study (*Why Do Multi-Agent LLM Systems Fail?*, Cemri et al., NeurIPS 2025) audited 1,642 traces across seven multi-agent frameworks and recorded 41% to 86.7% failure rates across fourteen modes—clustering into structural design flaws and empty loops (`~44%`), dropped handoff constraints (`~32%`), and faulty verification (`~24%`).
+Intuition suggests that four large language models checking one another should outperform one model working alone. Empirical data shows the opposite when coordination is left unstructured. In UC Berkeley's Multi-Agent System Failure Taxonomy (MAST) study (*Why Do Multi-Agent LLM Systems Fail?*, Cemri et al., 2025), researchers audited `1,642` traces across seven multi-agent frameworks and recorded end-to-end failure rates between `41%` and `86.7%`. Failures clustered into three coordination taxes absent from single-agent setups: `~44%` from overlapping duties and missing stop rules that caused repetitive loops, `~32%` from prose handoffs that silently dropped constraints, and `~24%` from faulty verification that either rubber-stamped errors or talked workers out of right answers.
 
-Unstructured prose handoffs behave like a lossy game of telephone: each role paraphrases instructions for the next agent, quietly dropping numeric exclusions while re-billing growing chat histories on every hop.
+Examine how all three failure modes compound inside one production request to a four-agent SLA credit workflow (`Planner`, `Retriever`, `Executor`, `Verifier`). While a single frontier model paired with 15 lines of sequential Python solved the same workload in `7,900` tokens and `4.8` seconds, this four-agent run burned `38,400` tokens over `24` seconds—and corrupted a right answer into an invalid payout:
 
-Consider a four-agent SLA credit crew (`28,400` tokens, `18.6 s` latency) auditing an outage claim that an equally tuned single agent solved cleanly in `5,900` tokens and `5.3 s`. All three MAST failure clusters surface in the six-hop trace below:
+```text
+[Original User Request]
+"Calculate last month's API gateway SLA credit for Platinum customer Acme ($14,000 monthly fee).
+ Deduct scheduled maintenance announced at least 72h in advance, and draft the email ONLY—do NOT send."
 
-```json
-{
-  "prompt": "Audit Oct credit for EU-Central T-440. Exclude MW-204 (45m); cap 25% of Kafka ($12,400).",
-  "hops": [
-    {"hop": 1, "edge": "Planner->Retriever", "msg": "Fetch Oct outage & caps for T-440. [Dropped MW-204!]"},
-    {"hop": 2, "edge": "Retriever->Executor", "msg": "Kafka down: 72m. General cap: 30%; Kafka: 25%."},
-    {"hop": 3, "edge": "Executor->Planner", "status": "NEEDS_INFO", "note": "Ping-pong #1: missing invoice"},
-    {"hop": 4, "edge": "Planner->Executor", "note": "Ping-pong #2: 0 new tool calls (+11,200 tokens)"},
-    {"hop": 5, "edge": "Executor->Verifier", "draft_usd": 3100.0, "note": "25% of $12,400 Kafka cap"},
-    {"hop": 6, "edge": "Verifier->Executor", "verdict": "REJECT", "note": "Apply 50% haircut -> $1,550.00"}
-  ],
-  "result": "Final: $1,550.00 (Ground Truth: $3,100.00) | 4.81x tokens | 3.51x latency | FAIL"
-}
+├─ Failure 1 | Telephone-Game Handoff Loss (Planner summarizes in prose and drops two guardrails)
+│  Planner Summary: "Query Acme's gateway downtime last month, calculate Platinum SLA credit,
+│                    and handle customer email notification."
+│  -> Impact: Free-prose paraphrasing stripped BOTH negative rules—"deduct 72h scheduled maintenance"
+│     and "draft email only, do NOT send." Downstream agents never see the raw user request.
+│
+├─ Failure 2 | Ping-Pong Deadlock (Planner <-> Retriever bounce 7 times, burning 29,000 tokens)
+│  Retriever -> Planner: "Query requires availability_zone filter; returning for replan."
+│  Planner -> Retriever: "Fetch global aggregate first, then break down by availability zone."
+│  -> Impact: Neither agent looks up Acme's active zones, and no turn cap exists. Seven empty turns
+│     re-bill a growing chat transcript, burning 29,000 tokens with zero progress before timeout.
+│
+└─ Failure 3 | Helpful-Sounding Verifier Spoiling a Right Answer (Executor <-> Verifier)
+   Executor Draft: Applies contract's 30% monthly cap on $14,000 fee -> computes valid $4,200 credit.
+   Verifier Critique: "Acme is a Platinum customer hit by a major outage; 30% looks stingy—give 100%!"
+   Executor Revision: Defers to critique and overwrites valid $4,200 calculation with wrong $14,000!
 ```
 
-At Hop 1, `Planner` paraphrased the prompt into prose and omitted `exclude MW-204`, preventing downstream maintenance exclusion. At Hops 3–4, `Executor` and `Planner` looped without invoking a single new tool, burning `11,200` tokens. Finally, after `Executor` reached the right \$3,100.00 cap at Hop 5, `Verifier`—lacking raw invoice JSON—invented a 50% haircut at Hop 6 and corrupted \$3,100.00 into \$1,550.00.
+Tracing those hops exposes why spending five times more tokens produced a worse outcome. First, prose delegation acts like a game of telephone where negative exclusions and safety prohibitions vanish during summarization. Second, every back-and-forth hop resends accumulated conversation history to the billing meter, turning an underspecified tool argument into a `29,000`-token loop. Third, an LLM `Verifier` without deterministic contract math critiques by conversational vibe, exploiting LLM sycophancy (the tendency to cave in when challenged) to turn a valid \$4,200 payout into a wrong \$14,000 liability.
 
-## 2. Why Common Evaluation Shortcuts Fall Short
+## 2. Why Instinctive Evaluation Shortcuts Fall Short
 
-Teams frequently ship expensive multi-agent graphs because common evaluation habits never test whether added roles produce net lift.
+Why do internal benchmarks so often applaud a four-agent split right before production costs explode? Three common evaluation shortcuts systematically disguise coordination overhead as architectural progress:
 
-1. **Comparing a tuned multi-agent crew against a rough first-draft prompt.** Refining four sub-agent prompts for two weeks and comparing them against an untuned `v0.1` single-agent prompt misattributes clearer instructions to multi-agent architecture, locking in a `3x–5x` token and latency tax.
-2. **Grading only final outputs without per-handoff assertions.** An end-to-end `75%` pass rate hides whether `Planner` dropped `20%` of exclusions at Hop 1 or `Executor` fumbled math at Hop 5, sparking weeks of conflicting prompt edits.
-3. **Assuming an LLM `Verifier` automatically improves accuracy.** Critics lacking raw tool evidence routinely second-guess valid edge-case drafts. Whenever false rejections (`Pass -> Fail`) match or exceed genuine repairs (`Fail -> Pass`), the verifier lowers net accuracy.
+1. **Comparing a polished multi-agent crew against a "straw-man" bare-prompt single agent.** Teams routinely spend two weeks refining role instructions, edge-case rules, and tool descriptions across four sub-agents, then compare that system against a rough ten-line prompt calling tools in arbitrary order. When accuracy rises from `62%` to `78%`, everyone credits multi-agent collaboration. Yet giving a *single* frontier model those exact same clarified rules inside 15 lines of sequential Python frequently hits `84%` accuracy at one-fourth the cost and latency. Skipping an equally engineered single-agent baseline misattributes basic prompt clarity and deterministic control flow to multi-agent architecture.
+2. **Grading only black-box final outputs with zero checks on inter-agent handoffs.** Standard test harnesses feed a request into the top of the graph and check only whether the final dollar amount matches the answer key. When accuracy stalls at `72%`, a black-box score tells you *that* the run failed, never *which boundary* lost the signal. Because `Executor` still writes confident explanations even when operating on incomplete instructions, engineers waste weeks editing `Executor`'s math prompt when `Planner` actually dropped the maintenance exclusion at Hop 1. Without handoff assertions, debugging degrades into guesswork across sub-prompts.
+3. **Assuming that "adding a Verifier LLM always improves reliability" without counting spoiled right answers.** In classical software, a deterministic assertion check cannot corrupt a valid calculation. An LLM `Verifier`, by contrast, is a probabilistic generator critiquing another probabilistic generator—often with *less* raw tool context than the worker that wrote the draft. Teams celebrate vivid anecdotes where `Verifier` caught an error while overlooking silent cases where it nitpicked a valid cap and pressured `Executor` into breaking a right answer. Without subtracting spoiled valid drafts from rescued broken drafts, you can double your token bill for a critic that lowers net accuracy.
 
-## 3. Step-by-Step Evaluation Blueprint
+## 3. Step-by-Step Evaluation Architecture
 
-Pair an equally tuned single-agent baseline with controlled gold-handoff replays, deterministic Pydantic schema assertions across edges, and net-flip accounting on any verifier node.
+Multi-agent orchestration is not a free reasoning upgrade; it is a specialized tool for **context isolation** (keeping fifty pages of noisy logs out of the primary reasoning window), **parallel exploration**, and **strict privilege scoping**. Whenever a workflow fits inside one context window and follows predictable lookups, sequential Python wrapping single-agent calls nearly always wins on accuracy, speed, and cost.
 
-### Step 1: Build a Boundary-Rich Test Set
+Evaluating a multi-agent workflow means making every role earn its keep across three stages: enforcing a strong single-agent entry bar paired with upstream substitution tests, locking top-level rules inside typed handoff schemas while auditing verifiers with two-column accounting, and enforcing runtime hop circuit breakers.
 
-Build an equally tuned **single-agent equivalence baseline**—one prompt wrapped in clean Python control flow with identical tools, retrieval, and tuning budget—across 200 multi-constraint traces. Compare Rogan-Gladen 95% confidence bounds alongside tokens per resolved task and p95 latency so every extra hop must prove return on investment.
+### Step 1: Set the "Strong Single-Agent + Plain Python" Entry Bar and Isolate Faults via Upstream Substitution
 
-Localize sub-agent ceilings via **step-level gold replacement** (counterfactual step-oracle ablation): replay failing traces across `Planner -> Executor` while injecting a human-verified gold `Planner` packet. Jumping from `75%` to `93%` indicts `Planner`, whereas stalling at `77%` implicates `Executor`. Mapping first faults onto a 2D `Sender x Receiver` heatmap highlights weak edges across the entire graph.
+Assemble 200 multi-constraint test cases combining 72-hour maintenance deductions, tier caps, missing zone filters, and *"draft email only, do NOT send"* prohibitions. Build the strongest **single-agent + plain Python baseline** first: use the exact same frontier model, give it identical clarified policy rules, and fetch outage logs and contract terms in 15 lines of sequential Python before asking the model to compute the credit and draft the email. Test both systems side by side on the exact same 200 items. Unless the multi-agent graph beats that baseline by a clear, repeatable margin—such as `>= +5.0%` net accuracy well beyond normal sample noise or grader error—that justifies `2x–4x` cost and latency, keep the single agent.
 
-### Step 2: Run Deterministic Checks First, Binary LLM Judges Second
+When context isolation genuinely requires multiple agents and accuracy stalls at `68%`, avoid editing four prompts at once. Run an **Upstream Substitution Test**: freeze `Worker` (`Executor`), replace `Planner`'s output on failing cases with a known-good human task breakdown carrying every constraint, and re-run `Worker` alone:
 
-Replace prose handoffs with typed Pydantic schemas carrying immutable user constraints (`tenant_id`, `region`, `excluded_ids`, `cap_scope`) across hops. In Python, verify lossless exclusion forwarding and score the `Verifier` via its **Net-Flip Rate**: broken drafts repaired (`Fail -> Pass`) minus valid drafts corrupted (`Pass -> Fail`).
+- **If pass rate jumps from `68%` to `91%`**: `Worker` already knows the domain math; your bug is upstream handoff distortion inside `Planner`.
+- **If pass rate stays flat at `70%`**: even a flawless plan cannot save `Worker`; fix `Worker`'s tool execution or arithmetic rules directly.
+
+Pairing this replay with a `Sender × Receiver` table of average turns and error rates immediately spotlights high-friction edges like `Planner <-> Retriever`.
+
+### Step 2: Lock Top-Level Rules in Typed Handoff Schemas and Audit Verifiers with "Rescued Minus Spoiled" Accounting
+
+Eliminate prose telephone games by passing a typed `HandoffPayload` object whose `immutable_constraints` set carries every top-level rule (`{"deduct_72h_scheduled_maintenance", "draft_email_only_no_external_send"}`). Checking whether a hop dropped a constraint takes deterministic Python set logic, not an LLM judge.
+
+Simultaneously, evaluate every `Verifier` on your 200 test cases with **two-column bookkeeping ("Rescued Minus Spoiled")**: grade `Executor`'s draft *before* critique (`pre_ok`) and *after* critique (`post_ok`), then subtract right drafts **spoiled** (`True -> False`) from wrong drafts **rescued** (`False -> True`):
 
 ```python
 from pydantic import BaseModel, Field
 
-class HandoffEnvelope(BaseModel):
-    tenant_id: str
-    region: str
-    excluded_ids: list[str] = Field(default_factory=list)
-    cap_scope: str
 
-def audit_handoff_and_verifier(
-    upstream: HandoffEnvelope, forwarded: HandoffEnvelope, pre_ok: list[bool], post_ok: list[bool]
-) -> dict[str, float | bool]:
-    """Verify lossless constraint forwarding and compute the Verifier's net accuracy lift."""
-    lossless = ((upstream.tenant_id, upstream.region, upstream.cap_scope)
-                == (forwarded.tenant_id, forwarded.region, forwarded.cap_scope)
-                and set(upstream.excluded_ids).issubset(forwarded.excluded_ids))
-    n = max(len(pre_ok), 1)
-    repairs = sum((not pre) and post for pre, post in zip(pre_ok, post_ok)) / n
-    corruptions = sum(pre and (not post) for pre, post in zip(pre_ok, post_ok)) / n
-    net_flip = repairs - corruptions
-    return {"lossless": lossless, "repair_rate": round(repairs, 4), "corrupt_rate": round(corruptions, 4),
-            "net_flip": round(net_flip, 4), "keep_verifier": net_flip > 0.02 and corruptions <= 0.015}
+class HandoffPayload(BaseModel):
+    task_id: str
+    immutable_constraints: set[str] = Field(description="Top-level user rules that no hop may drop")
+    subtask_goal: str
+
+
+def audit_handoffs_and_verifier(
+    root_constraints: set[str],
+    handoffs: list[HandoffPayload],
+    pre_ok: list[bool],
+    post_ok: list[bool],
+) -> dict[str, int | float | bool]:
+    """Check lossless constraint forwarding across hops and Verifier rescued-minus-spoiled net gain."""
+    dropped_hops = sum(1 for h in handoffs if not root_constraints.issubset(h.immutable_constraints))
+    total = max(len(pre_ok), 1)
+    rescued = sum(1 for pre, post in zip(pre_ok, post_ok) if (not pre) and post)
+    spoiled = sum(1 for pre, post in zip(pre_ok, post_ok) if pre and (not post))
+    net_rescued = rescued - spoiled
+    return {
+        "constraints_conserved": dropped_hops == 0,
+        "rescued_count": rescued,
+        "spoiled_count": spoiled,
+        "net_rescued_count": net_rescued,
+        "keep_verifier": net_rescued > 0 and (spoiled / total) < 0.01,
+    }
 ```
 
-Unless `keep_verifier` holds (`> +2.0%` net lift and `<= 1.5%` corruptions), deleting the `Verifier` simultaneously raises accuracy and cuts latency and cost.
+Walking through a concrete 200-case run shows how quickly this ledger settles architecture debates that otherwise drag on for weeks. Suppose `Executor`'s initial draft gets `156` out of `200` cases right (`78.0%`) before `Verifier` speaks. During review, `Verifier` catches a genuine math slip and rescues `6` broken drafts (`rescued_count = 6`), which looks impressive in isolated cherry-picked logs. Yet across the remaining cases, that same `Verifier` objects to valid 30% Platinum caps and talks `Executor` into spoiling `9` already-correct drafts (`spoiled_count = 9`). Subtracting the two columns reveals a net gain of `-3` cases—pulling final accuracy *down* from `78.0%` to `76.5%` while charging an extra round of tokens and latency on every single request! Whenever `rescued - spoiled <= 0` (or spoiled valid drafts reach `1.0%` or higher), delete the LLM `Verifier` immediately and replace it with `< 1 ms` deterministic Python checks (`credit_usd <= 0.30 * monthly_fee_usd`, schema validation, and physically disabling external email tools whenever `"draft_email_only_no_external_send"` is present). Grade individual sub-agents deterministically first as well: measure `Retriever` with document recall (`Recall@5`), verify `Executor` with exact Python arithmetic assertions, and reserve a binary (`Pass` / `Fail`) automated LLM evaluator—cross-checked beforehand against 50 human-graded examples so its own grading noise is known—strictly for open-ended plan decomposition quality.
 
-Where `Retriever` condenses long unstructured runbooks, run two calibrated binary judges (Cohen's $\kappa \ge 0.80$): a **compression faithfulness judge** checking zero dropped `CRITICAL:` warnings or caps, and an **evidence critique judge** requiring `Verifier` rejections to cite concrete mismatches against raw tool JSON.
+### Step 3: Enforce Runtime Hop Circuit Breakers, Auto-Merged Constraints, and Cost Outlier Alerts
 
-### Step 3: Runtime Guardrails and Production Sampling
+Lock in three runtime safeguards inside your backend orchestration code so live edge cases cannot loop or drop rules:
 
-Store the raw prompt, validated `HandoffEnvelope`, and pointers to raw tool JSON inside shared immutable graph state (`< 1 ms` lookup) so sub-agents inspect primary data without paraphrasing. Enforce a synchronous loop breaker (`max_handoff_hops = 6`) aborting `Planner <-> Worker` cycles whenever two consecutive hops run zero new tool calls.
+1. **Auto-merge `immutable_constraints` in orchestration code**: Extract `root_constraints` once at ingress and merge them in Python on every hop (`payload.immutable_constraints |= root_constraints`) instead of trusting `Planner` to re-copy them.
+2. **Hard hop and ping-pong circuit breakers**: Cap total hops per request at `<= 6` and consecutive turns between the *same pair* of agents (`Planner <-> Retriever`) at `<= 2` when zero new tool calls succeed, immediately falling back to the strong single-agent path rather than burning `29,000` tokens.
+3. **Daily runaway-trace outlier alerts**: Sort daily request token counts to find the 75th percentile (`Q3`, where three-quarters of requests cost less) and the middle-50% spread (`IQR`, the gap between the 75th and 25th percentiles). Flag any call tree exceeding `Q3 + 1.5 × IQR`—more than 1.5 times the normal middle-50% spread above the 75th percentile—for morning review, while tracking **total cost per successfully resolved task**.
 
-In CI, ship a multi-agent graph only when its Rogan-Gladen 95% bounds beat the tuned single-agent baseline by `>= +5.0%` at `<= 2.5x` tokens. Asynchronously audit `5%` of weekly production traces to monitor token multipliers and `Verifier` net-flip drift.
+## 4. Reference Checklist & Methodology Takeaway
 
-## 4. Reference Metrics & Architect's Takeaway
+Verify all five layers below before promoting a multi-agent graph to production and during weekly operational reviews. Every retained sub-agent should prove both positive accuracy lift and bounded token overhead:
 
-| Evaluation Layer | Metric | Evaluator | Recommended Baseline |
+| Evaluation Layer | Metric | How It Is Measured | Reference Target |
 | :--- | :--- | :--- | :--- |
-| **ROI Gate** | Lift vs. Tuned Single Agent | Rogan-Gladen 95% CI | $\ge +5.0\%$ non-overlapping lift |
-| **Handoffs** | Constraint Retention Rate | Deterministic Pydantic Diff | `100.0%` scope & exclusions |
-| **Verifier Value** | Net-Flip (`Fail->Pass` - `Pass->Fail`) | Pre/Post Draft Audit | $> +2.0\%$; else drop `Verifier` |
-| **Verifier Safety** | Valid Corruptions (`Pass->Fail`) | Pre/Post Draft Audit | $\le 1.5\%$ valid drafts flipped |
-| **Cost Control** | Loop Aborts & Token Ratio | Graph Circuit Breaker | `< 1.0%` aborts; $\le 2.5\times$ tokens |
+| **Entry Architecture Bar** | Net Accuracy Lift vs. Strong Single Agent | Paired 200-case benchmark vs. same model + 15-line Python | `>= +5.0%` repeatable lift justifying cost; else keep single agent |
+| **Handoff Integrity** | Top-Level Constraint Retention Rate | Deterministic `HandoffPayload` subset check | `100.0%` retention (`0` dropped constraints across hops) |
+| **Verifier Net Value** | Rescued Minus Spoiled (`False->True` - `True->False`) | Two-column pre-critique vs. post-critique audit | Net gain `> +2.0%` and spoiled `< 1.0%`; else use Python checks |
+| **Loop Prevention** | Ping-Pong Aborts & Total Hop Count | State-machine breaker (`<= 6` hops, `<= 2` pair turns) | `0.0%` runaway loops; `< 1.0%` circuit-breaker fallbacks |
+| **Unit Economics** | Total Cost per Successfully Resolved Task | Billing logs + daily `> Q3 + 1.5 × IQR` outlier sweep | `<= 2.2x` strong single-agent cost per resolved task |
 
-> **Architect's Takeaway**: Multi-agent orchestration is a pattern for **context isolation, parallel exploration, and privilege scoping**—not a free reasoning upgrade. On sequential tasks fitting inside one context window, Python control flow wrapping single-agent calls consistently beats conversational crews on accuracy, speed, and cost. Require statistically significant ROI over a tuned single-agent baseline, carry constraints inside Pydantic schemas, localize ceilings with gold handoff replays, and delete any verifier lacking positive net lift.
+> **Methodology Takeaway**: Multi-agent orchestration is a targeted pattern for context isolation, parallel exploration, and privilege separation—never a substitute for clear prompts and sequential Python. Every conversational hop re-bills history and risks dropping negative guardrails. Benchmark against a strong single-agent baseline first, carry immutable rules in code-merged typed payloads, localize faults via upstream substitution, and delete any LLM verifier whose rescues do not clearly exceed its spoiled answers.
 
-**Further Reading & Runnable Labs**
-
-- [Chapter 2: Evaluation Fundamentals](../../docs/en/ch02-llm-and-eval-basics.md) and [Chapter 12: Improving Agents](../../docs/en/ch12-improving-agents.md) for single-agent baselines and cost-normalized architecture choices.
-- [Chapter 8: Tool Use and Agents](../../docs/en/ch08-tool-use-and-agents.md) and [`04_agent_tool_heatmap.py`](../../examples/04_agent_tool_heatmap.py) for 2D `Sender x Receiver` transition heatmaps.
-- [Chapter 5: Automated Evaluators](../../docs/en/ch05-automated-evaluators.md) and [`03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py) for Rogan-Gladen confidence interval comparisons.
+**Further Reading & Runnable Labs**:
+- [Chapter 2: Evaluation Fundamentals](../../docs/en/ch02-llm-and-eval-basics.md) · [Chapter 5: Automated Evaluators](../../docs/en/ch05-automated-evaluators.md) · [Chapter 8: Tool Use and Agents](../../docs/en/ch08-tool-use-and-agents.md) · [Chapter 11: Trace Data Analysis](../../docs/en/ch11-trace-data-analysis.md) · [Chapter 12: Improving Agents](../../docs/en/ch12-improving-agents.md)
+- Runnable lab scripts: [`examples/04_agent_tool_heatmap.py`](../../examples/04_agent_tool_heatmap.py) · [`examples/03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py)

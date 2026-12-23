@@ -2,9 +2,9 @@
 
 **[English Case Studies (`case-studies/en/`)](en/README.md) | [中文实战案例集 (`case-studies/zh/`)](zh/README.md) | [Online Reader (Web)](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/)**
 
-Ten self-contained production case studies examining real-world AI agent workflows where quality issues are hardest to detect. Each case walks from a concrete business scenario and failure mechanism through common evaluation pitfalls to a practical three-layer evaluation design—complete with runnable Python 3.12 code and reference launch baselines.
+Ten standalone, zero-prerequisite production tutorials examining real-world AI agent workflows where quality defects hide behind normal HTTP `200 OK` responses. You do **not** need to read the 12-chapter book first: every case explains its concepts from first principles in plain language, walks through the analytical reasoning step by step, and provides runnable Python 3.12 evaluation code.
 
-精选十个在企业落地中最常遇到评估难题的真实业务场景。每篇案例从业务背景与故障机理出发，逐步剖析为什么常规测法会漏检、如何结合确定性代码与校准二元评委搭起可靠的评估防线，并附有可直接运行的 Python 3.12 参考实现与准入指标基线。
+十篇**完全独立、无需先读完十二章专著**的实战教程。每篇聚焦一类真实落地中最容易“暗中出错”的 Agent 场景，不冒未经解释的术语黑话，从故障成因、常见测法盲区一路讲到完整拆解思路与 Python 3.12 参考代码，读完一篇即可带走一套可迁移的评估方法论。
 
 ---
 

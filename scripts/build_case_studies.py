@@ -66,10 +66,10 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "写操作与风控",
         "short_en": "Customer Refund & Write-Action Agents",
         "short_zh": "客服售后与资金写操作 Agent",
-        "method_en": "Code Caps & Binary Judges",
-        "method_zh": "硬规则外移 + 二元评委",
+        "method_en": "Backend Caps & Pass/Fail Checks",
+        "method_zh": "后端锁上限 + 是/否检查",
         "summary_en": "Preventing social-engineered unauthorized payouts while keeping refusal and escalation empathetic.",
-        "summary_zh": "把退款资格与金额上限收归宿主代码强校验，同时用两把简单二元评委衡量沟通体验。",
+        "summary_zh": "把退款资格与金额上限收归普通后端代码强校验，同时用两道独立的“是/否”检查衡量沟通体验。",
     },
     {
         "num": "03",
@@ -592,11 +592,17 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
                 first_p.replace_with(new_p)
 
         bq_text = bq.get_text(" ", strip=True)
-        if any(k in bq_text for k in ("核心破局思路", "核心思路", "Core Approach", "30 秒", "30-Second")):
+        if any(
+            k in bq_text
+            for k in ("核心破局思路", "先抓核心思路", "核心思路", "Core Approach", "The Core Idea", "30 秒", "30-Second")
+        ):
             bq["class"] = list(bq.get("class") or []) + ["callout-roadmap"]
             parts = re.split(r"[：:]\s*", bq_text, maxsplit=1)
             core_thesis = parts[1].strip() if len(parts) > 1 else bq_text
-        elif any(k in bq_text for k in ("架构师小结", "Architect's Takeaway", "点睛", "Clincher")):
+        elif any(
+            k in bq_text
+            for k in ("架构师方法论小结", "方法论小结", "架构师小结", "Methodology Takeaway", "Architect's Takeaway", "点睛", "Clincher")
+        ):
             bq["class"] = list(bq.get("class") or []) + ["callout-insight"]
             parts = re.split(r"[：:]\s*", bq_text, maxsplit=1)
             clincher_text = parts[1].strip() if len(parts) > 1 else bq_text
@@ -1037,9 +1043,9 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
         else 'AI Agent <span style="display:inline-block">评估实战案例集</span>'
     )
     hero_sub = (
-        "Ten self-contained production scenarios examining how real-world AI agents fail silently, why naive metrics miss the defect, and how to combine deterministic checks with calibrated binary judges step by step."
+        "Ten self-contained production tutorials requiring zero prior reading of the 12-chapter book. Each case unpacks a real failure from first principles, explains every concept in plain language, and walks through the analytical reasoning and Python implementation step by step."
         if is_en
-        else "精选十个在企业落地中最常遇到评估难题的 Agent 场景。每篇案例从真实的线上故障切入，一步步讲清为什么常规测法会漏检、如何结合确定性代码与校准评委搭起评估防线，并附有可直接运行的 Python 参考实现。"
+        else "十篇完全独立、无需先读完整本专著的实战案例。每篇从真实业务故障切入，不甩晦涩黑话，把问题成因、拆解思路与评估方法一步步讲透——读完任意一篇，就能直接带走一套处理同类场景的方法论与可运行 Python 代码。"
     )
     hero_meta = (
         "By <strong>Yuting</strong> · v1.0 (December 2026) · Companion to the 12-Chapter Monograph (<em>AI Agent Evaluation Engineering</em>)"
