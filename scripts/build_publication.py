@@ -61,9 +61,11 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "title": "AI Agent 评估工程",
         "subtitle": "从误差分析、统计校准到生产级持续改进",
         "edition": "v1.0",
-        "cover_kicker_left": "ENGINEERING MONOGRAPH · AI AGENT 评估体系",
-        "cover_kicker_right": "FOUR PARTS · TWELVE CHAPTERS",
-        "cover_author_label": "作者",
+        "cover_kicker_left": "ENGINEERING MONOGRAPH",
+        "cover_kicker_right": "04 PARTS · 12 CHAPTERS",
+        "cover_eyebrow": "AI AGENT",
+        "cover_display_title": "评估工程",
+        "cover_author_label": "作者 · AUTHOR",
         "cover_author_name": "Yuting",
         "cover_version_label": "版本与日期",
         "cover_version_date": "v1.0 · 2026 年 12 月",
@@ -129,8 +131,10 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "title": "AI Agent Evaluation Engineering",
         "subtitle": "From Error Analysis and Statistical Calibration to Production Improvement",
         "edition": "v1.0",
-        "cover_kicker_left": "ENGINEERING MONOGRAPH · AI AGENT EVALS",
-        "cover_kicker_right": "FOUR PARTS · TWELVE CHAPTERS",
+        "cover_kicker_left": "ENGINEERING MONOGRAPH",
+        "cover_kicker_right": "04 PARTS · 12 CHAPTERS",
+        "cover_eyebrow": "AI AGENT",
+        "cover_display_title": "Evaluation<br>Engineering",
         "cover_author_label": "AUTHOR",
         "cover_author_name": "Yuting",
         "cover_version_label": "VERSION & DATE",
@@ -286,129 +290,140 @@ REF_FOOTER_PREFIXES = (
 
 
 def get_cover_artwork_svg(lang: str = "zh") -> str:
-    """Original Swiss technical monograph geometric artwork: Error Matrix + 95% CI Launch Gate."""
+    """High-contrast architectural cover centerpiece: Error Matrix -> Calibrated 95% CI Launch Gate."""
     aria = (
-        "Evaluation matrix and statistical confidence interval launch gate geometric diagram"
+        "High-contrast error transition matrix and calibrated 95 percent confidence interval launch gate"
         if lang == "en"
-        else "评估误差矩阵与统计置信区间门禁几何主图"
+        else "高对比度状态转移误差矩阵与统计校准置信下界门禁几何主图"
     )
-    lbl_left = "STATE TRANSITION MATRIX" if lang == "en" else "状态转移与误差定位矩阵"
-    lbl_right = "CALIBRATED 95% CI LAUNCH GATE" if lang == "en" else "统计校准与 95% 置信下界门禁"
-    lbl_gate = "SLA GATE"
-    lbl_stage = "ANALYZE  →  MEASURE  →  IMPROVE"
+    lbl_gate = "95% CI GATE"
+    lbl_stage = "ANALYZE   →   MEASURE   →   IMPROVE"
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264" role="img" aria-label="{aria}">
-  <!-- Subtle architectural framing backdrop -->
-  <rect x="0" y="0" width="600" height="264" rx="6" fill="#f8fafb" stroke="#e2e8f0" stroke-width="1"/>
-  <!-- Fine blueprint baseline hairlines -->
-  <line x1="24" y1="40" x2="576" y2="40" stroke="#e2e8f0" stroke-width="0.9"/>
-  <line x1="24" y1="224" x2="576" y2="224" stroke="#e2e8f0" stroke-width="0.9"/>
-  <line x1="258" y1="48" x2="258" y2="216" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3,4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" role="img" aria-label="{aria}">
+  <defs>
+    <linearGradient id="cov-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2f40" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#071a24" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="cov-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="cov-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="cov-glow" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
 
-  <!-- Section micro-headers -->
-  <text x="24" y="27" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#475569">{lbl_left}</text>
-  <text x="282" y="27" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#475569">{lbl_right}</text>
+  <!-- Subtle dark translucent architectural frame -->
+  <rect x="0" y="0" width="600" height="284" rx="12" fill="url(#cov-panel)" stroke="#21536b" stroke-width="1.6"/>
+  <line x1="24" y1="242" x2="576" y2="242" stroke="#1e4b60" stroke-width="1.2"/>
 
-  <!-- LEFT PANEL: 4x4 State-Transition / Error Analysis Intensity Matrix -->
+  <!-- LEFT PANEL: Bold 4x4 State-Transition / Error Matrix (Big Solid Architectural Tiles) -->
   <!-- Row 0 -->
-  <rect x="28"  y="56" width="38" height="32" rx="3" fill="#ffffff" stroke="#d8e2e8" stroke-width="1"/>
-  <rect x="74"  y="56" width="38" height="32" rx="3" fill="#d9f0f0" stroke="#99d1d1" stroke-width="1"/>
-  <rect x="120" y="56" width="38" height="32" rx="3" fill="#ffffff" stroke="#d8e2e8" stroke-width="1"/>
-  <rect x="166" y="56" width="38" height="32" rx="3" fill="#eef6f7" stroke="#cde2e5" stroke-width="1"/>
-  <!-- Row 1 (Hotspot cell at col 2) -->
-  <rect x="28"  y="96" width="38" height="32" rx="3" fill="#eef6f7" stroke="#cde2e5" stroke-width="1"/>
-  <rect x="74"  y="96" width="38" height="32" rx="3" fill="#ffffff" stroke="#d8e2e8" stroke-width="1"/>
-  <rect x="120" y="96" width="38" height="32" rx="3" fill="#0f3d4c" stroke="#0f3d4c" stroke-width="1.2"/>
-  <rect x="166" y="96" width="38" height="32" rx="3" fill="#b3e0e0" stroke="#7cc4c4" stroke-width="1"/>
-  <!-- Row 2 (Secondary hotspot at col 3) -->
-  <rect x="28"  y="136" width="38" height="32" rx="3" fill="#ffffff" stroke="#d8e2e8" stroke-width="1"/>
-  <rect x="74"  y="136" width="38" height="32" rx="3" fill="#008b8b" stroke="#007373" stroke-width="1"/>
-  <rect x="120" y="136" width="38" height="32" rx="3" fill="#eef6f7" stroke="#cde2e5" stroke-width="1"/>
-  <rect x="166" y="136" width="38" height="32" rx="3" fill="#fff5f0" stroke="#c2410c" stroke-width="1.5"/>
+  <rect x="24"  y="26" width="42" height="42" rx="6" fill="#103245" stroke="#1f526a" stroke-width="1.3"/>
+  <rect x="76"  y="26" width="42" height="42" rx="6" fill="#0d6e73" stroke="#14b8a6" stroke-width="1.3"/>
+  <rect x="128" y="26" width="42" height="42" rx="6" fill="#103245" stroke="#1f526a" stroke-width="1.3"/>
+  <rect x="180" y="26" width="42" height="42" rx="6" fill="#0c4c57" stroke="#197882" stroke-width="1.3"/>
+
+  <!-- Row 1 (Bright Teal calibration anchor at col 2) -->
+  <rect x="24"  y="78" width="42" height="42" rx="6" fill="#0c4c57" stroke="#197882" stroke-width="1.3"/>
+  <rect x="76"  y="78" width="42" height="42" rx="6" fill="#103245" stroke="#1f526a" stroke-width="1.3"/>
+  <rect x="128" y="78" width="42" height="42" rx="6" fill="#14b8a6" stroke="#5eead4" stroke-width="1.8"/>
+  <rect x="180" y="78" width="42" height="42" rx="6" fill="#0d6e73" stroke="#14b8a6" stroke-width="1.3"/>
+
+  <!-- Row 2 (Hero Signal Amber Hotspot at col 3) -->
+  <rect x="24"  y="130" width="42" height="42" rx="6" fill="#103245" stroke="#1f526a" stroke-width="1.3"/>
+  <rect x="76"  y="130" width="42" height="42" rx="6" fill="#2dd4bf" stroke="#99f6e4" stroke-width="1.8"/>
+  <rect x="128" y="130" width="42" height="42" rx="6" fill="#0c4c57" stroke="#197882" stroke-width="1.3"/>
+  <rect x="180" y="130" width="42" height="42" rx="6" fill="url(#cov-amber)" stroke="#fde68a" stroke-width="2.2" filter="url(#cov-glow)"/>
+
   <!-- Row 3 -->
-  <rect x="28"  y="176" width="38" height="32" rx="3" fill="#d9f0f0" stroke="#99d1d1" stroke-width="1"/>
-  <rect x="74"  y="176" width="38" height="32" rx="3" fill="#ffffff" stroke="#d8e2e8" stroke-width="1"/>
-  <rect x="120" y="176" width="38" height="32" rx="3" fill="#008b8b" fill-opacity="0.72" stroke="#008b8b" stroke-width="1"/>
-  <rect x="166" y="176" width="38" height="32" rx="3" fill="#ffffff" stroke="#d8e2e8" stroke-width="1"/>
+  <rect x="24"  y="182" width="42" height="42" rx="6" fill="#0d6e73" stroke="#14b8a6" stroke-width="1.3"/>
+  <rect x="76"  y="182" width="42" height="42" rx="6" fill="#103245" stroke="#1f526a" stroke-width="1.3"/>
+  <rect x="128" y="182" width="42" height="42" rx="6" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+  <rect x="180" y="182" width="42" height="42" rx="6" fill="#103245" stroke="#1f526a" stroke-width="1.3"/>
 
-  <!-- Precision accent dots inside key cells -->
-  <circle cx="139" cy="112" r="3.5" fill="#ffffff"/>
-  <circle cx="185" cy="152" r="3.5" fill="#c2410c"/>
-  <circle cx="93"  cy="152" r="3"   fill="#ffffff"/>
+  <!-- Crisp geometric indicator pips inside primary tiles -->
+  <circle cx="149" cy="99"  r="6.2" fill="#061923"/>
+  <circle cx="97"  cy="151" r="6.2" fill="#061923"/>
+  <circle cx="201" cy="151" r="7.4" fill="#061923"/>
+  <circle cx="201" cy="151" r="3.0" fill="#fde68a"/>
 
-  <!-- Matrix axis guides -->
-  <line x1="216" y1="62" x2="216" y2="202" stroke="#94a3b8" stroke-width="0.9"/>
-  <rect x="223" y="96"  width="14" height="32" rx="2" fill="#0f3d4c"/>
-  <rect x="223" y="136" width="14" height="32" rx="2" fill="#008b8b"/>
-  <rect x="223" y="176" width="14" height="32" rx="2" fill="#99d1d1"/>
-  <rect x="223" y="56"  width="14" height="32" rx="2" fill="#d9f0f0"/>
+  <!-- CENTER BRIDGE: Signal Transfer Axis -->
+  <line x1="244" y1="26" x2="244" y2="224" stroke="#1e4b60" stroke-width="1.4" stroke-dasharray="4,5"/>
+  <rect x="228" y="149" width="34" height="4" rx="2" fill="#f59e0b"/>
+  <polygon points="271,151 258,143.5 258,158.5" fill="#f59e0b"/>
 
-  <!-- RIGHT PANEL: Rogan-Gladen Calibrated 95% CI Whisker Plot & Launch Gate -->
-  <!-- Subtle vertical gridlines -->
-  <line x1="304" y1="54" x2="304" y2="206" stroke="#e2e8f0" stroke-width="0.9"/>
-  <line x1="364" y1="54" x2="364" y2="206" stroke="#e2e8f0" stroke-width="0.9"/>
-  <line x1="484" y1="54" x2="484" y2="206" stroke="#e2e8f0" stroke-width="0.9"/>
-  <line x1="544" y1="54" x2="544" y2="206" stroke="#e2e8f0" stroke-width="0.9"/>
+  <!-- RIGHT PANEL: Bold Calibrated 95% CI Convergence Bars & Vertical Launch Gate -->
+  <!-- Architectural vertical measurement grid -->
+  <line x1="312" y1="26" x2="312" y2="218" stroke="#163c4f" stroke-width="1.2"/>
+  <line x1="370" y1="26" x2="370" y2="218" stroke="#163c4f" stroke-width="1.2"/>
+  <line x1="486" y1="26" x2="486" y2="218" stroke="#163c4f" stroke-width="1.2"/>
+  <line x1="544" y1="26" x2="544" y2="218" stroke="#163c4f" stroke-width="1.2"/>
 
-  <!-- Vertical dashed SLA Launch Gate threshold -->
-  <line x1="424" y1="50" x2="424" y2="208" stroke="#0f3d4c" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <rect x="394" y="209" width="60" height="13" rx="2" fill="#0f3d4c"/>
-  <text x="424" y="218.5" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="600" letter-spacing="0.6" fill="#ffffff">{lbl_gate}</text>
+  <!-- Prominent Vertical SLA Launch Gate Line -->
+  <line x1="428" y1="22" x2="428" y2="212" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6,5" opacity="0.9"/>
+  <polygon points="428,13 435,21 428,29 421,21" fill="#f59e0b"/>
+  <rect x="382" y="212" width="92" height="21" rx="4" fill="#ffffff"/>
+  <text x="428" y="226" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="800" letter-spacing="0.8" fill="#071822">{lbl_gate}</text>
 
-  <!-- Whisker 1: Baseline (Blocked, crosses gate) -->
-  <text x="282" y="79" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#64748b">v0.1</text>
-  <line x1="322" y1="76" x2="444" y2="76" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>
-  <line x1="322" y1="70" x2="322" y2="82" stroke="#c2410c" stroke-width="1.6"/>
-  <line x1="444" y1="70" x2="444" y2="82" stroke="#c2410c" stroke-width="1.6"/>
-  <circle cx="386" cy="76" r="5" fill="#ffffff" stroke="#c2410c" stroke-width="2.2"/>
+  <!-- Bar 1 (v0.1 Blocked: Vibrant Signal Amber crossing left of gate — rendered as rect so gradient never drops!) -->
+  <rect x="290" y="49" width="160" height="9" rx="4.5" fill="url(#cov-amber)"/>
+  <rect x="288" y="40" width="3.2" height="27" rx="1.6" fill="#fbbf24"/>
+  <rect x="448" y="40" width="3.2" height="27" rx="1.6" fill="#fbbf24"/>
+  <circle cx="372" cy="53.5" r="9.5" fill="#071822" stroke="#fbbf24" stroke-width="3.8"/>
 
-  <!-- Whisker 2: Rubric Split & Prompt Fix (Clears gate) -->
-  <text x="282" y="117" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#64748b">v0.2</text>
-  <line x1="436" y1="114" x2="520" y2="114" stroke="#008b8b" stroke-width="2.2" stroke-linecap="round"/>
-  <line x1="436" y1="108" x2="436" y2="120" stroke="#008b8b" stroke-width="1.6"/>
-  <line x1="520" y1="108" x2="520" y2="120" stroke="#008b8b" stroke-width="1.6"/>
-  <circle cx="480" cy="114" r="5" fill="#008b8b"/>
+  <!-- Bar 2 (v0.2 Calibrating: Luminous Teal clearing gate) -->
+  <rect x="442" y="96" width="102" height="9" rx="4.5" fill="#0d9488"/>
+  <rect x="440" y="87" width="3.2" height="27" rx="1.6" fill="#2dd4bf"/>
+  <rect x="542" y="87" width="3.2" height="27" rx="1.6" fill="#2dd4bf"/>
+  <circle cx="493" cy="100.5" r="9.5" fill="#14b8a6" stroke="#ccfbf1" stroke-width="2.6"/>
 
-  <!-- Whisker 3: RAG & Tool Isolation (Tight CI, high pass rate) -->
-  <text x="282" y="155" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#64748b">v0.3</text>
-  <line x1="466" y1="152" x2="538" y2="152" stroke="#008b8b" stroke-width="2.2" stroke-linecap="round"/>
-  <line x1="466" y1="146" x2="466" y2="158" stroke="#008b8b" stroke-width="1.6"/>
-  <line x1="538" y1="146" x2="538" y2="158" stroke="#008b8b" stroke-width="1.6"/>
-  <circle cx="504" cy="152" r="5" fill="#008b8b"/>
+  <!-- Bar 3 (v0.3 Hardened: High-Luminance Mint-Cyan) -->
+  <rect x="468" y="143" width="90" height="9" rx="4.5" fill="url(#cov-teal)"/>
+  <rect x="466" y="134" width="3.2" height="27" rx="1.6" fill="#5eead4"/>
+  <rect x="556" y="134" width="3.2" height="27" rx="1.6" fill="#5eead4"/>
+  <circle cx="513" cy="147.5" r="9.5" fill="#2dd4bf" stroke="#ffffff" stroke-width="2.6"/>
 
-  <!-- Whisker 4: Calibrated Production Cascade (High precision & tight bound) -->
-  <text x="282" y="193" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="#0f3d4c">v1.0</text>
-  <line x1="494" y1="190" x2="562" y2="190" stroke="#0f3d4c" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="494" y1="184" x2="494" y2="196" stroke="#0f3d4c" stroke-width="1.8"/>
-  <line x1="562" y1="184" x2="562" y2="196" stroke="#0f3d4c" stroke-width="1.8"/>
-  <circle cx="530" cy="190" r="5.5" fill="#0f3d4c"/>
-  <circle cx="530" cy="190" r="2" fill="#ffffff"/>
+  <!-- Bar 4 (v1.0 Production Cascade: Pure White Tight CI Beacon) -->
+  <rect x="498" y="189" width="76" height="9.5" rx="4.75" fill="#ffffff" filter="url(#cov-glow)"/>
+  <rect x="496" y="180" width="3.4" height="27.5" rx="1.7" fill="#ffffff"/>
+  <rect x="572" y="180" width="3.4" height="27.5" rx="1.7" fill="#ffffff"/>
+  <circle cx="536" cy="193.75" r="10.2" fill="#2dd4bf" stroke="#ffffff" stroke-width="3.4"/>
 
-  <!-- Bottom architectural workflow caption -->
-  <text x="24" y="247" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="1.4" fill="#007777">{lbl_stage}</text>
-  <text x="576" y="247" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#64748b">κ · ROGAN-GLADEN · NDCG@k · LOGPROBS CASCADE</text>
+  <!-- Bottom Crisp Discipline Strip -->
+  <text x="24" y="268" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" letter-spacing="2" fill="#5eead4">{lbl_stage}</text>
+  <text x="576" y="268" text-anchor="end" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#94a3b8">κ · ROGAN-GLADEN · CASCADE</text>
 </svg>
 """.strip()
 
 
 def get_hub_brand_mark_svg() -> str:
-    """Compact geometric Matrix + CI-Gate brand mark matching the cover identity."""
+    """High-contrast Midnight Petrol architectural brand mark matching the redesigned cover."""
     return """
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Evaluation Engineering architectural mark">
-  <rect x="4" y="4" width="88" height="88" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-  <rect x="4" y="4" width="12" height="88" rx="6" fill="#0f3d4c"/>
-  <rect x="14" y="4" width="4" height="88" fill="#008b8b"/>
-  <!-- 3x3 micro matrix -->
-  <rect x="27" y="18" width="14" height="14" rx="2.5" fill="#d9f0f0"/>
-  <rect x="45" y="18" width="14" height="14" rx="2.5" fill="#008b8b"/>
-  <rect x="63" y="18" width="14" height="14" rx="2.5" fill="#eef6f7" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="27" y="36" width="14" height="14" rx="2.5" fill="#eef6f7" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="45" y="36" width="14" height="14" rx="2.5" fill="#0f3d4c"/>
-  <rect x="63" y="36" width="14" height="14" rx="2.5" fill="#fff5f0" stroke="#c2410c" stroke-width="1.5"/>
-  <!-- Confidence interval gate bar -->
-  <line x1="56" y1="60" x2="56" y2="82" stroke="#0f3d4c" stroke-width="1.6" stroke-dasharray="3,2"/>
-  <line x1="29" y1="71" x2="77" y2="71" stroke="#008b8b" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="64" cy="71" r="4.5" fill="#0f3d4c"/>
+  <rect x="4" y="4" width="88" height="88" rx="16" fill="#071822" stroke="#1e4b60" stroke-width="2"/>
+  <rect x="4" y="4" width="60" height="7" rx="3" fill="#14b8a6"/>
+  <rect x="64" y="4" width="28" height="7" rx="3" fill="#f59e0b"/>
+  <!-- 3x2 bold geometric calibration matrix -->
+  <rect x="18" y="22" width="16" height="16" rx="3" fill="#0d6e73"/>
+  <rect x="40" y="22" width="16" height="16" rx="3" fill="#2dd4bf"/>
+  <rect x="62" y="22" width="16" height="16" rx="3" fill="#103245" stroke="#1e4d63" stroke-width="1.5"/>
+  <rect x="18" y="44" width="16" height="16" rx="3" fill="#103245" stroke="#1e4d63" stroke-width="1.5"/>
+  <rect x="40" y="44" width="16" height="16" rx="3" fill="#14b8a6"/>
+  <rect x="62" y="44" width="16" height="16" rx="3" fill="#f59e0b"/>
+  <!-- Bold white calibrated CI bar & vertical gate -->
+  <line x1="54" y1="67" x2="54" y2="85" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,2" opacity="0.85"/>
+  <line x1="18" y1="76" x2="78" y2="76" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="64" cy="76" r="5.5" fill="#ffffff" stroke="#071822" stroke-width="2"/>
 </svg>
 """.strip()
 
@@ -416,13 +431,16 @@ def get_hub_brand_mark_svg() -> str:
 FAVICON_DATA_URI = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Crect width='64' height='64' rx='12' fill='%230f3d4c'/%3E"
-    "%3Crect x='12' y='12' width='14' height='14' rx='2' fill='%23008b8b'/%3E"
-    "%3Crect x='30' y='12' width='22' height='14' rx='2' fill='%23ffffff' fill-opacity='0.9'/%3E"
-    "%3Crect x='12' y='30' width='22' height='10' rx='2' fill='%23ffffff' fill-opacity='0.35'/%3E"
-    "%3Crect x='38' y='30' width='14' height='10' rx='2' fill='%23f97316'/%3E"
-    "%3Cline x1='12' y1='50' x2='52' y2='50' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/%3E"
-    "%3Ccircle cx='39' cy='50' r='5' fill='%23ffffff'/%3E"
+    "%3Crect width='64' height='64' rx='12' fill='%23071822'/%3E"
+    "%3Crect x='0' y='0' width='44' height='6' fill='%2314b8a6'/%3E"
+    "%3Crect x='44' y='0' width='20' height='6' fill='%23f59e0b'/%3E"
+    "%3Crect x='11' y='15' width='13' height='13' rx='2.5' fill='%2314b8a6'/%3E"
+    "%3Crect x='27' y='15' width='13' height='13' rx='2.5' fill='%232dd4bf'/%3E"
+    "%3Crect x='43' y='15' width='10' height='13' rx='2.5' fill='%2312374a'/%3E"
+    "%3Crect x='11' y='31' width='29' height='10' rx='2.5' fill='%2312374a'/%3E"
+    "%3Crect x='43' y='31' width='10' height='10' rx='2.5' fill='%23f59e0b'/%3E"
+    "%3Cline x1='11' y1='51' x2='53' y2='51' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E"
+    "%3Ccircle cx='40' cy='51' r='5' fill='%232dd4bf' stroke='%23ffffff' stroke-width='2'/%3E"
     "%3C/svg%3E"
 )
 
@@ -983,34 +1001,39 @@ def build_print_book_html(
 </head>
 <body>
   <section class="book-cover" aria-label="{cover_aria}">
-    <div class="cover-spine" aria-hidden="true"></div>
-    <div class="cover-canvas">
+    <div class="cover-top-bar" aria-hidden="true">
+      <div class="cover-top-bar-teal"></div>
+      <div class="cover-top-bar-amber"></div>
+    </div>
+    <div class="cover-hero-field">
       <div>
         <div class="cover-top-kicker">
           <span>{html.escape(cfg['cover_kicker_left'])}</span>
           <span class="cover-kicker-tag">{html.escape(cfg['cover_kicker_right'])}</span>
         </div>
         <div class="cover-title-group">
-          <h1 class="cover-main-title">{html.escape(cfg['title'])}</h1>
+          <div class="cover-eyebrow">{html.escape(cfg['cover_eyebrow'])}</div>
+          <h1 class="cover-main-title">{cfg['cover_display_title']}</h1>
+          <div class="cover-title-rule" aria-hidden="true"></div>
           <p class="cover-subtitle">{html.escape(cfg['subtitle'])}</p>
         </div>
       </div>
       <div class="cover-artwork">
         {artwork_svg}
       </div>
-      <div class="cover-footer">
-        <div class="cover-meta-row">
-          <div class="cover-meta-col">
-            <span class="cover-meta-label">{html.escape(cfg['cover_author_label'])}</span>
-            <p class="cover-author-name">{html.escape(cfg['cover_author_name'])}</p>
-          </div>
-          <div class="cover-meta-col cover-meta-col-right">
-            <span class="cover-meta-label">{html.escape(cfg['cover_version_label'])}</span>
-            <p class="cover-version-date">{html.escape(cfg['cover_version_date'])}</p>
-          </div>
+    </div>
+    <div class="cover-footer-band">
+      <div class="cover-meta-row">
+        <div class="cover-meta-col">
+          <span class="cover-meta-label">{html.escape(cfg['cover_author_label'])}</span>
+          <p class="cover-author-name">{html.escape(cfg['cover_author_name'])}</p>
         </div>
-        <p class="cover-attribution">{cfg['cover_attribution']}</p>
+        <div class="cover-meta-col cover-meta-col-right">
+          <span class="cover-meta-label">{html.escape(cfg['cover_version_label'])}</span>
+          <p class="cover-version-date">{html.escape(cfg['cover_version_date'])}</p>
+        </div>
       </div>
+      <p class="cover-attribution">{cfg['cover_attribution']}</p>
     </div>
   </section>
 
@@ -1626,7 +1649,7 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
           <p class="hub-card-desc">
             Four parts and twelve chapters written in idiomatic engineering English: the Three Gulfs diagnostic framework, trace open &amp; axial coding, multi-annotator agreement, Rogan-Gladen calibrated judges, RAG &amp; multi-step tool heatmaps, sub-millisecond guardrails, and calibrated model cascades.
           </p>
-          <div class="hub-card-specs">138 pp A4 PDF (1.3 MB) · EPUB 3.0 (306 KB) · 18 SVGs · 3 Live Simulators</div>
+          <div class="hub-card-specs">138 pp A4 PDF (1.4 MB) · EPUB 3.0 (1.5 MB) · 18 SVGs · 3 Live Simulators</div>
         </div>
         <div class="hub-actions">
           <a class="btn-chrome btn-chrome-primary" href="en/index.html">Read Online (Interactive)</a>
@@ -1643,7 +1666,7 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
           <p class="hub-card-desc">
             面向一线 AI Agent 开发者与架构师的四部分十二章完整方法论：涵盖三大鸿沟故障分诊、完整轨迹首错编码、评分准则拆分与一致性校准、Rogan-Gladen 置信区间门禁、RAG 与多步工具转移热力图、毫秒级护栏及离线校准模型级联。
           </p>
-          <div class="hub-card-specs">122 页 A4 PDF (3.5 MB) · EPUB 3.0 (315 KB) · 18 幅矢量图 · 3 组交互实验台</div>
+          <div class="hub-card-specs">122 页 A4 PDF (3.6 MB) · EPUB 3.0 (1.5 MB) · 18 幅矢量图 · 3 组交互实验台</div>
         </div>
         <div class="hub-actions">
           <a class="btn-chrome btn-chrome-primary" href="zh/index.html">在线阅读（含交互实验台）</a>

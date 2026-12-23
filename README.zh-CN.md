@@ -27,8 +27,8 @@
 >
 > | 阅读形态 | 简体中文版（`v1.0`） | English Edition (`v1.0`) | 适用场景 |
 > | :--- | :--- | :--- | :--- |
-> | **印刷级图书（PDF）** | [GitHub 在线预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载 PDF**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *（122 页 · 3.5 MB）* | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.3 MB)* | iPad / GoodNotes 批注精读、离线收藏、A4 打印 |
-> | **电子书（EPUB 3.0）** | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *（315 KB）* | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(306 KB)* | Apple Books、Kindle、Calibre、微信读书 |
+> | **印刷级图书（PDF）** | [GitHub 在线预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载 PDF**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *（122 页 · 3.6 MB）* | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.4 MB)* | iPad / GoodNotes 批注精读、离线收藏、A4 打印 |
+> | **电子书（EPUB 3.0）** | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *（1.5 MB · EPUBCheck 校验通过）* | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(1.5 MB · EPUBCheck verified)* | Apple Books、Kindle、Calibre、微信读书 |
 > | **交互式网页（HTML）** | [**在线交互阅读（中文版）**](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/) · [阅读指南](site/README.md) | [**Read Live Online (EN)**](https://zhangyuting.github.io/ai-agent-evals-handbook/en/) · [Setup Guide](site/README.md) | 第 5/8/12 章实时交互模拟器、暗色模式、折叠目录 |
 > | **GitHub 直接阅读** | [在线浏览中文全书 12 章（Markdown）](docs/zh/README.md) | [Browse All 12 Chapters (Markdown)](docs/en/README.md) | 免下载即开即读，原生渲染数学公式与矢量插图 |
 > | **配套 Python 实验** | [OpsPilot 六组离线实验（免密钥 2 秒复现）](examples/README.md) | [OpsPilot 6-Lab Suite (`< 2s`, zero API keys)](examples/README.md) | 亲手验证 Kappa、Rogan-Gladen 门禁、热力图与级联降本 |

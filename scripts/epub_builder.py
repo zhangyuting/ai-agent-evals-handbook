@@ -14,9 +14,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import html
 import html.entities
+import os
 from pathlib import Path
 import re
+import shutil
+import struct
+import subprocess
 from typing import Any
+import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -408,6 +413,29 @@ nav#toc li.chapter-group > a {
   color: #008b8b;
   color: var(--accent);
 }
+
+body#cover {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: transparent;
+}
+
+#cover-image {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+#cover-image svg {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 """
 
 XML_SAFE_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
@@ -475,23 +503,36 @@ def html_fragment_to_xhtml_body(fragment_html: str) -> tuple[str, bool]:
     return inner, has_math
 
 
+def _png_dimensions(png_bytes: bytes) -> tuple[int, int]:
+    """Read pixel (width, height) from a PNG IHDR chunk, falling back to A4 proportions."""
+    if len(png_bytes) >= 24 and png_bytes[:8] == b"\x89PNG\r\n\x1a\n" and png_bytes[12:16] == b"IHDR":
+        w, h = struct.unpack(">II", png_bytes[16:24])
+        if w > 0 and h > 0:
+            return int(w), int(h)
+    return 1588, 2246
+
+
 def wrap_xhtml_document(
     title: str,
     body_inner: str,
     body_type: str = "bodymatter",
     css_href: str = "../styles/stylesheet.css",
     xml_lang: str = "zh-CN",
+    body_id: str | None = None,
 ) -> bytes:
     """Wrap XHTML body content in a full EPUB 3 XHTML5 document and validate XML well-formedness."""
+    body_attrs = [f'epub:type="{html.escape(body_type)}"']
+    if body_id:
+        body_attrs.insert(0, f'id="{html.escape(body_id)}"')
     doc = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="{html.escape(xml_lang)}" xml:lang="{html.escape(xml_lang)}">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="{html.escape(xml_lang)}" xml:lang="{html.escape(xml_lang)}" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <title>{html.escape(title)}</title>
   <link rel="stylesheet" type="text/css" href="{html.escape(css_href)}" />
 </head>
-<body epub:type="{html.escape(body_type)}">
+<body {' '.join(body_attrs)}>
 {body_inner}
 </body>
 </html>
@@ -499,6 +540,91 @@ def wrap_xhtml_document(
     raw_bytes = doc.encode("utf-8")
     ET.fromstring(raw_bytes)
     return raw_bytes
+
+
+def validate_epub_archive(epub_path: Path, run_epubcheck: bool = True) -> dict[str, Any]:
+    """Strictly validate EPUB 3.0 ZIP structure, container rootfile, UUID, XML, and W3C EPUBCheck."""
+    with zipfile.ZipFile(epub_path, "r") as zf:
+        infos = zf.infolist()
+        if not infos:
+            raise RuntimeError(f"EPUB archive is empty: {epub_path}")
+
+        first = infos[0]
+        if first.filename != "mimetype":
+            raise RuntimeError(f"EPUB first ZIP entry must be 'mimetype', got '{first.filename}'")
+        if first.compress_type != zipfile.ZIP_STORED:
+            raise RuntimeError("EPUB 'mimetype' entry must be stored uncompressed (ZIP_STORED)")
+        if first.extra:
+            raise RuntimeError("EPUB 'mimetype' entry must not contain ZIP extra field data")
+        if zf.read("mimetype") != b"application/epub+zip":
+            raise RuntimeError("EPUB 'mimetype' content must be exact ASCII 'application/epub+zip'")
+
+        names = set(zf.namelist())
+        if "META-INF/container.xml" not in names:
+            raise RuntimeError("Missing META-INF/container.xml")
+        container_root = ET.fromstring(zf.read("META-INF/container.xml"))
+        ns_c = {"c": "urn:oasis:names:tc:opendocument:xmlns:container"}
+        rootfiles = container_root.findall(".//c:rootfile", ns_c)
+        opf_path = None
+        for rf in rootfiles:
+            if rf.attrib.get("media-type") == "application/oebps-package+xml":
+                opf_path = rf.attrib.get("full-path")
+                break
+        if not opf_path or opf_path not in names:
+            raise RuntimeError(
+                "META-INF/container.xml must declare a rootfile with media-type='application/oebps-package+xml' "
+                f"pointing to an existing OPF file (found: {opf_path})"
+            )
+
+        opf_root = ET.fromstring(zf.read(opf_path))
+        ns_opf = {
+            "opf": "http://www.idpf.org/2007/opf",
+            "dc": "http://purl.org/dc/elements/1.1/",
+        }
+        uid_el = opf_root.find(".//dc:identifier", ns_opf)
+        if uid_el is None or not uid_el.text:
+            raise RuntimeError("Missing dc:identifier in OPF metadata")
+        uid_val = uid_el.text.strip()
+        if uid_val.startswith("urn:uuid:"):
+            uuid.UUID(uid_val[len("urn:uuid:"):])
+
+        opf_dir = str(Path(opf_path).parent)
+        manifest_ids: set[str] = set()
+        for item in opf_root.findall(".//opf:manifest/opf:item", ns_opf):
+            item_id = item.attrib["id"]
+            href = item.attrib["href"]
+            manifest_ids.add(item_id)
+            rel_zip_path = f"{opf_dir}/{href}" if opf_dir and opf_dir != "." else href
+            if rel_zip_path not in names:
+                raise RuntimeError(f"Manifest item '{item_id}' missing from archive: {rel_zip_path}")
+
+        for itemref in opf_root.findall(".//opf:spine/opf:itemref", ns_opf):
+            idref = itemref.attrib["idref"]
+            if idref not in manifest_ids:
+                raise RuntimeError(f"Spine itemref '{idref}' not declared in manifest")
+
+        for name in names:
+            if name.endswith((".xhtml", ".xml", ".opf", ".ncx", ".svg")):
+                ET.fromstring(zf.read(name))
+
+    epubcheck_status = "skipped"
+    if run_epubcheck:
+        jar_env = os.environ.get("EPUBCHECK_JAR", "").strip()
+        cmd: list[str] | None = None
+        if jar_env and Path(jar_env).is_file():
+            cmd = ["java", "-jar", jar_env, str(epub_path)]
+        elif shutil.which("epubcheck"):
+            cmd = ["epubcheck", str(epub_path)]
+
+        if cmd is not None:
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            combined = (proc.stdout + "\n" + proc.stderr).strip()
+            has_warnings = bool(re.search(r"\b(FATAL|ERROR|WARNING)\(", combined))
+            if proc.returncode != 0 or has_warnings:
+                raise RuntimeError(f"EPUBCheck failed for {epub_path}:\n{combined}")
+            epubcheck_status = "passed (0 fatals / 0 errors / 0 warnings)"
+
+    return {"valid": True, "opf_path": opf_path, "epubcheck": epubcheck_status}
 
 
 def build_epub3(
@@ -510,11 +636,20 @@ def build_epub3(
 ) -> dict[str, Any]:
     """Assemble and validate bilingual EPUB 3.0 output."""
     epub_path.parent.mkdir(parents=True, exist_ok=True)
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    zip_ts = (now_dt.year, now_dt.month, now_dt.day, now_dt.hour, now_dt.minute, now_dt.second)
     is_en = lang == "en"
     xml_lang = "en" if is_en else "zh-CN"
 
-    book_uid = "urn:uuid:opspilot-ai-agent-evals-en-ed1" if is_en else "urn:uuid:opspilot-ai-agent-evals-zh-ed1"
+    # Valid RFC 4122 deterministic UUIDv5 per language edition (required by W3C EPUBCheck OPF-085)
+    uid_seed = (
+        "https://github.com/zhangyuting/ai-agent-evals-handbook#en-v1.0"
+        if is_en
+        else "https://github.com/zhangyuting/ai-agent-evals-handbook#zh-CN-v1.0"
+    )
+    book_uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, uid_seed)}"
+
     full_doc_title = (
         "AI Agent Evaluation Engineering: From Error Analysis and Statistical Calibration to Production Improvement"
         if is_en
@@ -533,21 +668,28 @@ def build_epub3(
 
     xhtml_files: list[dict[str, Any]] = []
 
-    # 1. Cover XHTML
-    cover_body = """
-<div style="text-align:center;margin:0;padding:0;">
-  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="100%" height="100%" viewBox="0 0 1200 1697" preserveAspectRatio="xMidYMid meet">
-    <image width="1200" height="1697" xlink:href="../media/cover.png" />
+    # 1. Cover XHTML (pixel-exact viewBox matching cover.png IHDR dimensions for full-bleed Apple Books display)
+    cover_w, cover_h = _png_dimensions(cover_png_bytes)
+    cover_body = f"""
+<div id="cover-image">
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="100%" height="100%" viewBox="0 0 {cover_w} {cover_h}" preserveAspectRatio="xMidYMid meet">
+    <image width="{cover_w}" height="{cover_h}" xlink:href="../media/cover.png" />
   </svg>
 </div>
 """.strip()
-    cover_bytes = wrap_xhtml_document(lbl_cover, cover_body, body_type="cover", xml_lang=xml_lang)
+    cover_bytes = wrap_xhtml_document(
+        lbl_cover,
+        cover_body,
+        body_type="cover",
+        xml_lang=xml_lang,
+        body_id="cover",
+    )
     xhtml_files.append({"id": "cover_xhtml", "href": "text/cover.xhtml", "bytes": cover_bytes, "props": ["svg"]})
 
     # 2. Title Page XHTML
     if is_en:
         tp_body = """
-<section style="text-align:center;margin-top:3.2em;">
+<section epub:type="titlepage" style="text-align:center;margin-top:3.2em;">
   <p style="color:#008b8b;font-size:0.8em;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.8em;">ENGINEERING MONOGRAPH · v1.0</p>
   <h1 style="border-bottom:none;color:#0f172a;font-size:1.9em;margin-bottom:0.35em;">AI Agent Evaluation Engineering</h1>
   <p style="color:#57606a;font-size:1.04em;margin-bottom:2em;">From Error Analysis and Statistical Calibration to Production Improvement</p>
@@ -559,7 +701,7 @@ def build_epub3(
 """.strip()
     else:
         tp_body = """
-<section style="text-align:center;margin-top:3.2em;">
+<section epub:type="titlepage" style="text-align:center;margin-top:3.2em;">
   <p style="color:#008b8b;font-size:0.8em;letter-spacing:0.14em;margin-bottom:0.8em;">工程专著 · AI AGENT 评估体系 · v1.0</p>
   <h1 style="border-bottom:none;color:#0f172a;font-size:2em;margin-bottom:0.3em;">AI Agent 评估工程</h1>
   <p style="color:#57606a;font-size:1.06em;margin-bottom:2em;">从误差分析、统计校准到生产级持续改进</p>
@@ -718,7 +860,7 @@ def build_epub3(
     text_manifest_items = []
     spine_items = [
         '<itemref idref="cover_xhtml" />',
-        '<itemref idref="title_page_xhtml" />',
+        '<itemref idref="title_page_xhtml" linear="yes" />',
         '<itemref idref="nav" />',
     ]
     for xf in xhtml_files:
@@ -730,15 +872,26 @@ def build_epub3(
             spine_items.append(f'<itemref idref="{xf["id"]}" />')
 
     opf_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<package version="3.0" xmlns="http://www.idpf.org/2007/opf" xml:lang="{html.escape(xml_lang)}" unique-identifier="book-id">
+<package version="3.0" xmlns="http://www.idpf.org/2007/opf" xml:lang="{html.escape(xml_lang)}" unique-identifier="book-id" prefix="ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="book-id">{html.escape(book_uid)}</dc:identifier>
-    <dc:title>{html.escape(full_doc_title)}</dc:title>
+    <dc:title id="book-title">{html.escape(full_doc_title)}</dc:title>
+    <dc:date>{now_iso}</dc:date>
     <dc:language>{html.escape(xml_lang)}</dc:language>
-    <dc:creator>{html.escape(creator_name)}</dc:creator>
+    <dc:creator id="book-creator">{html.escape(creator_name)}</dc:creator>
+    <meta refines="#book-creator" property="role" scheme="marc:relators">aut</meta>
     <dc:description>{html.escape(book_desc)}</dc:description>
+    <dc:rights>MIT License — Copyright (c) 2026 Yuting</dc:rights>
     <meta name="cover" content="cover_img" />
     <meta property="dcterms:modified">{now_iso}</meta>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessModeSufficient">textual</meta>
+    <meta property="schema:accessibilityFeature">alternativeText</meta>
+    <meta property="schema:accessibilityFeature">MathML</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityFeature">structuralNavigation</meta>
+    <meta property="schema:accessibilityFeature">tableOfContents</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
   </metadata>
   <manifest>
     <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
@@ -754,36 +907,55 @@ def build_epub3(
 """.encode("utf-8")
     ET.fromstring(opf_xml)
 
+    # CRITICAL: rootfile media-type MUST be `application/oebps-package+xml` (EPUB OCF spec / Apple Books)
     container_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
   <rootfiles>
-    <rootfile full-path="EPUB/content.opf" media-type="application/epub+zip" />
+    <rootfile full-path="EPUB/content.opf" media-type="application/oebps-package+xml" />
   </rootfiles>
 </container>
 """
     ET.fromstring(container_xml)
 
-    # 7. Write EPUB 3.0 ZIP archive with uncompressed `mimetype` as exact first entry
-    with zipfile.ZipFile(epub_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        mi = zipfile.ZipInfo("mimetype")
-        mi.compress_type = zipfile.ZIP_STORED
-        zf.writestr(mi, b"application/epub+zip")
+    ibooks_display_options_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+<display_options>
+  <platform name="*">
+    <option name="specified-fonts">true</option>
+  </platform>
+</display_options>
+"""
+    ET.fromstring(ibooks_display_options_xml)
 
-        zf.writestr("META-INF/container.xml", container_xml)
-        zf.writestr("EPUB/content.opf", opf_xml)
-        zf.writestr("EPUB/nav.xhtml", nav_bytes)
-        zf.writestr("EPUB/toc.ncx", ncx_xml)
-        zf.writestr("EPUB/styles/stylesheet.css", EPUB_STYLESHEET.encode("utf-8"))
-        zf.writestr("EPUB/media/cover.png", cover_png_bytes)
+    def _make_info(arcname: str, compressed: bool = True) -> zipfile.ZipInfo:
+        zi = zipfile.ZipInfo(arcname, date_time=zip_ts)
+        zi.compress_type = zipfile.ZIP_DEFLATED if compressed else zipfile.ZIP_STORED
+        zi.create_system = 3
+        zi.external_attr = 0o644 << 16
+        return zi
+
+    # 7. Write EPUB 3.0 ZIP archive with uncompressed `mimetype` as exact first entry (zero extra field)
+    with zipfile.ZipFile(epub_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(_make_info("mimetype", compressed=False), b"application/epub+zip")
+        zf.writestr(_make_info("META-INF/container.xml"), container_xml)
+        zf.writestr(_make_info("META-INF/com.apple.ibooks.display-options.xml"), ibooks_display_options_xml)
+        zf.writestr(_make_info("EPUB/content.opf"), opf_xml)
+        zf.writestr(_make_info("EPUB/nav.xhtml"), nav_bytes)
+        zf.writestr(_make_info("EPUB/toc.ncx"), ncx_xml)
+        zf.writestr(_make_info("EPUB/styles/stylesheet.css"), EPUB_STYLESHEET.encode("utf-8"))
+        zf.writestr(_make_info("EPUB/media/cover.png"), cover_png_bytes)
 
         for svg_file in svg_files:
-            zf.writestr(f"EPUB/media/{svg_file.name}", svg_file.read_bytes())
+            zf.writestr(_make_info(f"EPUB/media/{svg_file.name}"), svg_file.read_bytes())
 
         for xf in xhtml_files:
-            zf.writestr(f"EPUB/{xf['href']}", xf["bytes"])
+            zf.writestr(_make_info(f"EPUB/{xf['href']}"), xf["bytes"])
+
+    val = validate_epub_archive(epub_path, run_epubcheck=True)
 
     return {
         "xhtml_count": len(xhtml_files) + 1,  # + nav.xhtml
         "svg_count": len(svg_files),
         "size_kb": round(epub_path.stat().st_size / 1024.0, 1),
+        "epubcheck": val["epubcheck"],
     }
+

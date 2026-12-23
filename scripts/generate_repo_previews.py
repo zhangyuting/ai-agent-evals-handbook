@@ -117,7 +117,7 @@ def generate_previews() -> None:
   }}
   .top-band {{
     position: absolute; top: 0; left: 0; right: 0; height: 10px;
-    background: linear-gradient(90deg, #16325c 0%, #008b8b 65%, #16325c 100%);
+    background: linear-gradient(90deg, #0d9488 0%, #14b8a6 72%, #f59e0b 72%, #fbbf24 100%);
   }}
   .wrap {{
     display: grid; grid-template-columns: 1.25fr 0.95fr;

@@ -157,109 +157,167 @@ strong {
   color: #111827;
 }
 
-/* ── 3. Page 1: Original Swiss Technical Monograph Cover ────────────────── */
+/* ── 3. Page 1: High-Contrast Architectural Monograph Cover ──────────────── */
 
 .book-cover {
   page: cover;
   width: 210mm;
   height: 297mm;
-  background-color: #ffffff;
+  background-color: #071822;
   position: relative;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
   break-after: page;
 }
 
-.cover-spine {
-  width: 11.5mm;
-  height: 100%;
-  background-color: #0f3d4c;
-  border-right: 2.2mm solid #008b8b;
+.cover-top-bar {
+  width: 100%;
+  height: 5.5mm;
+  display: flex;
   flex-shrink: 0;
 }
 
-.cover-canvas {
+.cover-top-bar-teal {
+  flex: 0 0 72%;
+  background: linear-gradient(90deg, #0d9488 0%, #14b8a6 65%, #2dd4bf 100%);
+}
+
+.cover-top-bar-amber {
   flex: 1;
-  height: 100%;
-  padding: 24mm 22mm 22mm 20mm;
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+}
+
+.cover-hero-field {
+  flex: 1;
+  position: relative;
+  padding: 15mm 19mm 14mm 19mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: stretch;
-  text-align: left;
-  background-color: #ffffff;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(20, 184, 166, 0.17) 0%, rgba(20, 184, 166, 0) 54%),
+    radial-gradient(circle at 20% 78%, rgba(245, 158, 11, 0.10) 0%, rgba(245, 158, 11, 0) 46%),
+    linear-gradient(168deg, #06141d 0%, #0a2230 52%, #0e2f40 100%);
+  background-size: 100% 100%;
+  overflow: hidden;
+}
+
+.cover-hero-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.045) 1px, transparent 1px);
+  background-size: 14mm 14mm;
+  pointer-events: none;
 }
 
 .cover-top-kicker {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6mm;
   padding-bottom: 4.5mm;
-  border-bottom: 0.9pt solid #cbd5e1;
+  border-bottom: 1pt solid rgba(94, 234, 212, 0.24);
   font-family: var(--font-mono);
-  font-size: 7.8pt;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 9.2pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #007777;
+  color: #5eead4;
 }
 
 .cover-kicker-tag {
-  color: #64748b;
-  font-weight: 500;
+  color: #94a3b8;
+  font-weight: 600;
 }
 
 .cover-title-group {
-  margin-top: 12mm;
+  position: relative;
+  z-index: 1;
+  margin-top: 13mm;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
+.cover-eyebrow {
+  font-family: "Inter Display", "Inter", "Liberation Sans", sans-serif;
+  font-size: 36pt;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #2dd4bf;
+  margin: 0 0 3.5mm 0;
+}
+
+html[lang="en"] .cover-eyebrow {
+  font-size: 29pt;
+  letter-spacing: 0.1em;
+  margin-bottom: 3.5mm;
+}
+
 .cover-main-title {
-  font-family: var(--font-serif);
-  font-size: 33pt;
+  font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+  font-size: 82pt;
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: 0.02em;
-  color: #0f172a;
-  margin: 0 0 6mm 0;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  margin: 0 0 8mm 0;
 }
 
 html[lang="en"] .cover-main-title {
-  font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-size: 31pt;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
-  max-width: 152mm;
+  font-family: "Inter Display", "Inter", "Liberation Sans", sans-serif;
+  font-size: 58pt;
+  font-weight: 900;
+  line-height: 1.01;
+  letter-spacing: -0.028em;
+  margin: 0 0 8mm 0;
+}
+
+.cover-title-rule {
+  width: 52mm;
+  height: 2.6mm;
+  border-radius: 1.3mm;
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+  margin: 0 0 7mm 0;
 }
 
 .cover-subtitle {
   font-family: var(--font-sans);
-  font-size: 13pt;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #475569;
-  letter-spacing: 0.03em;
+  font-size: 17.5pt;
+  font-weight: 500;
+  line-height: 1.46;
+  color: #dce8ee;
+  letter-spacing: 0.04em;
   margin: 0;
-  max-width: 146mm;
+  max-width: 168mm;
 }
 
 html[lang="en"] .cover-subtitle {
   font-family: "Inter", "Liberation Sans", sans-serif;
-  font-size: 12.2pt;
-  line-height: 1.48;
-  letter-spacing: 0.005em;
-  max-width: 142mm;
+  font-size: 16pt;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  max-width: 132mm;
+  text-wrap: balance;
 }
 
 .cover-artwork {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  margin: 10mm 0 8mm 0;
-  padding: 6mm 0;
+  margin: 6mm 0 1mm 0;
+  padding: 0;
 }
 
 .cover-artwork svg {
@@ -268,12 +326,15 @@ html[lang="en"] .cover-subtitle {
   display: block;
 }
 
-.cover-footer {
-  border-top: 0.9pt solid #cbd5e1;
-  padding-top: 6.5mm;
+.cover-footer-band {
+  width: 100%;
+  background-color: #f4f7f8;
+  border-top: 2.2mm solid #14b8a6;
+  padding: 9mm 19mm 10mm 19mm;
   display: flex;
   flex-direction: column;
-  gap: 5.5mm;
+  gap: 5.2mm;
+  flex-shrink: 0;
 }
 
 .cover-meta-row {
@@ -286,7 +347,7 @@ html[lang="en"] .cover-subtitle {
 .cover-meta-col {
   display: flex;
   flex-direction: column;
-  gap: 1.8mm;
+  gap: 1.6mm;
 }
 
 .cover-meta-col-right {
@@ -296,39 +357,41 @@ html[lang="en"] .cover-subtitle {
 
 .cover-meta-label {
   font-family: var(--font-mono);
-  font-size: 7.4pt;
-  font-weight: 600;
+  font-size: 8.4pt;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #475569;
   line-height: 1.2;
 }
 
 .cover-author-name {
-  font-family: var(--font-serif);
-  font-size: 15pt;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: 0.02em;
-  line-height: 1.25;
+  font-family: "Inter Display", "Inter", var(--font-sans);
+  font-size: 24pt;
+  font-weight: 800;
+  color: #071822;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
   margin: 0;
 }
 
 .cover-version-date {
   font-family: var(--font-mono);
-  font-size: 11.5pt;
-  font-weight: 600;
-  color: #0f3d4c;
-  letter-spacing: 0.03em;
-  line-height: 1.6;
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: #0b5c66;
+  letter-spacing: 0.02em;
+  line-height: 1.65;
   margin: 0;
 }
 
 .cover-attribution {
   font-family: var(--font-sans);
-  font-size: 8.6pt;
-  line-height: 1.5;
-  color: #64748b;
+  font-size: 8.8pt;
+  line-height: 1.45;
+  color: #475569;
+  border-top: 0.8pt solid #cbd5e1;
+  padding-top: 4mm;
   margin: 0;
 }
 

@@ -6,10 +6,10 @@ This directory holds the compiled, print-ready **PDF** and native **EPUB 3.0** e
 
 | Edition | Format | Size & Length | Preview on GitHub | Direct Download (`?raw=1`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **English (`v1.0` · Dec 2026)** | **Print Book PDF (A4)** | 138 pages · ~1.3 MB | [Open PDF Viewer](en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) | [**Download English PDF**](en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) |
-| **English (`v1.0` · Dec 2026)** | **Native EPUB 3.0** | 16 XHTML + 18 SVGs · ~306 KB | — | [**Download English EPUB**](en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) |
-| **简体中文（`v1.0` · 2026.12）** | **印刷级 PDF（A4）** | 122 页 · ~3.5 MB | [GitHub 在线预览](zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) | [**直接下载中文 PDF**](zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) |
-| **简体中文（`v1.0` · 2026.12）** | **原生 EPUB 3.0** | 16 节 XHTML + 18 矢量图 · ~315 KB | — | [**直接下载中文 EPUB**](zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) |
+| **English (`v1.0` · Dec 2026)** | **Print Book PDF (A4)** | 138 pages · ~1.4 MB | [Open PDF Viewer](en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) | [**Download English PDF**](en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) |
+| **English (`v1.0` · Dec 2026)** | **Native EPUB 3.0** | 16 XHTML + 18 SVGs · ~1.5 MB (EPUBCheck 0 errors) | — | [**Download English EPUB**](en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) |
+| **简体中文（`v1.0` · 2026.12）** | **印刷级 PDF（A4）** | 122 页 · ~3.6 MB | [GitHub 在线预览](zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) | [**直接下载中文 PDF**](zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) |
+| **简体中文（`v1.0` · 2026.12）** | **原生 EPUB 3.0** | 16 节 XHTML + 18 矢量图 · ~1.5 MB（EPUBCheck 零错误） | — | [**直接下载中文 EPUB**](zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) |
 
 > **Tip**: Clicking a plain `.epub` file on GitHub shows a binary placeholder screen. Use the **Direct Download** links above (or download from the repository's **Releases** sidebar) to save the `.epub` file immediately.
 

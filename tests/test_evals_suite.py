@@ -387,4 +387,25 @@ def test_github_publish_packaging_and_pages_staging(tmp_path: Path) -> None:
     assert (staged / "llms.txt").is_file()
 
 
+def test_bilingual_epub3_compliance_and_epubcheck() -> None:
+    import zipfile
+
+    scripts_dir = REPO_ROOT / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    import epub_builder  # noqa: E402
+
+    for lang in ("zh", "en"):
+        epub_path = REPO_ROOT / "dist" / lang / f"AI_Agent_Evaluation_Architect_Handbook_{lang}.epub"
+        assert epub_path.is_file() and epub_path.stat().st_size > 100_000
+        res = epub_builder.validate_epub_archive(epub_path, run_epubcheck=True)
+        assert res["valid"] is True
+        with zipfile.ZipFile(epub_path, "r") as zf:
+            names = set(zf.namelist())
+            assert "META-INF/com.apple.ibooks.display-options.xml" in names
+            container_text = zf.read("META-INF/container.xml").decode("utf-8")
+            assert 'media-type="application/oebps-package+xml"' in container_text
+
+
+
 
