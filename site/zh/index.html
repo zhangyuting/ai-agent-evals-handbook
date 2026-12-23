@@ -6,8 +6,11 @@
   <meta name="color-scheme" content="light dark">
   <script>
     try {
-      document.querySelector('meta[name="color-scheme"]').content =
-        localStorage.getItem("color-scheme") ?? "light dark";
+      var _s = localStorage.getItem("color-scheme");
+      if (_s === "dark" || _s === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = _s;
+        document.documentElement.dataset.theme = _s;
+      }
     } catch (_) {}
   </script>
   <title>AI Agent 评估工程：从误差分析、统计校准到生产级持续改进</title>
@@ -26,66 +29,88 @@
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23071822'/%3E%3Crect x='0' y='0' width='44' height='6' fill='%2314b8a6'/%3E%3Crect x='44' y='0' width='20' height='6' fill='%23f59e0b'/%3E%3Crect x='11' y='15' width='13' height='13' rx='2.5' fill='%2314b8a6'/%3E%3Crect x='27' y='15' width='13' height='13' rx='2.5' fill='%232dd4bf'/%3E%3Crect x='43' y='15' width='10' height='13' rx='2.5' fill='%2312374a'/%3E%3Crect x='11' y='31' width='29' height='10' rx='2.5' fill='%2312374a'/%3E%3Crect x='43' y='31' width='10' height='10' rx='2.5' fill='%23f59e0b'/%3E%3Cline x1='11' y1='51' x2='53' y2='51' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='51' r='5' fill='%232dd4bf' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "AI Agent 评估工程：从误差分析、统计校准到生产级持续改进", "author": {"@type": "Person", "name": "Yuting"}, "inLanguage": "zh-CN", "bookEdition": "v1.0", "datePublished": "2026-12-22", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "description": "系统阐述 AI Agent 评估工程的四部分十二章完整方法论，作者 Yuting，配套 OpsPilot 确定性实验套件与在线交互实验台。", "keywords": "AI Agent 评估工程, 大模型评估, LLM Evals, LLM-as-a-Judge, Rogan-Gladen 偏差校正, 误差分析, Cohen Kappa, RAG 评估, 工具调用评估, 护栏, 模型级联"}</script>
   <style>
 /* ==========================================================================
-   AI Agent Evaluation Engineering — Online Reader & Interactive Workbench CSS
-   Modeled on ElegantBook Cyan (#008B8B) + Modern Web Guidance Best Practices
+   AI Agent Evaluation Engineering — Editorial Monograph & Case Studies CSS
+   Warm Paper / Calm Graphite Palette · Modern Web Guidance Dark Mode & Layout
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* ElegantBook Cyan Palette (Light Soft Paper / Dark Calm Obsidian) */
-  --bg-page: light-dark(#fcfbf9, #111618);
-  --bg-elevated: light-dark(#ffffff, #161c1f);
-  --bg-subtle: light-dark(#f4f5f6, #1b2226);
-  --code-bg: light-dark(#f6f8fa, #161b22);
-  --inline-code-bg: light-dark(#f1f3f5, #21262d);
+  /* Reflect <meta name="color-scheme"> override back onto :root cascade */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 
-  --ink: light-dark(#1f2328, #e6edf3);
-  --ink-secondary: light-dark(#374151, #c9d1d9);
-  --muted: light-dark(#57606a, #8b949e);
+  /* Warm Editorial Paper (Light) & Calm Graphite (Dark) */
+  --bg-page: light-dark(#faf8f5, #121417);
+  --bg-elevated: light-dark(#ffffff, #181b1f);
+  --bg-subtle: light-dark(#f2efe9, #1b1f24);
+  --code-bg: light-dark(#f3f1ec, #16191e);
+  --inline-code-bg: light-dark(#ebe8e0, #232830);
 
-  --border: light-dark(#d0d7de, #30363d);
-  --border-strong: light-dark(#afb8c1, #484f58);
+  --ink: light-dark(#18181b, #eceef2);
+  --ink-secondary: light-dark(#3f3f46, #c0c5ce);
+  --muted: light-dark(#71717a, #8b929e);
 
-  --accent: light-dark(#008b8b, #2dd4bf);
-  --accent-hover: light-dark(#006d6d, #5eead4);
-  --accent-light: light-dark(#e6f4f4, #142828);
-  --table-th: light-dark(#e0f2f2, #172e2e);
+  --border: light-dark(#e4e1d8, #282d34);
+  --border-strong: light-dark(#c7c2b6, #3d444e);
 
-  /* Semantic Status Tokens for Interactive Labs */
+  /* Understated Editorial Petrol-Teal Accent (used sparingly for links & active states) */
+  --accent: light-dark(#0f5e5e, #5eead4);
+  --accent-hover: light-dark(#094242, #99f6e4);
+  --accent-light: light-dark(#eaf2f1, #162829);
+  --table-th: light-dark(#f3f0ea, #1a1e23);
+
+  /* Semantic Status Tokens for Interactive Simulators */
   --pass: light-dark(#0f766e, #34d399);
-  --pass-bg: light-dark(#e6f7f5, #112924);
+  --pass-bg: light-dark(#e8f5f3, #122823);
   --fail: light-dark(#b91c1c, #f87171);
-  --fail-bg: light-dark(#fef2f2, #2d1618);
+  --fail-bg: light-dark(#fdf2f2, #2b1618);
   --warn: light-dark(#b45309, #fbbf24);
-  --warn-bg: light-dark(#fffbeb, #2b2111);
+  --warn-bg: light-dark(#fef9ec, #292012);
 
   /* SVG Chart Tokens for Live Simulators */
-  --svg-bg: light-dark(#ffffff, #161c1f);
-  --svg-subtle: light-dark(#f6f8fa, #1b2226);
-  --svg-ink: light-dark(#1f2328, #e6edf3);
-  --svg-muted: light-dark(#57606a, #8b949e);
-  --svg-border: light-dark(#afb8c1, #484f58);
-  --svg-hairline: light-dark(#d0d7de, #30363d);
-  --svg-accent: light-dark(#008b8b, #2dd4bf);
-  --svg-accent-soft: light-dark(#e0f2f2, #142828);
+  --svg-bg: light-dark(#ffffff, #181b1f);
+  --svg-subtle: light-dark(#f5f3ee, #1d2126);
+  --svg-ink: light-dark(#18181b, #eceef2);
+  --svg-muted: light-dark(#656870, #8b929e);
+  --svg-border: light-dark(#b8b3a8, #454c56);
+  --svg-hairline: light-dark(#dedad0, #2b3038);
+  --svg-accent: light-dark(#0f5e5e, #5eead4);
+  --svg-accent-soft: light-dark(#e4f0ef, #172a2b);
   --svg-pass: light-dark(#0f766e, #34d399);
-  --svg-pass-bg: light-dark(#e6f7f5, #112924);
+  --svg-pass-bg: light-dark(#e8f5f3, #122823);
   --svg-fail: light-dark(#b91c1c, #f87171);
-  --svg-fail-bg: light-dark(#fef2f2, #2d1618);
+  --svg-fail-bg: light-dark(#fdf2f2, #2b1618);
   --svg-warn: light-dark(#b45309, #fbbf24);
 
-  --font-sans: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
 
-  --topbar-h: 3.45rem;
-  --sidebar-w: 19.5rem;
-  --measure: 46rem;
+  --topbar-h: 3.35rem;
+  --sidebar-w: 17.75rem;
+  --measure: 44.5rem;
+
+  accent-color: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -111,19 +136,21 @@ body {
   background-color: var(--bg-page);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
   line-height: 1.88;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.008em;
   text-align: start;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Refined English Monograph Prose Typography */
+/* English Editorial Serif Body Rhythm */
 html[lang="en"] .chapter-section {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-size: 1.05rem;
-  line-height: 1.8;
-  letter-spacing: 0;
+  font-family: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  letter-spacing: -0.003em;
 }
 
 html[lang="en"] .chapter-section h1,
@@ -131,14 +158,18 @@ html[lang="en"] .chapter-section h2,
 html[lang="en"] .chapter-section h3,
 html[lang="en"] .chapter-section h4,
 html[lang="en"] .chapter-section th,
+html[lang="en"] .chapter-section td,
 html[lang="en"] .chapter-section p.table-caption,
 html[lang="en"] .chapter-section figcaption,
-html[lang="en"] .chapter-section blockquote.callout-roadmap,
 html[lang="en"] .chapter-section .web-only-simulator {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
-/* ── 1. Reading Progress Bar ────────────────────────────────────────────── */
+html[lang="en"] .chapter-section td {
+  font-size: 0.9rem;
+}
+
+/* ── 1. Subtle Reading Progress Hairline ────────────────────────────────── */
 @keyframes grow-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -148,7 +179,7 @@ html[lang="en"] .chapter-section .web-only-simulator {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: 3px;
+  block-size: 2px;
   background-color: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(0);
@@ -163,7 +194,7 @@ html[lang="en"] .chapter-section .web-only-simulator {
   }
 }
 
-/* ── 2. Sticky Top Reader Bar ───────────────────────────────────────────── */
+/* ── 2. Minimal, Quiet Top Navigation Bar ───────────────────────────────── */
 .topbar {
   position: sticky;
   inset-block-start: 0;
@@ -172,42 +203,37 @@ html[lang="en"] .chapter-section .web-only-simulator {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.4rem 1.25rem;
-  background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
-  backdrop-filter: blur(10px);
+  gap: 1rem;
+  padding: 0.35rem clamp(1rem, 3vw, 1.75rem);
+  background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);
+  backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--border);
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
   min-inline-size: 0;
 }
 
 .topbar-brand {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.65rem;
+  gap: 0.5rem;
   text-decoration: none;
   color: var(--ink);
   min-inline-size: 0;
 }
 
-.topbar-badge {
-  font-size: 0.74rem;
-  font-weight: 600;
+.topbar-brand:hover .topbar-title {
   color: var(--accent);
-  background-color: var(--accent-light);
-  padding: 0.14rem 0.5rem;
-  border-radius: 4px;
-  white-space: nowrap;
 }
 
 .topbar-title {
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 0.93rem;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -216,55 +242,153 @@ html[lang="en"] .chapter-section .web-only-simulator {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.25rem;
   flex-shrink: 0;
 }
 
+.topbar-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.62rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.topbar-nav-link:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.topbar-nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.topbar-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.62rem;
+  inset-block-end: -0.42rem;
+  block-size: 2px;
+  background-color: var(--ink);
+  border-radius: 1px;
+}
+
+.topbar-sep {
+  inline-size: 1px;
+  block-size: 1rem;
+  background-color: var(--border);
+  margin-inline: 0.35rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0.32rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.icon-btn svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  display: block;
+}
+
+/* Theme Icon Visibility Driven Directly by Computed Color-Scheme / JS State */
+.icon-btn svg.theme-icon-sun {
+  display: none;
+}
+.icon-btn svg.theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-btn svg.theme-icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-btn svg.theme-icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .icon-btn svg.theme-icon-sun,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-btn svg.theme-icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-btn svg.theme-icon-moon,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-btn svg.theme-icon-moon {
+  display: none;
+}
+
+/* Clean Editorial Buttons (Used inside Hero / Simulators) */
 .btn-chrome {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.34rem 0.68rem;
+  gap: 0.38rem;
+  padding: 0.42rem 0.85rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.83rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
   color: var(--ink-secondary);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
   transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
 }
 
 .btn-chrome:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background-color: var(--bg-subtle);
 }
 
 .btn-chrome-primary {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-page);
 }
 
 .btn-chrome-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #ffffff;
+  background-color: var(--ink-secondary);
+  border-color: var(--ink-secondary);
+  color: var(--bg-page);
 }
 
 #mobile-toc-open {
   display: none;
 }
 
-/* ── 3. Two-Column Book Reader Layout & Sticky Collapsible TOC ──────────── */
+/* ── 3. Two-Column Editorial Layout & Quiet Sticky TOC ──────────────────── */
 .book-layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  max-inline-size: 90rem;
+  max-inline-size: 86rem;
   margin-inline: auto;
 }
 
@@ -279,7 +403,7 @@ body.toc-collapsed .book-layout {
   overflow-y: auto;
   overscroll-behavior: contain;
   border-inline-end: 1px solid var(--border);
-  padding: 1.15rem 0.95rem 2.5rem;
+  padding: 1.5rem 1.05rem 3rem;
   background-color: var(--bg-page);
   scrollbar-width: thin;
 }
@@ -289,16 +413,18 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-part-group {
-  margin-block-end: 1rem;
+  margin-block-end: 1.35rem;
 }
 
 .toc-part-label {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  padding: 0.25rem 0.45rem;
-  margin-block-end: 0.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+  margin-block-end: 0.3rem;
 }
 
 .toc-nav {
@@ -306,7 +432,7 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-chapter-details {
-  margin-block-end: 0.25rem;
+  margin-block-end: 0.18rem;
 }
 
 .toc-chapter-details > summary {
@@ -316,12 +442,18 @@ body.toc-collapsed .toc-sidebar {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.4rem;
-  padding: 0.34rem 0.45rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.42;
+  padding: 0.34rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.toc-chapter-details[open] > summary {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .toc-chapter-details > summary::-webkit-details-marker {
@@ -330,12 +462,12 @@ body.toc-collapsed .toc-sidebar {
 
 .toc-chapter-details > summary:hover {
   background-color: var(--bg-subtle);
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .toc-chapter-details > summary::after {
   content: "▾";
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--muted);
   transition: transform 150ms ease;
 }
@@ -345,39 +477,39 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-ch-prefix {
+  font-family: var(--font-mono);
   color: var(--muted);
   font-weight: 400;
-  font-size: 0.78rem;
-  margin-inline-end: 0.35rem;
+  font-size: 0.74rem;
+  margin-inline-end: 0.4rem;
 }
 
 .toc-sec-list {
   list-style: none;
-  margin: 0.15rem 0 0.45rem 0.6rem;
-  padding-inline-start: 0.6rem;
+  margin: 0.15rem 0 0.5rem 0.65rem;
+  padding-inline-start: 0.65rem;
   border-inline-start: 1px solid var(--border);
 }
 
 .toc-sec-list a {
   display: block;
-  padding: 0.22rem 0.45rem;
-  font-size: 0.8rem;
-  line-height: 1.42;
-  color: var(--ink-secondary);
+  padding: 0.24rem 0.48rem;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--muted);
   text-decoration: none;
   border-radius: 4px;
+  transition: color 120ms ease;
 }
 
 .toc-sec-list a:hover {
-  color: var(--accent);
-  background-color: var(--bg-subtle);
+  color: var(--ink);
 }
 
 .toc-sec-list a:target-current,
 .toc-sec-list a.target-current {
   color: var(--accent);
   font-weight: 600;
-  background-color: var(--accent-light);
 }
 
 /* ── 4. Mobile <dialog> Drawer ──────────────────────────────────────────── */
@@ -387,13 +519,13 @@ dialog.Drawer {
   margin: 0;
   background: transparent;
   max-block-size: 100dvh;
-  max-inline-size: min(22rem, 88vw);
+  max-inline-size: min(21rem, 86vw);
   inline-size: 100%;
   block-size: 100dvh;
 }
 
 dialog.Drawer::backdrop {
-  background: rgb(0 0 0 / 0.42);
+  background: rgb(0 0 0 / 0.45);
 }
 
 .Drawer-sheet {
@@ -402,16 +534,17 @@ dialog.Drawer::backdrop {
   background-color: var(--bg-page);
   color: var(--ink);
   border-inline-end: 1px solid var(--border);
-  padding: 1rem;
+  padding: 1.1rem;
 }
 
 .Drawer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-end: 0.75rem;
-  margin-block-end: 0.75rem;
+  padding-block-end: 0.8rem;
+  margin-block-end: 0.8rem;
   border-block-end: 1px solid var(--border);
+  font-size: 0.9rem;
 }
 
 @media (max-width: 1024px) {
@@ -430,46 +563,27 @@ dialog.Drawer::backdrop {
 @media (max-width: 720px) {
   .topbar {
     padding-inline: 0.75rem;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
-  .topbar-badge {
-    display: none;
+  .topbar-hide-mobile {
+    display: none !important;
   }
-  .topbar-left:has(#mobile-toc-open) {
-    flex-shrink: 0;
+  .topbar-nav-link {
+    padding: 0.32rem 0.45rem;
+    font-size: 0.79rem;
   }
-  .topbar-left:has(#mobile-toc-open) .topbar-brand {
-    display: none;
-  }
-  .topbar-actions {
-    flex: 0 1 auto;
-    flex-shrink: 1;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 0.35rem;
-    min-inline-size: 0;
-  }
-  .topbar-actions::-webkit-scrollbar {
-    display: none;
-  }
-  .topbar-actions a[target="_blank"],
-  .topbar-actions a[download],
-  .topbar-actions a[href$="../index.html"] {
-    display: none;
-  }
-  .btn-chrome {
-    padding: 0.3rem 0.52rem;
-    font-size: 0.75rem;
+  .topbar-sep {
+    margin-inline: 0.15rem;
   }
   .monograph-main {
-    padding: 2rem 1.15rem 4.5rem;
+    padding: 2.2rem 1.2rem 4.5rem;
   }
 }
 
-/* ── 5. Main Book Reading Column ────────────────────────────────────────── */
+/* ── 5. Main Editorial Reading Column ───────────────────────────────────── */
 .monograph-main {
   min-inline-size: 0;
-  padding: 3.25rem clamp(1.5rem, 5vw, 4.5rem) 6.5rem;
+  padding: 3.5rem clamp(1.5rem, 6vw, 5rem) 7rem;
 }
 
 .monograph-container {
@@ -477,168 +591,195 @@ dialog.Drawer::backdrop {
   margin-inline: auto;
 }
 
-/* Book Hero Header */
+/* Left-Aligned Editorial Masthead (Replaces Loud Centered Landing-Page Hero) */
 .book-hero {
-  text-align: center;
-  padding: 2rem 0 2.85rem;
+  text-align: start;
+  padding: 0.5rem 0 2.5rem;
   margin-block-end: 3.25rem;
-  border-block-end: 2px solid var(--accent);
+  border-block-end: 1px solid var(--border);
 }
 
 .book-hero-kicker {
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
   margin-block-end: 0.85rem;
 }
 
 .book-hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.95rem, 3.4vw, 2.55rem);
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0 0 0.85rem 0;
   text-wrap: balance;
 }
 
 .book-hero-subtitle {
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   line-height: 1.72;
-  color: var(--muted);
-  margin: 0 auto 1.65rem;
-  max-inline-size: 39rem;
-  text-wrap: balance;
+  color: var(--ink-secondary);
+  margin: 0 0 1.5rem 0;
+  max-inline-size: 40rem;
+  text-wrap: pretty;
 }
 
 .book-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-block-end: 1.55rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 1.35rem;
 }
 
 .book-hero-meta {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   line-height: 1.65;
   color: var(--muted);
 }
 
-/* Part Divider Banner in Web Stream */
+/* Understated Editorial Part Divider */
 .web-part-divider {
-  margin: 4.2rem 0 2.6rem;
-  padding: 1.85rem 1.75rem;
-  background-color: var(--accent-light);
-  border-radius: 10px;
-  text-align: center;
+  margin: 4.5rem 0 2.75rem;
+  padding: 1.75rem 0 1.5rem;
+  border-block-start: 2px solid var(--ink);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
 }
 
 .web-part-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  margin-block-end: 0.45rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block-end: 0.4rem;
 }
 
 .web-part-title {
-  font-size: 1.48rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
   color: var(--ink);
-  margin: 0 0 0.6rem 0;
+  margin: 0 0 0.55rem 0;
   text-wrap: balance;
 }
 
 .web-part-lead {
   font-size: 0.94rem;
   color: var(--ink-secondary);
-  max-inline-size: 40rem;
-  margin: 0 auto;
-  line-height: 1.76;
+  max-inline-size: 42rem;
+  margin: 0;
+  line-height: 1.78;
 }
 
-/* Chapter Section & ElegantBook Headings */
+/* Chapter & Case Sections — Flowing Directly on Warm Paper Canvas */
 .chapter-section {
-  margin-block-end: 4.8rem;
-  padding-block-start: 1.4rem;
+  margin-block-end: 4.75rem;
+  padding-block-start: 0.5rem;
 }
 
 .chapter-section + .chapter-section {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 3.6rem;
+  padding-block-start: 3.75rem;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.38;
-  font-weight: 600;
+  line-height: 1.36;
+  font-weight: 700;
+  color: var(--ink);
   text-wrap: balance;
 }
 
 h1.chapter-heading {
-  font-size: clamp(1.6rem, 2.5vw, 2rem);
-  margin: 0.5rem 0 1.85rem 0;
-  padding-block-end: 0.7rem;
-  border-block-end: 2px solid var(--accent);
-  color: var(--accent);
-  text-align: center;
-  letter-spacing: 0.02em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.62rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0.25rem 0 1.65rem 0;
+  padding-block-end: 0;
+  border-block-end: none;
+  color: var(--ink);
+  text-align: start;
 }
 
 h1.chapter-heading .section-header-number {
   display: block;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.18em;
-  margin-block-end: 0.42rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-block-end: 0.5rem;
 }
 
 .chapter-section h2 {
-  font-size: 1.38rem;
+  font-size: 1.32rem;
+  font-weight: 700;
   color: var(--ink);
-  margin: 2.85rem 0 1.15rem;
-  padding-block-end: 0.42rem;
+  margin: 2.85rem 0 1.05rem;
+  padding-block-end: 0.45rem;
   border-block-end: 1px solid var(--border);
 }
 
 .chapter-section h3 {
-  font-size: 1.15rem;
-  color: var(--accent);
-  margin: 2.15rem 0 0.85rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 2.1rem 0 0.75rem;
   padding-inline-start: 0;
 }
 
 .chapter-section h4 {
-  font-size: 1.02rem;
-  color: var(--muted);
-  margin: 1.5rem 0 0.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin: 1.5rem 0 0.55rem;
 }
 
 .section-header-number {
-  font-size: 0.78em;
-  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 500;
   color: var(--muted);
-  margin-inline-end: 0.42em;
+  margin-inline-end: 0.45em;
 }
 
 .chapter-section p {
   margin: 0 0 1.35rem 0;
+  color: var(--ink-secondary);
   text-wrap: pretty;
+}
+
+.chapter-section p strong,
+.chapter-section li strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .chapter-section a {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+}
+
+.chapter-section a:hover {
+  color: var(--accent-hover);
 }
 
 .chapter-section ul,
 .chapter-section ol {
-  margin: 0.85rem 0 1.55rem;
-  padding-inline-start: 1.55rem;
+  margin: 0.8rem 0 1.55rem;
+  padding-inline-start: 1.45rem;
+  color: var(--ink-secondary);
 }
 
 .chapter-section li {
@@ -647,53 +788,41 @@ h1.chapter-heading .section-header-number {
   text-wrap: pretty;
 }
 
-/* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
+/* Understated Editorial Notes & Callouts (Zero Loud Colored Stripes) */
 blockquote {
-  margin: 1.8rem 0;
-  padding: 1.25rem 1.55rem;
-  border-inline-start: 3.5px solid var(--accent);
-  background-color: var(--accent-light);
-  border-radius: 0 8px 8px 0;
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  border-radius: 8px;
   font-style: normal;
+  color: var(--ink-secondary);
 }
 
-blockquote.callout-roadmap {
-  background-color: light-dark(#f4fafa, #132224);
-  border: 1px solid light-dark(#c5e0e0, #234245);
-  border-block-start: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 1.35rem 1.65rem;
-  margin: 1.65rem 0 2.1rem;
+blockquote.callout-roadmap,
+blockquote.callout-insight,
+blockquote.callout-practice {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.45rem;
+  margin: 1.65rem 0 2rem;
   font-size: 0.94rem;
   line-height: 1.78;
 }
 
-blockquote.callout-insight {
-  background-color: light-dark(#f2f5f9, #151d28);
-  border: 1px solid light-dark(#dbe3ee, #28364a);
-  border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
-  border-radius: 0 8px 8px 0;
-}
-
-blockquote.callout-practice {
-  background-color: light-dark(#e7f4f4, #142828);
-  border: 1px solid light-dark(#c2dfdf, #234245);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-}
-
 blockquote p {
-  margin: 0.55rem 0;
+  margin: 0.5rem 0;
   text-wrap: pretty;
 }
 
 blockquote ul,
 blockquote ol {
-  margin: 0.6rem 0 0.55rem;
+  margin: 0.55rem 0;
 }
 
 blockquote li {
-  margin-block-end: 0.55rem;
+  margin-block-end: 0.5rem;
   line-height: 1.76;
 }
 
@@ -709,17 +838,16 @@ blockquote ol:last-child { margin-block-end: 0; }
 blockquote p.callout-ref {
   margin-block-start: 0.75rem;
   padding-block-start: 0.55rem;
-  border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
-  font-size: 0.84rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
   color: var(--muted);
-  font-style: normal;
 }
 
 /* Figures & Single-Concept Vector SVGs */
 figure {
-  margin: 2.2rem 0;
+  margin: 2.25rem 0;
   padding: 1.35rem;
-  background-color: #ffffff;
+  background-color: light-dark(#ffffff, #f4f2ec);
   border: 1px solid var(--border);
   border-radius: 8px;
   text-align: center;
@@ -735,12 +863,12 @@ figure svg {
 
 figcaption {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   text-align: center;
   margin-block-start: 0.8rem;
 }
 
-/* Unbordered Soft Inline Code & Clean Code Blocks */
+/* Soft Inline Code & Clean Code Blocks */
 code {
   font-family: var(--font-mono);
 }
@@ -753,10 +881,10 @@ blockquote code,
 figcaption code {
   background-color: var(--inline-code-bg);
   color: var(--ink);
-  padding: 0.12em 0.38em;
-  border-radius: 0.28em;
+  padding: 0.12em 0.36em;
+  border-radius: 0.26em;
   border: none;
-  font-size: 0.87em;
+  font-size: 0.85em;
   word-break: normal;
   overflow-wrap: break-word;
 }
@@ -769,7 +897,7 @@ td code.code-nowrap,
 
 .code-block-wrapper {
   position: relative;
-  margin: 1.6rem 0 1.95rem;
+  margin: 1.55rem 0 1.9rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--code-bg);
@@ -781,30 +909,31 @@ td code.code-nowrap,
   inset-block-start: 0.55rem;
   inset-inline-end: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
-  padding: 0.22rem 0.58rem;
+  font-size: 0.73rem;
+  padding: 0.2rem 0.55rem;
   color: var(--muted);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
-  opacity: 0.86;
+  opacity: 0.88;
 }
 
 .copy-btn:hover,
 .copy-btn[data-copied="true"] {
   opacity: 1;
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink);
+  border-color: var(--border-strong);
 }
 
 .code-block-wrapper pre {
   margin: 0;
-  padding: 1.2rem 1.35rem;
+  padding: 1.15rem 1.35rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.66;
+  color: var(--ink);
 }
 
 .code-block-wrapper pre code {
@@ -814,51 +943,55 @@ td code.code-nowrap,
   font-size: inherit;
 }
 
-/* Syntax Highlighting (Light & Dark Adaptive) */
+/* Calm Adaptive Syntax Highlighting */
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
-.highlight .nb, .highlight .bp { color: light-dark(#006b6b, #56d4dd); }
+.highlight .nb, .highlight .bp { color: light-dark(#0f5e5e, #56d4dd); }
 .highlight .nf, .highlight .fm { color: light-dark(#6639ba, #d2a8ff); }
 .highlight .nc, .highlight .nn { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd { color: light-dark(#0a3069, #a5d6ff); }
 .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: light-dark(#953800, #ffa657); }
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: light-dark(#6e7781, #8b949e); font-style: italic; }
 
-/* Tables (<= 5 Columns, Caption Above) */
+/* Booktabs Editorial Tables (Clean Horizontal Rules, Zero Vertical Prison Bars) */
 p.table-caption {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
-  text-align: center;
-  margin: 1.75rem 0 0.55rem;
+  text-align: start;
+  margin: 1.75rem 0 0.5rem;
 }
 
 .table-wrapper {
   overflow-x: auto;
-  margin: 0.65rem 0 2.1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background-color: var(--bg-elevated);
+  margin: 0.75rem 0 2.1rem;
+  border-block-start: 1.5px solid var(--border-strong);
+  border-block-end: 1.5px solid var(--border-strong);
+  background-color: transparent;
 }
 
 .table-wrapper table {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-  line-height: 1.66;
+  font-size: 0.89rem;
+  line-height: 1.65;
 }
 
 .table-wrapper th,
 .table-wrapper td {
-  padding: 0.78rem 1.05rem;
+  padding: 0.75rem 0.9rem;
   border-block-end: 1px solid var(--border);
-  border-inline-end: 1px solid var(--border);
   text-align: start;
   vertical-align: top;
 }
 
+.table-wrapper th:first-child,
+.table-wrapper td:first-child {
+  padding-inline-start: 0.35rem;
+}
+
 .table-wrapper th:last-child,
 .table-wrapper td:last-child {
-  border-inline-end: none;
+  padding-inline-end: 0.35rem;
 }
 
 .table-wrapper tbody tr:last-child td {
@@ -866,17 +999,21 @@ p.table-caption {
 }
 
 .table-wrapper th {
-  background-color: var(--table-th);
+  background-color: transparent;
+  border-block-end: 1px solid var(--border-strong);
+  color: var(--ink);
   font-weight: 600;
+  font-size: 0.83rem;
+  letter-spacing: 0.01em;
 }
 
-.table-wrapper tbody tr:nth-child(even) {
-  background-color: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+.table-wrapper td {
+  color: var(--ink-secondary);
 }
 
 /* OpenType MathML Core & Textbook Equation Blocks */
 math {
-  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "TeX Gyre Pagella Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
+  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
   line-height: 1.2;
 }
 
@@ -897,21 +1034,21 @@ math[display="block"] {
 }
 
 .math-display {
-  margin: 1.2rem 0 1.3rem;
-  padding: 0.85rem 1.25rem;
-  background-color: light-dark(#f8fbfb, #142123);
-  border: 1px solid light-dark(#d7e7e7, #243b3e);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  margin: 1.4rem 0 1.55rem;
+  padding: 1rem 1.35rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   overflow-x: auto;
   text-align: center;
+  color: var(--ink);
 }
 
 /* ── 6. Web-Only Interactive Engineering Simulators (Ch 5, Ch 8, Ch 12) ─── */
 .web-only-simulator {
-  margin: 2.2rem 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
+  margin: 2.5rem 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
   background-color: var(--bg-elevated);
   overflow: hidden;
 }
@@ -922,26 +1059,29 @@ math[display="block"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem 1.15rem;
-  background-color: var(--accent-light);
+  padding: 0.85rem 1.25rem;
+  background-color: var(--bg-subtle);
   border-block-end: 1px solid var(--border);
 }
 
 .lab-banner-title {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  color: var(--ink);
 }
 
 .lab-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 0.14rem 0.48rem;
-  background-color: var(--accent);
-  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  background-color: var(--ink);
+  color: var(--bg-page);
   border-radius: 4px;
 }
 
@@ -952,57 +1092,62 @@ math[display="block"] {
 }
 
 .lab-body {
-  padding: 1.15rem 1.25rem;
+  padding: 1.3rem 1.35rem;
 }
 
 .lab-desc {
   font-size: 0.88rem;
   color: var(--ink-secondary);
-  margin: 0 0 1rem 0;
-  line-height: 1.65;
+  margin: 0 0 1.1rem 0;
+  line-height: 1.68;
 }
 
 .lab-presets {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.1rem;
 }
 
 .lab-preset-btn {
   font-family: var(--font-sans);
   font-size: 0.79rem;
   font-weight: 500;
-  padding: 0.34rem 0.72rem;
+  padding: 0.36rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
   cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
-.lab-preset-btn:hover,
+.lab-preset-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
 .lab-preset-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: #ffffff;
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--bg-page);
 }
 
 .lab-controls-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-  gap: 0.9rem 1.2rem;
-  padding: 0.9rem 1rem;
+  gap: 0.95rem 1.25rem;
+  padding: 1rem 1.1rem;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  margin-block-end: 1rem;
+  border-radius: 8px;
+  margin-block-end: 1.1rem;
 }
 
 .lab-slider-field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
 }
 
 .lab-slider-label {
@@ -1010,12 +1155,13 @@ math[display="block"] {
   justify-content: space-between;
   font-size: 0.8rem;
   font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 .lab-slider-val {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .lab-slider-field input[type="range"] {
@@ -1028,11 +1174,11 @@ math[display="block"] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 0.75rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.1rem;
 }
 
 .lab-metric-card {
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 0.95rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1048,6 +1194,7 @@ math[display="block"] {
   font-family: var(--font-mono);
   font-size: 1.15rem;
   font-weight: 700;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1060,7 +1207,7 @@ math[display="block"] {
 .verdict-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
@@ -1084,7 +1231,6 @@ math[display="block"] {
   border: 1px solid var(--warn);
 }
 
-/* Interactive Heatmap Grid inside Web Simulator */
 .heatmap-grid-wrap {
   overflow-x: auto;
   margin-block-end: 1rem;
@@ -1110,7 +1256,7 @@ math[display="block"] {
 }
 
 .heatmap-table tbody th {
-  text-align: left;
+  text-align: start;
   padding-inline-start: 0.65rem;
 }
 
@@ -1131,7 +1277,7 @@ math[display="block"] {
 }
 
 .trace-inspector {
-  padding: 0.95rem 1.05rem;
+  padding: 1rem 1.1rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1167,15 +1313,16 @@ math[display="block"] {
 }
 
 .book-footer {
-  margin-block-start: 4rem;
-  padding-block-start: 1.5rem;
+  margin-block-start: 4.5rem;
+  padding-block-start: 1.65rem;
   border-block-start: 1px solid var(--border);
   font-size: 0.82rem;
+  line-height: 1.7;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 @media print {
@@ -1195,32 +1342,35 @@ math[display="block"] {
 
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="btn-chrome" id="mobile-toc-open" aria-label="打开目录" aria-expanded="false" aria-controls="mobile-toc-drawer">
-        ☰ 目录
+      <button type="button" class="icon-btn" id="mobile-toc-open" aria-label="打开目录" aria-expanded="false" aria-controls="mobile-toc-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <a class="topbar-brand" href="#top-masthead">
-        <span class="topbar-badge">v1.0</span>
-        <span class="topbar-title">AI Agent 评估工程：从误差分析、统计校准到生产级持续改进</span>
+      <button type="button" class="icon-btn" id="desktop-toc-toggle" aria-expanded="true" aria-label="收起目录" title="收起目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <a class="topbar-brand" href="../index.html">
+        <span class="topbar-title">AI Agent 评估工程</span>
       </a>
     </div>
-    <div class="topbar-actions">
-      <a class="btn-chrome" href="../index.html">双语首页</a>
-      <a class="btn-chrome" href="../cases/zh/index.html">实战案例库</a>
-      <a class="btn-chrome" href="../en/index.html">English</a>
-      <button type="button" class="btn-chrome" id="desktop-toc-toggle" aria-expanded="true">收起目录</button>
-      <a class="btn-chrome btn-chrome-primary" href="../../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf" target="_blank" rel="noopener">下载 PDF</a>
-      <a class="btn-chrome" href="../../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub" download>下载 EPUB</a>
-      <button type="button" class="btn-chrome" id="theme-toggle-btn" aria-label="切换深浅色主题">
-        <span id="theme-toggle-label">深色模式</span>
+    <nav class="topbar-actions" aria-label="Primary">
+      <a class="topbar-nav-link" href="#top-masthead" aria-current="page">专著正文</a>
+      <a class="topbar-nav-link" href="../cases/zh/index.html">实战案例</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <a class="topbar-nav-link topbar-hide-mobile" href="../../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="topbar-nav-link topbar-hide-mobile" href="../../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub" download>EPUB</a>
+      <a class="topbar-nav-link" href="../en/index.html">EN</a>
+      <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-    </div>
+    </nav>
   </header>
 
   <dialog class="Drawer" id="mobile-toc-drawer" aria-label="章节目录抽屉">
     <div class="Drawer-sheet">
       <div class="Drawer-top">
         <strong>全书目录</strong>
-        <button type="button" class="btn-chrome" id="mobile-toc-close" aria-label="关闭目录" autofocus>✕ 关闭</button>
+        <button type="button" class="icon-btn" id="mobile-toc-close" aria-label="关闭目录" autofocus>✕</button>
       </div>
       <nav class="toc-nav" aria-label="全书章节目录"><div class="toc-part-group"><details class="toc-chapter-details" open><summary><span>前言</span></summary><ul class="toc-sec-list"><li><a href="#preface-top">本章开头</a></li><li><a href="#preface-sec-01">变与不变：穿越模型迭代的评估原则</a></li><li><a href="#preface-sec-02">本书与原著的关系及独特价值</a></li><li><a href="#preface-sec-03">全书结构与双轨阅读指南</a></li></ul></details></div><div class="toc-part-group"><div class="toc-part-label">第一部分  评估基础</div><details class="toc-chapter-details" open><summary><span><span class="toc-ch-prefix">第 1 章</span>认识 AI Agent 与评估</span></summary><ul class="toc-sec-list"><li><a href="#ch01-top">本章开头</a></li><li><a href="#ch01-sec-01">1.1 什么是 Agent，什么是评估</a></li><li><a href="#ch01-sec-02">1.2 LLM 全生命周期中的评估分工</a></li><li><a href="#ch01-sec-03">1.3 LLM 应用开发的三大鸿沟</a></li><li><a href="#ch01-sec-04">1.4 为什么评估很难，以及 Analyze → Measure → Improve 闭环</a></li><li><a href="#ch01-sec-05">1.5 本章小结</a></li><li><a href="#ch01-sec-06">1.6 思考题</a></li></ul></details><details class="toc-chapter-details" open><summary><span><span class="toc-ch-prefix">第 2 章</span>LLM 组件、提示工程与评估方式</span></summary><ul class="toc-sec-list"><li><a href="#ch02-top">本章开头</a></li><li><a href="#ch02-sec-01">2.1 LLM Agent 的五个基础组件</a></li><li><a href="#ch02-sec-02">2.2 认识全书实战案例：OpsPilot</a></li><li><a href="#ch02-sec-03">2.3 提示工程与检索基础</a></li><li><a href="#ch02-sec-04">2.4 两种基本评估方式：绝对评估与比较评估</a></li><li><a href="#ch02-sec-05">2.5 本章小结</a></li><li><a href="#ch02-sec-06">2.6 思考题</a></li></ul></details></div><div class="toc-part-group"><div class="toc-part-label">第二部分  分析阶段</div><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 3 章</span>系统化误差分析</span></summary><ul class="toc-sec-list"><li><a href="#ch03-top">本章开头</a></li><li><a href="#ch03-sec-01">3.1 统一核心术语：查询与轨迹</a></li><li><a href="#ch03-sec-02">3.2 构建初始轨迹集：跨越冷启动的模式坍塌</a></li><li><a href="#ch03-sec-03">3.3 开放式编码：亲自阅读轨迹</a></li><li><a href="#ch03-sec-04">3.4 主轴编码与结构化故障统计</a></li><li><a href="#ch03-sec-05">3.5 持续迭代、针对性全量标注与常见误区</a></li><li><a href="#ch03-sec-06">3.6 本章小结</a></li><li><a href="#ch03-sec-07">3.7 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 4 章</span>团队协同评估与标注一致性</span></summary><ul class="toc-sec-list"><li><a href="#ch04-top">本章开头</a></li><li><a href="#ch04-sec-01">4.1 什么时候一位领域专家就够了</a></li><li><a href="#ch04-sec-02">4.2 九步协同标注工作流</a></li><li><a href="#ch04-sec-03">4.3 度量标注者间一致性</a></li><li><a href="#ch04-sec-04">4.4 主持高效的对齐会议与修订评分标准</a></li><li><a href="#ch04-sec-05">4.5 长期防漂移与协同评估常见误区</a></li><li><a href="#ch04-sec-06">4.6 本章小结</a></li><li><a href="#ch04-sec-07">4.7 思考题</a></li></ul></details></div><div class="toc-part-group"><div class="toc-part-label">第三部分  度量阶段</div><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 5 章</span>实现自动化评估器与统计校准</span></summary><ul class="toc-sec-list"><li><a href="#ch05-top">本章开头</a></li><li><a href="#ch05-sec-01">5.1 明确测什么：先消除规范歧义，再度量泛化表现</a></li><li><a href="#ch05-sec-02">5.2 选择怎样测：确定性代码检查与 LLM-as-Judge 的分工</a></li><li><a href="#ch05-sec-03">5.3 反转数据切分与提示词迭代对齐</a></li><li><a href="#ch05-sec-04">5.4 用不完美评委估计真实成功率：Rogan-Gladen 校正与置信区间</a></li><li><a href="#ch05-sec-05">5.5 评委常见误区与多候选滑动窗口多样性</a></li><li><a href="#ch05-sec-06">5.6 本章小结</a></li><li><a href="#ch05-sec-07">5.7 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 6 章</span>评估多轮对话与跨会话记忆</span></summary><ul class="toc-sec-list"><li><a href="#ch06-top">本章开头</a></li><li><a href="#ch06-sec-01">6.1 多轮评估的三个观察层级</a></li><li><a href="#ch06-sec-02">6.2 多轮对话评估的实用诊断策略</a></li><li><a href="#ch06-sec-03">6.3 自动化评估落地与常见误区</a></li><li><a href="#ch06-sec-04">6.4 本章小结</a></li><li><a href="#ch06-sec-05">6.5 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 7 章</span>评估检索增强生成（RAG）</span></summary><ul class="toc-sec-list"><li><a href="#ch07-top">本章开头</a></li><li><a href="#ch07-sec-01">7.1 解耦检索与生成：RAG 评估的基本框架</a></li><li><a href="#ch07-sec-02">7.2 从文档库反向合成问答测试对</a></li><li><a href="#ch07-sec-03">7.3 衡量检索质量的四个核心指标</a></li><li><a href="#ch07-sec-04">7.4 评估与调优文档分块策略</a></li><li><a href="#ch07-sec-05">7.5 评估生成质量与上下文替换检验</a></li><li><a href="#ch07-sec-06">7.6 常见误区</a></li><li><a href="#ch07-sec-07">7.7 本章小结</a></li><li><a href="#ch07-sec-08">7.8 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 8 章</span>评估工具调用与复杂 Agent</span></summary><ul class="toc-sec-list"><li><a href="#ch08-top">本章开头</a></li><li><a href="#ch08-sec-01">8.1 工具的作用、自主权光谱与读写风险不对称</a></li><li><a href="#ch08-sec-02">8.2 工具调用的四阶段解耦评估</a></li><li><a href="#ch08-sec-03">8.3 调试多步轨迹：从可观测性到状态转移失败热力图</a></li><li><a href="#ch08-sec-04">8.4 处理图像、长文档与 PDF 等复杂输入</a></li><li><a href="#ch08-sec-05">8.5 对抗与安全评估</a></li><li><a href="#ch08-sec-06">8.6 常见误区</a></li><li><a href="#ch08-sec-07">8.7 本章小结</a></li><li><a href="#ch08-sec-08">8.8 思考题</a></li></ul></details></div><div class="toc-part-group"><div class="toc-part-label">第四部分  生产与持续改进</div><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 9 章</span>持续集成、同步护栏与在线监控</span></summary><ul class="toc-sec-list"><li><a href="#ch09-top">本章开头</a></li><li><a href="#ch09-sec-01">9.1 CI：在发版前拦截已知退化</a></li><li><a href="#ch09-sec-02">9.2 CD 与在线异步监控</a></li><li><a href="#ch09-sec-03">9.3 同步关键路径护栏与低于 1% 的误报率准则</a></li><li><a href="#ch09-sec-04">9.4 治理评委漂移与转动持续改进飞轮</a></li><li><a href="#ch09-sec-05">9.5 常见误区</a></li><li><a href="#ch09-sec-06">9.6 本章小结</a></li><li><a href="#ch09-sec-07">9.7 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 10 章</span>人工审阅界面设计</span></summary><ul class="toc-sec-list"><li><a href="#ch10-top">本章开头</a></li><li><a href="#ch10-sec-01">10.1 为什么通用电子表格撑不起 Agent 轨迹审阅</a></li><li><a href="#ch10-sec-02">10.2 第一条界面原则：顺应“标准漂移”</a></li><li><a href="#ch10-sec-03">10.3 挑选哪些线上轨迹交给人工审阅</a></li><li><a href="#ch10-sec-04">10.4 渐进式界面演进：从电子表格到定制工作台</a></li><li><a href="#ch10-sec-05">10.5 第二条界面原则：把“看错例”与“修系统”放进同一闭环</a></li><li><a href="#ch10-sec-06">10.6 常见误区</a></li><li><a href="#ch10-sec-07">10.7 本章小结</a></li><li><a href="#ch10-sec-08">10.8 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 11 章</span>轨迹探索性数据分析</span></summary><ul class="toc-sec-list"><li><a href="#ch11-top">本章开头</a></li><li><a href="#ch11-sec-01">11.1 用探索性数据分析生成假设</a></li><li><a href="#ch11-sec-02">11.2 轨迹聚类与超越聚类的五种分析手法</a></li><li><a href="#ch11-sec-03">11.3 从聚类线索到确认假设：20 条精读与纯度检验</a></li><li><a href="#ch11-sec-04">11.4 用语义搜索扩展已知故障样本</a></li><li><a href="#ch11-sec-05">11.5 善用 AI 编程助手，但别让它替你下因果结论</a></li><li><a href="#ch11-sec-06">11.6 常见误区</a></li><li><a href="#ch11-sec-07">11.7 本章小结</a></li><li><a href="#ch11-sec-08">11.8 思考题</a></li></ul></details><details class="toc-chapter-details"><summary><span><span class="toc-ch-prefix">第 12 章</span>系统化改进 Agent：精度与成本优化</span></summary><ul class="toc-sec-list"><li><a href="#ch12-top">本章开头</a></li><li><a href="#ch12-sec-01">12.1 精度优化的三级阶梯</a></li><li><a href="#ch12-sec-02">12.2 成本与延迟优化的六种工程手段</a></li><li><a href="#ch12-sec-03">12.3 模型级联的置信度估计与离线阈值校准</a></li><li><a href="#ch12-sec-04">12.4 改进策略选型与永不落幕的评估闭环</a></li><li><a href="#ch12-sec-05">12.5 本章小结</a></li><li><a href="#ch12-sec-06">12.6 思考题</a></li></ul></details></div></nav>
     </div>
@@ -1242,7 +1392,6 @@ math[display="block"] {
             <a class="btn-chrome" href="../../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub" download>下载 EPUB 3.0 电子书</a>
             <a class="btn-chrome" href="../cases/zh/index.html">10 大实战案例速查</a>
             <a class="btn-chrome" href="#lab-widget-1">跳转在线交互实验台</a>
-            <a class="btn-chrome" href="../en/index.html">English</a>
           </div>
           <div class="book-hero-meta">
             作者：Yuting · 2026 年 12 月 · v1.0 · 四部分十二章（约 74,747 汉字） · 理论致敬《<em>Evals for AI Engineers</em>》
@@ -4125,9 +4274,21 @@ Output: {"reasoning": "Maintains formal executive tone, states clear contractual
   const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
 
   function getRenderedScheme() {
+    const dt = document.documentElement.dataset.theme;
+    if (dt === "dark" || dt === "light") return dt;
     const content = metaScheme ? metaScheme.content : "light dark";
     if (content === "dark" || content === "light") return content;
     return darkMql.matches ? "dark" : "light";
+  }
+
+  function applySchemeState(val) {
+    if (val === "dark" || val === "light") {
+      if (metaScheme) metaScheme.content = val;
+      document.documentElement.dataset.theme = val;
+    } else {
+      if (metaScheme) metaScheme.content = "light dark";
+      delete document.documentElement.dataset.theme;
+    }
   }
 
   function safeGetStorage(k) {
@@ -4141,32 +4302,36 @@ Output: {"reasoning": "Maintains formal executive tone, states clear contractual
   }
 
   function syncThemeButtonUI() {
-    if (!themeBtn || !themeBtnLabel) return;
+    if (!themeBtn) return;
     const current = getRenderedScheme();
-    const stored = safeGetStorage("color-scheme");
-    const suffix = stored ? "" : T.auto_suffix;
-    themeBtnLabel.textContent = current === "dark" ? (T.light_paper + suffix) : (T.dark_mode + suffix);
-    themeBtn.setAttribute("aria-label", current === "dark" ? T.aria_to_light : T.aria_to_dark);
+    if (themeBtnLabel) {
+      const stored = safeGetStorage("color-scheme");
+      const suffix = stored ? "" : T.auto_suffix;
+      themeBtnLabel.textContent = current === "dark" ? (T.light_paper + suffix) : (T.dark_mode + suffix);
+    }
+    const lbl = current === "dark" ? T.aria_to_light : T.aria_to_dark;
+    themeBtn.setAttribute("aria-label", lbl);
+    themeBtn.setAttribute("title", lbl);
   }
 
-  if (themeBtn && metaScheme) {
+  if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       const current = getRenderedScheme();
       const target = current === "dark" ? "light" : "dark";
       const sysScheme = darkMql.matches ? "dark" : "light";
       if (target === sysScheme) {
         safeSetStorage("color-scheme", null);
-        metaScheme.content = "light dark";
+        applySchemeState(null);
       } else {
         safeSetStorage("color-scheme", target);
-        metaScheme.content = target;
+        applySchemeState(target);
       }
       syncThemeButtonUI();
     });
     darkMql.addEventListener("change", syncThemeButtonUI);
     window.addEventListener("storage", function (ev) {
       if (ev.key === "color-scheme") {
-        metaScheme.content = ev.newValue || "light dark";
+        applySchemeState(ev.newValue);
         syncThemeButtonUI();
       }
     });
@@ -4178,7 +4343,9 @@ Output: {"reasoning": "Maintains formal executive tone, states clear contractual
     desktopTocBtn.addEventListener("click", function () {
       const collapsed = document.body.classList.toggle("toc-collapsed");
       desktopTocBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      desktopTocBtn.textContent = collapsed ? T.show_toc : T.hide_toc;
+      const lbl = collapsed ? T.show_toc : T.hide_toc;
+      desktopTocBtn.setAttribute("aria-label", lbl);
+      desktopTocBtn.setAttribute("title", lbl);
     });
   }
 

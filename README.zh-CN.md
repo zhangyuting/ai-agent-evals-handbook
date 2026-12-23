@@ -28,7 +28,7 @@
 >
 > | 通道与形态 | 简体中文版（`v1.0`） | English Edition (`v1.0`) | 适用场景 |
 > | :--- | :--- | :--- | :--- |
-> | **⚡ 快车道：10 大实战案例库** | [**在线交互筛选版（推荐）**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [GitHub 直读](case-studies/zh/README.md) | [**Interactive Case Explorer**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [Markdown](case-studies/en/README.md) | **急用救火 / 架构师面试**：3 分钟抄走生产评估方案、Python 断言与红线看板 |
+> | **⚡ 实战篇：10 个业务场景案例集** | [**在线阅读与筛选**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [GitHub 直读](case-studies/zh/README.md) | [**Online Case Studies**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [Markdown](case-studies/en/README.md) | **具体业务落地与方案设计**：从十类高频场景切入，获取分步评估防线与 Python 参考代码 |
 > | **📖 印刷级专著（PDF）** | [GitHub 在线预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载 PDF**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *（122 页 · 3.6 MB）* | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.4 MB)* | iPad / GoodNotes 批注精读、离线收藏、A4 打印 |
 > | **📱 电子书（EPUB 3.0）** | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *（1.5 MB · EPUBCheck 校验通过）* | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(1.5 MB · EPUBCheck verified)* | Apple Books、Kindle、Calibre、微信读书 |
 > | **🌐 交互式专著（HTML）** | [**在线交互专著（中文版）**](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/) · [阅读指南](site/README.md) | [**Read Live Online (EN)**](https://zhangyuting.github.io/ai-agent-evals-handbook/en/) · [Setup Guide](site/README.md) | 12 章完整正文 + 第 5/8/12 章实时交互模拟器、暗色模式 |
@@ -154,11 +154,11 @@ make pages       # 生成并校验 GitHub Pages 静态部署包 _pages/
 
 ---
 
-## 七、十大高频实证案例库与架构师必答题（3 分钟快车道）
+## 七、十个真实业务场景评估案例集
 
-来不及从第 1 章系统啃完全书？直接切入专门面向实战救火与快速建立完整评估工程认知的 **10 篇工程实证案例库**（[**在线交互筛选版**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [**GitHub Markdown 案例库**](case-studies/zh/README.md)）——零臆造问题，每篇均锚定 **Spider 2.0、Uber QueryGPT、加航败诉判例、Stanford RegLab、BFCL、SWE-bench、ALCE、WebArena、UC Berkeley MAST、RouteLLM** 等公开实证基准与工程复盘，串联起评估工程十大核心方法论支柱：
+如果希望先从某个具体业务问题切入，可以直接阅读配套的 **十篇生产级评估案例**（[**在线阅读版**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [**GitHub Markdown 目录**](case-studies/zh/README.md)）。每篇案例围绕企业落地中最常遇到评估难题的一类 Agent 形态展开，结合行业实证与故障机理，一步步讲清常规测法为何漏检、如何用确定性代码与校准评委搭起三层防线：
 
-| # | 高频实战场景与实证痛点 | 核心破局评估架构与门禁 | 实证案例 |
+| # | 业务场景与核心评估难题 | 落地方案与准入基线 | 阅读案例 |
 | :-: | :--- | :--- | :--- |
 | **01** | **Text-to-SQL 与数据分析 Agent** —— *Spider 2.0 企业库通过率骤降至 15%–21%，语法全绿却因扇出/漏过滤算错核心口径* | 只读 AST 门禁 + 种子库结果集不变量断言 + 模糊问句澄清二元评委 | [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) · [EN](case-studies/en/01-text-to-sql-and-data-agent.md) |
 | **02** | **客服售后与资金写操作 Agent** —— *加航败诉判例与 RLHF 顺从偏差下，如何既防话术套现乱退钱又防死板拒赔？* | 硬资格上限下沉宿主代码 + 复合准则拆分为二元评委（$\kappa > 0.80$）+ Rogan-Gladen 门禁 | [中文](case-studies/zh/02-refund-and-action-agent.md) · [EN](case-studies/en/02-refund-and-action-agent.md) |

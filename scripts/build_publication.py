@@ -1274,6 +1274,12 @@ def assemble_web_reader_html(
         ensure_ascii=False,
     )
 
+    is_en = lang == "en"
+    nav_book_lbl = "Monograph" if is_en else "专著正文"
+    nav_cases_lbl = "Case Studies" if is_en else "实战案例"
+    nav_lang_lbl = "中文" if is_en else "EN"
+    brand_short = cfg["title"]
+
     return f"""<!DOCTYPE html>
 <html lang="{cfg['html_lang']}">
 <head>
@@ -1282,8 +1288,11 @@ def assemble_web_reader_html(
   <meta name="color-scheme" content="light dark">
   <script>
     try {{
-      document.querySelector('meta[name="color-scheme"]').content =
-        localStorage.getItem("color-scheme") ?? "light dark";
+      var _s = localStorage.getItem("color-scheme");
+      if (_s === "dark" || _s === "light") {{
+        document.querySelector('meta[name="color-scheme"]').content = _s;
+        document.documentElement.dataset.theme = _s;
+      }}
     }} catch (_) {{}}
   </script>
   <title>{html.escape(cfg['title'])}{sep}{html.escape(cfg['subtitle'])}</title>
@@ -1302,6 +1311,9 @@ def assemble_web_reader_html(
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
   <script type="application/ld+json">{reader_jsonld}</script>
   <style>
@@ -1313,32 +1325,35 @@ def assemble_web_reader_html(
 
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="btn-chrome" id="mobile-toc-open" aria-label="{html.escape(cfg['mobile_open_aria'])}" aria-expanded="false" aria-controls="mobile-toc-drawer">
-        {html.escape(cfg['mobile_open_lbl'])}
+      <button type="button" class="icon-btn" id="mobile-toc-open" aria-label="{html.escape(cfg['mobile_open_aria'])}" aria-expanded="false" aria-controls="mobile-toc-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <a class="topbar-brand" href="#top-masthead">
-        <span class="topbar-badge">{html.escape(cfg['edition'])}</span>
-        <span class="topbar-title">{html.escape(cfg['title'])}{sep}{html.escape(cfg['subtitle'])}</span>
+      <button type="button" class="icon-btn" id="desktop-toc-toggle" aria-expanded="true" aria-label="{html.escape(cfg['hide_toc'])}" title="{html.escape(cfg['hide_toc'])}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <a class="topbar-brand" href="../index.html">
+        <span class="topbar-title">{html.escape(brand_short)}</span>
       </a>
     </div>
-    <div class="topbar-actions">
-      <a class="btn-chrome" href="../index.html">{html.escape(cfg['hub_link_lbl'])}</a>
-      <a class="btn-chrome" href="{cfg['cases_link_href']}">{html.escape(cfg['cases_link_lbl'])}</a>
-      <a class="btn-chrome" href="{cfg['switch_lang_href']}">{html.escape(cfg['switch_lang_lbl'])}</a>
-      <button type="button" class="btn-chrome" id="desktop-toc-toggle" aria-expanded="true">{html.escape(cfg['hide_toc'])}</button>
-      <a class="btn-chrome btn-chrome-primary" href="{pdf_href}" target="_blank" rel="noopener">{html.escape(cfg['dl_pdf_top'])}</a>
-      <a class="btn-chrome" href="{epub_href}" download>{html.escape(cfg['dl_epub_top'])}</a>
-      <button type="button" class="btn-chrome" id="theme-toggle-btn" aria-label="{html.escape(cfg['theme_aria'])}">
-        <span id="theme-toggle-label">{html.escape(cfg['theme_init_lbl'])}</span>
+    <nav class="topbar-actions" aria-label="Primary">
+      <a class="topbar-nav-link" href="#top-masthead" aria-current="page">{html.escape(nav_book_lbl)}</a>
+      <a class="topbar-nav-link" href="{cfg['cases_link_href']}">{html.escape(nav_cases_lbl)}</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <a class="topbar-nav-link topbar-hide-mobile" href="{pdf_href}" target="_blank" rel="noopener">PDF</a>
+      <a class="topbar-nav-link topbar-hide-mobile" href="{epub_href}" download>EPUB</a>
+      <a class="topbar-nav-link" href="{cfg['switch_lang_href']}">{html.escape(nav_lang_lbl)}</a>
+      <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="{html.escape(cfg['theme_aria'])}" title="{html.escape(cfg['theme_aria'])}">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-    </div>
+    </nav>
   </header>
 
   <dialog class="Drawer" id="mobile-toc-drawer" aria-label="{html.escape(cfg['mobile_drawer_aria'])}">
     <div class="Drawer-sheet">
       <div class="Drawer-top">
         <strong>{html.escape(cfg['mobile_drawer_title'])}</strong>
-        <button type="button" class="btn-chrome" id="mobile-toc-close" aria-label="{html.escape(cfg['mobile_close_aria'])}" autofocus>{html.escape(cfg['mobile_close_lbl'])}</button>
+        <button type="button" class="icon-btn" id="mobile-toc-close" aria-label="{html.escape(cfg['mobile_close_aria'])}" autofocus>✕</button>
       </div>
       {mobile_toc}
     </div>
@@ -1360,7 +1375,6 @@ def assemble_web_reader_html(
             <a class="btn-chrome" href="{epub_href}" download>{html.escape(cfg['hero_btn_epub'])}</a>
             <a class="btn-chrome" href="{cfg['cases_link_href']}">{html.escape(cfg['hero_btn_cases'])}</a>
             <a class="btn-chrome" href="#lab-widget-1">{html.escape(cfg['hero_btn_lab'])}</a>
-            <a class="btn-chrome" href="{cfg['switch_lang_href']}">{html.escape(cfg['switch_lang_lbl'])}</a>
           </div>
           <div class="book-hero-meta">
             {cfg['hero_meta_fmt'].format(count=total_count)}
@@ -1389,8 +1403,7 @@ def assemble_web_reader_html(
 
 
 def assemble_bilingual_hub_html(web_css: str) -> str:
-    """Assemble sleek, self-contained Bilingual Edition Hub at site/index.html."""
-    emblem = get_hub_brand_mark_svg()
+    """Assemble calm, editorial Bilingual Edition Hub at site/index.html (zero colored stripe clichés)."""
     hub_jsonld = json.dumps(
         {
             "@context": "https://schema.org",
@@ -1464,12 +1477,15 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
   <meta name="color-scheme" content="light dark">
   <script>
     try {{
-      document.querySelector('meta[name="color-scheme"]').content =
-        localStorage.getItem("color-scheme") ?? "light dark";
+      var _s = localStorage.getItem("color-scheme");
+      if (_s === "dark" || _s === "light") {{
+        document.querySelector('meta[name="color-scheme"]').content = _s;
+        document.documentElement.dataset.theme = _s;
+      }}
     }} catch (_) {{}}
   </script>
   <title>AI Agent Evaluation Engineering · AI Agent 评估工程 — Yuting (v1.0)</title>
-  <meta name="description" content="Bilingual open-source engineering monograph on AI Agent evaluation by Yuting (v1.0, December 2026) — Print PDF, EPUB 3.0, 3 live simulators, and 6 deterministic Python labs.">
+  <meta name="description" content="Bilingual open-source engineering monograph and 10 production case studies on AI Agent evaluation by Yuting (v1.0, December 2026) — Print PDF, EPUB 3.0, 3 live simulators, and 6 deterministic Python labs.">
   <meta name="keywords" content="AI Agent Evaluation, LLM Evals, LLM-as-a-Judge, Rogan-Gladen, Error Analysis, RAG Evaluation, MCP Tool Use, Guardrails, Model Cascades, AI Agent 评估工程, 大模型评估">
   <meta name="author" content="Yuting">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -1480,140 +1496,160 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="AI Agent Evaluation Engineering · AI Agent 评估工程">
-  <meta property="og:description" content="Open-source bilingual monograph by Yuting (v1.0, December 2026) with Print PDF, EPUB 3.0, 3 live browser simulators, and 6 deterministic Python evaluation labs.">
+  <meta property="og:description" content="Open-source bilingual monograph and 10 production case studies by Yuting (v1.0, December 2026) with Print PDF, EPUB 3.0, 3 live simulators, and 6 Python evaluation labs.">
   <meta property="og:image" content="assets/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
   <script type="application/ld+json">{hub_jsonld}</script>
   <style>
 {web_css}
     .hub-wrap {{
-      max-inline-size: 62rem;
+      max-inline-size: 56rem;
       margin: 0 auto;
-      padding: calc(var(--topbar-h) + 3.1rem) clamp(1.5rem, 4vw, 2.5rem) 5.5rem;
+      padding: 3.5rem clamp(1.5rem, 5vw, 3rem) 6rem;
     }}
-    .hub-hero {{
-      text-align: center;
-      margin-block-end: 3.1rem;
+    .hub-header {{
+      padding-block-end: 2.6rem;
+      margin-block-end: 2.8rem;
+      border-block-end: 1px solid var(--border);
     }}
-    .hub-emblem {{
-      inline-size: 5.25rem;
-      block-size: 5.25rem;
-      margin: 0 auto 1.25rem;
+    .hub-eyebrow {{
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-block-end: 0.9rem;
     }}
-    .hub-emblem svg {{
-      inline-size: 100%;
-      block-size: 100%;
-      display: block;
+    .hub-title {{
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4vw, 2.95rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--ink);
+      margin: 0 0 0.75rem 0;
     }}
-    .hub-grid {{
+    .hub-subtitle {{
+      font-size: 1.1rem;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+      max-inline-size: 44rem;
+      margin: 0 0 1.25rem 0;
+    }}
+    .hub-byline {{
+      font-size: 0.84rem;
+      color: var(--muted);
+    }}
+    .hub-editions {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr));
-      gap: 1.85rem;
-      margin-block-end: 2.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: 2.5rem;
+      padding-block-end: 3rem;
+      margin-block-end: 3rem;
+      border-block-end: 1px solid var(--border);
     }}
-    .hub-card {{
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-block-start: 3.5px solid var(--accent);
-      border-radius: 12px;
-      padding: 2rem 2rem;
+    .hub-edition-col {{
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.45rem;
+      gap: 1.5rem;
     }}
-    .hub-card-kicker {{
+    .hub-edition-label {{
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-block-end: 0.5rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-block-end: 0.55rem;
     }}
-    .hub-card-title {{
+    .hub-edition-name {{
       font-family: var(--font-serif);
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--ink);
-      margin: 0 0 0.5rem 0;
-      line-height: 1.34;
+      margin: 0 0 0.45rem 0;
+      line-height: 1.3;
     }}
-    .hub-card-sub {{
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin: 0 0 0.95rem 0;
-      line-height: 1.62;
-    }}
-    .hub-card-desc {{
-      font-size: 0.91rem;
-      color: var(--ink-secondary);
+    .hub-edition-desc {{
+      font-size: 0.92rem;
       line-height: 1.76;
-      margin: 0 0 1.1rem 0;
+      color: var(--ink-secondary);
+      margin: 0 0 0.85rem 0;
     }}
-    .hub-card-specs {{
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+    .hub-edition-formats {{
+      font-size: 0.81rem;
       color: var(--muted);
-      background-color: var(--bg-subtle);
-      border-radius: 6px;
-      padding: 0.5rem 0.75rem;
+    }}
+    .hub-edition-formats a {{
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      margin-inline-end: 0.85rem;
+    }}
+    .hub-edition-formats a:hover {{
+      color: var(--accent);
     }}
     .hub-actions {{
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
     }}
-    .hub-section {{
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.85rem 2rem;
-      margin-block-end: 2.2rem;
+    .hub-dir-section {{
+      margin-block-end: 3rem;
     }}
-    .hub-section h2 {{
-      font-size: 1.08rem;
-      margin: 0 0 1.15rem 0;
-      color: var(--ink);
+    .hub-dir-heading {{
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem 0;
     }}
-    .hub-labs-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
-      gap: 1.25rem;
-    }}
-    .hub-lab-card {{
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.2rem 1.25rem;
+    .hub-list-row {{
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 0.95rem;
-      font-size: 0.86rem;
-      line-height: 1.68;
+      gap: 0.75rem 1.5rem;
+      padding: 0.95rem 0;
+      border-block-start: 1px solid var(--border);
+    }}
+    .hub-list-row:last-child {{
+      border-block-end: 1px solid var(--border);
+    }}
+    .hub-list-main {{
+      flex: 1 1 24rem;
+      font-size: 0.9rem;
+      line-height: 1.66;
       color: var(--ink-secondary);
     }}
-    .hub-lab-card strong {{
-      display: block;
+    .hub-list-main strong {{
       color: var(--ink);
-      font-size: 0.94rem;
-      margin-block-end: 0.35rem;
+      font-weight: 600;
+      margin-inline-end: 0.45rem;
     }}
-    .hub-parts-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-      gap: 1.25rem;
-      font-size: 0.88rem;
-      line-height: 1.72;
-      color: var(--ink-secondary);
+    .hub-list-links {{
+      display: flex;
+      gap: 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      white-space: nowrap;
     }}
-    .hub-parts-grid strong {{
-      display: block;
+    .hub-list-links a {{
       color: var(--accent);
-      margin-block-end: 0.3rem;
+      text-decoration: none;
+    }}
+    .hub-list-links a:hover {{
+      text-decoration: underline;
     }}
   </style>
 </head>
@@ -1621,176 +1657,149 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
   <header class="topbar">
     <div class="topbar-left">
       <a class="topbar-brand" href="#hub-top">
-        <span class="topbar-badge">v1.0 · 2026.12</span>
-        <span class="topbar-title">AI Agent Evaluation Engineering · AI Agent 评估工程</span>
+        <span class="topbar-title">AI Agent Evaluation Engineering</span>
       </a>
     </div>
-    <div class="topbar-actions">
-      <a class="btn-chrome" href="cases/index.html">10 Case Playbooks · 实战案例库</a>
-      <a class="btn-chrome btn-chrome-primary" href="en/index.html">English Reader</a>
-      <a class="btn-chrome btn-chrome-primary" href="zh/index.html">中文在线阅读</a>
-      <button type="button" class="btn-chrome" id="hub-theme-btn" aria-label="Toggle color theme">
-        <span id="hub-theme-lbl">Dark Mode · 深色</span>
+    <nav class="topbar-actions" aria-label="Primary">
+      <a class="topbar-nav-link" href="en/index.html">English</a>
+      <a class="topbar-nav-link" href="zh/index.html">简体中文</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <a class="topbar-nav-link" href="cases/index.html">Case Studies · 实战案例</a>
+      <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-    </div>
+    </nav>
   </header>
 
   <main class="hub-wrap" id="hub-top">
-    <header class="hub-hero">
-      <div class="hub-emblem">{emblem}</div>
-      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; 10 EMPIRICAL CASE PLAYBOOKS</div>
-      <h1 class="book-hero-title">AI Agent Evaluation Engineering</h1>
-      <p class="book-hero-subtitle">
+    <header class="hub-header">
+      <div class="hub-eyebrow">OPEN-SOURCE ENGINEERING MONOGRAPH &amp; PRODUCTION CASE STUDIES · v1.0</div>
+      <h1 class="hub-title">AI Agent Evaluation Engineering</h1>
+      <p class="hub-subtitle">
         From Error Analysis and Statistical Calibration to Production Improvement<br>
         <span lang="zh-CN">AI Agent 评估工程：从误差分析、统计校准到生产级持续改进</span>
       </p>
-      <div class="book-hero-meta">
-        By <strong>Yuting</strong> · v1.0 · December 2026 / 2026 年 12 月 · Inspired by <em>Evals for AI Engineers</em> (Shreya Shankar &amp; Hamel Husain)
+      <div class="hub-byline">
+        By <strong>Yuting</strong> · December 2026 · Inspired by <em>Evals for AI Engineers</em> (Shreya Shankar &amp; Hamel Husain)
       </div>
     </header>
 
-    <section class="hub-section" style="border-block-start:3.5px solid #d97706;" aria-label="Fast Track Field Case Playbooks">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-        <div style="flex:1 1 26rem;">
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;color:var(--warn);margin-bottom:0.45rem;">FAST TRACK · 10 EMPIRICAL PRODUCTION CASE PLAYBOOKS</div>
-          <h2 style="font-size:1.22rem;margin:0 0 0.5rem 0;line-height:1.4;">10 High-Frequency Agent Evaluation Blueprints · 十大高频实战案例库</h2>
-          <p style="font-size:0.91rem;line-height:1.72;color:var(--ink-secondary);margin:0;">
-            Grounded in peer-reviewed benchmarks and production postmortems—master the complete Evaluation Engineering system through 10 self-contained playbooks with Python 3.12 assertions and launch scorecards.<br>
-            <span lang="zh-CN">基于行业公开实证基准与工程复盘：用 10 个高频实战切口快速建立完整评估工程体系，一键复用 Python 确定性断言与上线红线看板。</span>
-          </p>
-        </div>
-        <div class="hub-actions">
-          <a class="btn-chrome btn-chrome-primary" href="cases/en/index.html">Explore 10 Playbooks (EN) →</a>
-          <a class="btn-chrome btn-chrome-primary" href="cases/zh/index.html">进入中文实战案例库 →</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="hub-grid" aria-label="Language Editions">
-      <article class="hub-card" lang="en">
+    <section class="hub-editions" aria-label="Language Editions">
+      <article class="hub-edition-col" lang="en">
         <div>
-          <div class="hub-card-kicker">ENGLISH EDITION · v1.0 · DECEMBER 2026</div>
-          <h2 class="hub-card-title">AI Agent Evaluation Engineering</h2>
-          <p class="hub-card-sub">From Error Analysis and Statistical Calibration to Production Improvement</p>
-          <p class="hub-card-desc">
-            Four parts and twelve chapters written in idiomatic engineering English: the Three Gulfs diagnostic framework, trace open &amp; axial coding, multi-annotator agreement, Rogan-Gladen calibrated judges, RAG &amp; multi-step tool heatmaps, sub-millisecond guardrails, and calibrated model cascades.
+          <div class="hub-edition-label">ENGLISH EDITION</div>
+          <h2 class="hub-edition-name">Monograph &amp; Case Studies</h2>
+          <p class="hub-edition-desc">
+            Twelve chapters covering the complete Analyze → Measure → Improve lifecycle—paired with 10 self-contained production case studies, three interactive statistical simulators, and six offline Python 3.12 labs.
           </p>
-          <div class="hub-card-specs">138 pp A4 PDF (1.4 MB) · EPUB 3.0 (1.5 MB) · 18 SVGs · 3 Live Simulators</div>
+          <div class="hub-edition-formats">
+            Offline editions:
+            <a href="../dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf" target="_blank" rel="noopener">Print PDF (138 pp)</a>
+            <a href="../dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub" download>EPUB 3.0</a>
+          </div>
         </div>
         <div class="hub-actions">
-          <a class="btn-chrome btn-chrome-primary" href="en/index.html">Read Online (Interactive)</a>
-          <a class="btn-chrome" href="../dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf" target="_blank" rel="noopener">Print PDF</a>
-          <a class="btn-chrome" href="../dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub" download>EPUB 3.0</a>
+          <a class="btn-chrome btn-chrome-primary" href="en/index.html">Read 12-Chapter Book →</a>
+          <a class="btn-chrome" href="cases/en/index.html">10 Case Studies</a>
         </div>
       </article>
 
-      <article class="hub-card" lang="zh-CN">
+      <article class="hub-edition-col" lang="zh-CN">
         <div>
-          <div class="hub-card-kicker">简体中文版 · v1.0 · 2026 年 12 月</div>
-          <h2 class="hub-card-title">AI Agent 评估工程</h2>
-          <p class="hub-card-sub">从误差分析、统计校准到生产级持续改进</p>
-          <p class="hub-card-desc">
-            面向一线 AI Agent 开发者与架构师的四部分十二章完整方法论：涵盖三大鸿沟故障分诊、完整轨迹首错编码、评分准则拆分与一致性校准、Rogan-Gladen 置信区间门禁、RAG 与多步工具转移热力图、毫秒级护栏及离线校准模型级联。
+          <div class="hub-edition-label">简体中文版</div>
+          <h2 class="hub-edition-name">系统专著与实战案例集</h2>
+          <p class="hub-edition-desc">
+            面向一线 AI Agent 开发者与架构师的四部分十二章完整方法论，配套十个真实业务场景的落地评估指南、三组浏览器实时交互实验台与两秒离线复现的 Python 评估代码库。
           </p>
-          <div class="hub-card-specs">122 页 A4 PDF (3.6 MB) · EPUB 3.0 (1.5 MB) · 18 幅矢量图 · 3 组交互实验台</div>
+          <div class="hub-edition-formats">
+            离线电子书下载：
+            <a href="../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf" target="_blank" rel="noopener">印刷级 PDF（122 页）</a>
+            <a href="../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub" download>EPUB 3.0 电子书</a>
+          </div>
         </div>
         <div class="hub-actions">
-          <a class="btn-chrome btn-chrome-primary" href="zh/index.html">在线阅读（含交互实验台）</a>
-          <a class="btn-chrome" href="../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf" target="_blank" rel="noopener">下载印刷级 PDF</a>
-          <a class="btn-chrome" href="../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub" download>下载 EPUB 3.0</a>
+          <a class="btn-chrome btn-chrome-primary" href="zh/index.html">阅读 12 章完整专著 →</a>
+          <a class="btn-chrome" href="cases/zh/index.html">浏览 10 个实战案例</a>
         </div>
       </article>
     </section>
 
-    <section class="hub-section" aria-label="Interactive Simulators">
-      <h2>Jump Straight Into the 3 Live Browser Simulators · 直达三组在线交互实验台</h2>
-      <div class="hub-labs-grid">
-        <div class="hub-lab-card">
-          <div>
-            <strong>Ch 5 · Rogan-Gladen 95% CI Launch Gate</strong>
-            Tune judge TPR/TNR and production sample size to inspect bias-corrected pass rates and launch-blocking lower bounds.<br>
-            <span lang="zh-CN">第 5 章：调节评委灵敏度/特异度与样本量，实时观察纠偏后的 95% 置信下界门禁。</span>
-          </div>
-          <div class="hub-actions">
-            <a class="btn-chrome" href="en/index.html#lab-widget-1">Open (EN)</a>
-            <a class="btn-chrome" href="zh/index.html#lab-widget-1">打开中文版</a>
-          </div>
+    <section class="hub-dir-section" aria-label="Interactive Browser Simulators">
+      <h2 class="hub-dir-heading">Interactive Simulators · 在线交互实验台</h2>
+      <div class="hub-list-row">
+        <div class="hub-list-main">
+          <strong>Ch 5 · Rogan-Gladen 95% CI Launch Gate</strong>
+          Adjust judge sensitivity (TPR), specificity (TNR), and sample size to inspect bias-corrected confidence lower bounds. · 调节评委灵敏度与样本量，直观理解纠偏后的 95% 置信下界门禁。
         </div>
-        <div class="hub-lab-card">
-          <div>
-            <strong>Ch 8 · 2D State-Transition Failure Heatmap</strong>
-            Compare OpsPilot v0.1 vs. v0.2 across all 6x6 agent transitions (76 failures → 21) and inspect hotspots interactively.<br>
-            <span lang="zh-CN">第 8 章：对比修复前后的 6×6 状态转移失败矩阵（76 次降至 21 次），交互定位故障热点。</span>
-          </div>
-          <div class="hub-actions">
-            <a class="btn-chrome" href="en/index.html#lab-widget-2">Open (EN)</a>
-            <a class="btn-chrome" href="zh/index.html#lab-widget-2">打开中文版</a>
-          </div>
+        <div class="hub-list-links">
+          <a href="en/index.html#lab-widget-1">English →</a>
+          <a href="zh/index.html#lab-widget-1">中文版 →</a>
         </div>
-        <div class="hub-lab-card">
-          <div>
-            <strong>Ch 12 · Model Cascade Threshold Calibrator</strong>
-            Sweep confidence thresholds across proxy vs. frontier models to balance daily inference spend against oracle agreement.<br>
-            <span lang="zh-CN">第 12 章：滑动置信阈值，实时权衡每日推理成本降幅与端到端精度一致性。</span>
-          </div>
-          <div class="hub-actions">
-            <a class="btn-chrome" href="en/index.html#lab-widget-3">Open (EN)</a>
-            <a class="btn-chrome" href="zh/index.html#lab-widget-3">打开中文版</a>
-          </div>
+      </div>
+      <div class="hub-list-row">
+        <div class="hub-list-main">
+          <strong>Ch 8 · 2D State-Transition Failure Heatmap</strong>
+          Compare multi-step tool failures across 6×6 agent state transitions (76 failures reduced to 21). · 交互式排查多步工具调用的 6×6 状态转移故障热点。
+        </div>
+        <div class="hub-list-links">
+          <a href="en/index.html#lab-widget-2">English →</a>
+          <a href="zh/index.html#lab-widget-2">中文版 →</a>
+        </div>
+      </div>
+      <div class="hub-list-row">
+        <div class="hub-list-main">
+          <strong>Ch 12 · Model Cascade Threshold Calibrator</strong>
+          Sweep routing confidence cutoffs to balance daily inference spend against frontier-model agreement. · 滑动级联置信度阈值，实时权衡每日推理成本降幅与端到端精度。
+        </div>
+        <div class="hub-list-links">
+          <a href="en/index.html#lab-widget-3">English →</a>
+          <a href="zh/index.html#lab-widget-3">中文版 →</a>
         </div>
       </div>
     </section>
 
-    <section class="hub-section" aria-label="Four-Part Architecture">
-      <h2>Four-Part Monograph Architecture · 四部分十二章体系</h2>
-      <div class="hub-parts-grid">
-        <div>
-          <strong>Part I · Foundations (Ch 1–2)</strong>
-          Agent vs. application boundary, Three Gulfs compass, five agent components, and absolute vs. comparative evaluation.<br>
-          <span lang="zh-CN">第一部分 评估基础：系统边界、三大鸿沟与基础组件。</span>
-        </div>
-        <div>
-          <strong>Part II · Analyze (Ch 3–4)</strong>
-          Dimension-tuple synthesis, open &amp; axial trace coding, theoretical saturation, and multi-annotator criterion splitting.<br>
-          <span lang="zh-CN">第二部分 分析阶段：系统化误差分析与协同标注一致性。</span>
-        </div>
-        <div>
-          <strong>Part III · Measure (Ch 5–8)</strong>
-          Code assertions, Rogan-Gladen calibrated judges, multi-turn &amp; memory checks, decoupled RAG, and 2D tool failure heatmaps.<br>
-          <span lang="zh-CN">第三部分 度量阶段：自动评估器校准、多轮、RAG 与工具热力图。</span>
-        </div>
-        <div>
-          <strong>Part IV · Production (Ch 9–12)</strong>
-          CI golden sets, sub-millisecond guardrails, 30-second review UIs, trace EDA clustering, and calibrated model cascades.<br>
-          <span lang="zh-CN">第四部分 生产与持续改进：CI/CD 护栏、审阅界面、轨迹分析与级联降本。</span>
-        </div>
+    <footer class="book-footer">
+      <div>
+        <strong>AI Agent Evaluation Engineering · AI Agent 评估工程</strong> · Yuting · v1.0 (December 2026)
       </div>
-    </section>
+      <div>MIT License · Print PDF · EPUB 3.0 · Python 3.12 Labs</div>
+    </footer>
   </main>
 
   <script>
   (function () {{
+    "use strict";
     const meta = document.querySelector('meta[name="color-scheme"]');
-    const btn = document.getElementById("hub-theme-btn");
-    const lbl = document.getElementById("hub-theme-lbl");
+    const btn = document.getElementById("theme-toggle-btn");
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
     function cur() {{
+      const dt = document.documentElement.dataset.theme;
+      if (dt === "dark" || dt === "light") return dt;
       const c = meta ? meta.content : "light dark";
       return (c === "dark" || c === "light") ? c : (mql.matches ? "dark" : "light");
     }}
-    function sync() {{
-      if (!lbl) return;
-      lbl.textContent = cur() === "dark" ? "Light Paper · 浅色" : "Dark Mode · 深色";
+    function apply(val) {{
+      if (val === "dark" || val === "light") {{
+        if (meta) meta.content = val;
+        document.documentElement.dataset.theme = val;
+      }} else {{
+        if (meta) meta.content = "light dark";
+        delete document.documentElement.dataset.theme;
+      }}
     }}
-    if (btn && meta) {{
+    if (btn) {{
       btn.addEventListener("click", function () {{
         const next = cur() === "dark" ? "light" : "dark";
-        meta.content = next;
-        try {{ localStorage.setItem("color-scheme", next); }} catch (_) {{}}
-        sync();
+        const sys = mql.matches ? "dark" : "light";
+        if (next === sys) {{
+          try {{ localStorage.removeItem("color-scheme"); }} catch (_) {{}}
+          apply(null);
+        }} else {{
+          try {{ localStorage.setItem("color-scheme", next); }} catch (_) {{}}
+          apply(next);
+        }}
       }});
-      mql.addEventListener("change", sync);
-      sync();
     }}
   }})();
   </script>
@@ -1800,7 +1809,7 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
 
 
 def verify_web_reader_in_chrome(site_path: Path) -> dict[str, Any]:
-    """Verify site/{lang}/index.html in headless Google Chrome (0 console/page errors across all interactive widgets)."""
+    """Verify site/{lang}/index.html in headless Google Chrome (0 console/page errors + working dark-mode toggle)."""
     console_errors: list[str] = []
     page_errors: list[str] = []
 
@@ -1814,7 +1823,20 @@ def verify_web_reader_in_chrome(site_path: Path) -> dict[str, Any]:
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(site_path.resolve().as_uri(), wait_until="load")
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(180)
+
+        # Verify dark mode toggle physically flips computed body background color
+        if page.locator("#theme-toggle-btn").count() > 0:
+            bg_before = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+            page.locator("#theme-toggle-btn").click()
+            page.wait_for_timeout(60)
+            bg_after = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+            if bg_before == bg_after:
+                raise RuntimeError(
+                    f"Dark mode toggle failed to change background in {site_path}: stayed {bg_before}"
+                )
+            page.locator("#theme-toggle-btn").click()
+            page.wait_for_timeout(60)
 
         if page.locator('[data-w1-preset="approved"]').count() > 0:
             page.locator('[data-w1-preset="approved"]').click()

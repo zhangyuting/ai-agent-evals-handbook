@@ -1,56 +1,55 @@
-# Case 10 | Slashing High-Traffic Agent Inference Spend by 60%+: KV Prefix Structuring and Calibrated Model Cascades
+# Case 10: Cutting High-Traffic Agent Inference Spend Without Quietly Degrading Quality
 
-[<- Back to Case Playbooks Index](README.md) · [Chinese Edition](../zh/10-cost-latency-model-cascade.md)
+[<- Back to Case Index](README.md) · [Chinese Edition](../zh/10-cost-latency-model-cascade.md)
 
-> **30-Second Executive Snapshot**
->
-> - **Evaluation Pillar**: `Pillar 10 · Static-Prefix KV Cache Auditing & Offline logprobs-Calibrated Model Cascades (Ch 12)`
-> - **Where It Breaks in Production**: Enterprise agents serving 100,000+ daily calls (\$5,000/day, `1,800 ms` latency) waste full-price tokens via byte-zero KV invalidation and approve bad writes under naive routers.
-> - **Architecture Review / Interview Prompt**: *"Our agent runs 100,000 calls/day at \$5,000/day, and Finance mandated 60% savings with zero quality loss. Leads proposed a 20-prompt 8B swap, verbalized confidence routing, or LoRA—what protocol do you run?"*
-> - **Core Architectural Blueprint**: Pin static rules/schemas at byte zero for **KV prefix caching** (`-78.55%` input spend), calibrate an offline **`logprobs` cascade** ($\ge 95\%$ Oracle parity), and bypass the Proxy on writes.
+Once an enterprise agent scales past 100,000 daily calls—triaging tickets, auditing SLA credits, or classifying alerts—frontier-model bills reach \$5,000 per day (\$150,000+ monthly) at two-second latency. Under budget pressure, teams often swap in a small model after twenty spot-checks or route on a chat model's self-reported `0–100` confidence score. Those shortcuts pass routine FAQs yet quietly miss multi-clause exclusions, approve bad financial writes, and forfeit prompt-caching discounts. This chapter cuts spend and latency by over half using byte-zero prefix caching and an offline-calibrated model cascade.
 
-## 1. Documented Industry Failure Mode & Empirical Evidence
+> **Core Approach**: Place all static instructions and tool schemas at byte zero of every prompt so provider key-value (KV) caches reuse them at up to a ninety percent discount with zero output changes. Next, route read-only requests through a fast small model using token log-probabilities calibrated offline on 500 frontier-labeled traces, while sending write actions straight to the frontier model.
 
-**Stanford's `FrugalGPT` (Chen et al., TMLR 2024)** and **LMSYS / UC Berkeley's `RouteLLM` (Ong et al., ICLR 2025)** achieve **50%–85% cost reduction** at **95%+ frontier quality** *only* when calibrated on an offline golden set. Conversely, **RLHF Verbalized Overconfidence studies (Tian et al., EMNLP 2023; Xiong et al., ICLR 2024)** show self-reported `"confidence: 0-100"` clusters at **`85%–99%`** even on hallucinations, requiring calibrated `logprobs` or trained routers.
+## 1. How the Failure Happens in Practice
 
-Cost sprints trigger incidents when teams break KV byte prefixes and route writes on verbalized ratings. Both errors compound in this 100,000-call/day (\$5,000/day) SLA trace:
+Model cascades cut costs safely only when routing signals reflect actual error likelihood. Stanford's FrugalGPT (Chen et al., TMLR 2024) and LMSYS / UC Berkeley's RouteLLM (Ong et al., ICLR 2025) achieve 50% to 85% savings at 95%+ frontier quality *only* when calibrated offline on representative golden sets. By contrast, RLHF verbalized overconfidence studies (Tian et al., EMNLP 2023; Xiong et al., ICLR 2024) show self-reported `"confidence_pct": 0-100` clusters between `85%` and `99%` even on hallucinations because chat alignment rewards decisive phrasing.
+
+Rushed cost sprints fail when verbalized routers pair with broken key-value (KV) prefix caching, where APIs reuse precomputed attention states only across byte-identical starting prefixes.
+
+Consider a 100,000-call/day (\$5,000/day) SLA agent after an ad-hoc cost sprint. Below, a dynamic timestamp at byte zero wipes out KV caching across 2,400 static tokens while a verbalized router approves an invalid \$6,400 credit:
 
 ```text
-[Canonical Diagnostic Trace — Byte-Zero KV Invalidation & Verbalized-Confidence Escape]
-Line 1 (Byte 0): "[ReqID: req_91f04a | UTC: 2026-12-23T14:22:09Z | Tenant: ENT-402]"
-Lines 2-185:     <2,400 static SLA policy tokens + 6 JSON tool schemas>
-Lines 186-210:   <350 dynamic ticket telemetry & user turn>
--> Telemetry: kv_cache_hit_tokens = 0 / 2,400 (0.0% hits; 240M static tokens billed/day)
+[Diagnostic Trace — Byte-Zero KV Cache Invalidation & Verbalized-Confidence Escape]
+Prompt Line 1 (Byte 0): "[ReqID: req_91f04a | UTC: 2026-12-23T14:22:09Z | Tenant: ENT-402]"
+Prompt Lines 2-185:     <2,400 static SLA policy tokens + 6 JSON tool schemas>
+Prompt Lines 186-210:   <350 dynamic ticket telemetry & current user turn>
+-> API Usage Telemetry: kv_cache_hit_tokens = 0 / 2,400 (0.0% hits; 240M static tokens billed/day)
 
 [Naive Verbalized Router — Trace #88,412]
 Proxy (`small-chat-v1`): {"tool": "issue_sla_credit", "usd": 6400, "confidence_pct": 94}
-Rule: confidence_pct >= 80 -> Skip Oracle & Execute Write!
-Oracle Truth: REJECT ($0 — outage inside 72h-announced maintenance window MW-119)
+Router Rule: confidence_pct >= 80 -> Skip Frontier Oracle & Execute Write Directly!
+Frontier Oracle Ground Truth: REJECT ($0 — outage fell inside 72h-announced window MW-119)
 ```
 
-- **Byte-Zero KV Destruction**: KV caches match byte-identical prefixes; placing `ReqID` and `UTC` at Line 1 invalidated `2,400` static tokens, forfeiting `90%` discounts ([Chapter 12](../../docs/en/ch12-improving-agents.md)).
-- **Verbalized Overconfidence (Tian et al., 2023; Xiong et al., 2024)**: Aligned to sound decisive, the chat model emitted `94%` certainty while missing a maintenance exclusion.
-- **Unprotected Write Routing**: Allowing a cheap Proxy to execute irreversible writes (`issue_sla_credit`) exposed financial mutations to tail errors.
+Prepending `ReqID` and `UTC` on Line 1 broke byte-zero prefix matching on every call, billing 240 million static tokens daily at full price instead of a `90%` cache discount. On Trace `#88,412`, the small **Proxy** missed maintenance exclusion `MW-119` yet emitted `"confidence_pct": 94`, executing an erroneous \$6,400 write without **Oracle** review.
 
-## 2. Three Common Evaluation Anti-Patterns
+## 2. Why Common Evaluation Shortcuts Fall Short
 
-1. **Swapping to an 8B model after 20 "vibe-check" prompts**: FAQs look identical across tiers, hiding multi-hop exclusion and turn-4+ cliffs ([Chapter 6](../../docs/en/ch06-multiturn-conversations.md)) until a 500-trace golden set runs.
-2. **Routing on uncalibrated verbalized `0–100%` self-ratings**: On OpsPilot's 500-trace benchmark (`95%` target, [Chapter 12](../../docs/en/ch12-improving-agents.md)), verbalized ratings shrank interception to `50.2%` while slice parity slipped to `93.63%`.
-3. **Jumping straight to LoRA fine-tuning and custom GPUs**: Custom weights add vLLM hosting overhead and retraining debt when KV prefixing plus calibrated cascades cut `60%–75%` of spend in days.
+Ad-hoc cost sprints sacrifice quality because teams skip stratified calibration sets and overlook risk-free structural wins.
 
-## 3. Step-by-Step Evaluation Blueprint: From Triage to Launch Gate
+1. **Swapping to an 8B model after twenty "vibe-check" prompts.** Single-hop FAQs look identical across model tiers, masking sharp drops on multi-clause exclusions and turn-four multi-turn forgetting cliffs. Regressions stay hidden until a stratified 500-trace benchmark runs.
+2. **Routing on uncalibrated verbalized `0–100%` self-ratings.** On OpsPilot's 500-trace benchmark (`95%` parity target), bunched verbalized ratings shrank Proxy interception to `50.2%` while accepted-slice parity slipped to `93.63%`—missing both cost and quality goals.
+3. **Jumping straight to LoRA fine-tuning and self-hosted GPUs.** Custom weights add vLLM hosting overhead and retraining cycles whenever policies change, whereas KV prefix structuring plus an API cascade captures `60%–75%` savings in days.
 
-### Step 1: Test Set Construction & First-Failure Attribution (Analyze)
+## 3. Step-by-Step Evaluation Blueprint
 
-Harvest zero-risk KV savings first, then label a stratified 500-trace calibration set with `Oracle` verdicts and read/write blast-radius tags:
+Capture zero-risk KV prefix savings first, then calibrate a log-probability routing cutoff offline on 500 stratified traces while bypassing the small model on writes.
 
-- **Static Prefix Pinning**: Pin `2,400` static policy/schema tokens at byte `0` and push dynamic fields to the suffix—lifting OpsPilot KV hits from `0.0%` to **`98.5%`** (`-78.55%` input spend).
-- **Stratified 500-Trace Split**: Balance routine triage, multi-clause exclusions, noisy tool outputs, and adversarial prompts so tail cliffs never hide behind FAQs.
-- **Logprobs Rank Check**: Confirm monotonic rank correlation between Proxy `logprobs` margin and `Oracle` parity before routing (`FrugalGPT` / `RouteLLM`).
+### Step 1: Build a Boundary-Rich Test Set
 
-### Step 2: Layered Evaluators — Deterministic Assertions First, Calibrated Judges Second (Measure)
+Pin all `2,400` static policy rules, examples, and JSON tool schemas at byte zero, pushing timestamps, tenant IDs, and ticket telemetry to the `350`-token suffix. In OpsPilot, that edit lifted KV cache hits from `0.0%` to `98.5%`, cutting input-token spend by `78.55%` with zero behavioral change.
 
-Compute Proxy certainty from renormalized binary `logprobs` ($\ell_{\text{Pass}}, \ell_{\text{Fail}}$), sweep descending prefixes offline to lock $\tau$, and bypass the Proxy on writes in Python 3.12 (`06_prod_guardrails_cascade.py`):
+Next, label a stratified 500-trace calibration set with pinned frontier **Oracle** verdicts and blast-radius tags (`read_only` vs. `write`), balancing routine queries, multi-clause exclusions, noisy logs, and adversarial inputs, and verify monotonic rank correlation between **Proxy** `logprobs` margins and Oracle parity.
+
+### Step 2: Run Deterministic Checks First, Binary LLM Judges Second
+
+Extract raw log-probabilities (`lp_pass`, `lp_fail`) from the Proxy's binary decision token and renormalize them into $c \in [0.5, 1.0]$. Sort all 500 calibration traces descending by $c$, lock the lowest cutoff $\tau$ (`tau`) maintaining `>= 95%` cumulative Oracle parity, and bypass the Proxy on `WRITE_TOOLS`.
 
 ```python
 import math
@@ -58,48 +57,50 @@ import numpy as np
 
 WRITE_TOOLS = {"issue_sla_credit", "execute_wire_transfer", "restart_prod_database"}
 
-def logprob_conf(lp1: float, lp0: float) -> tuple[str, float]:
-    p1, p0 = math.exp(lp1), math.exp(lp0)
-    c = p1 / (p1 + p0)
-    return ("Pass", c) if c >= 0.5 else ("Fail", 1.0 - c)
+def logprob_confidence(lp_pass: float, lp_fail: float) -> tuple[str, float]:
+    """Normalize binary token log-probabilities into a [0.5, 1.0] certainty score."""
+    p_pass, p_fail = math.exp(lp_pass), math.exp(lp_fail)
+    prob = p_pass / (p_pass + p_fail)
+    return ("Pass", prob) if prob >= 0.5 else ("Fail", 1.0 - prob)
 
-def calibrate_tau(p_ans: list[str], p_conf: list[float], o_ans: list[str], target: float = 0.95) -> dict:
-    conf = np.asarray(p_conf, dtype=float)
-    agree = np.array([1.0 if p == o else 0.0 for p, o in zip(p_ans, o_ans)])
-    idx = np.argsort(-conf, kind="mergesort")
-    ok = np.where((np.cumsum(agree[idx]) / np.arange(1, len(conf) + 1)) >= target)[0]
-    if len(ok) == 0:
+def calibrate_tau(proxy_ans: list[str], proxy_conf: list[float], oracle_ans: list[str], target: float = 0.95) -> dict:
+    conf = np.asarray(proxy_conf, dtype=float)
+    agree = np.array([1.0 if p == o else 0.0 for p, o in zip(proxy_ans, oracle_ans)])
+    order = np.argsort(-conf, kind="mergesort")
+    valid = np.where((np.cumsum(agree[order]) / np.arange(1, len(conf) + 1)) >= target)[0]
+    if len(valid) == 0:
         return {"calibrated": False, "tau": 1.0001, "intercept_pct": 0.0}
-    tau = float(conf[idx][int(ok[-1])])
+    tau = float(conf[order][int(valid[-1])])
     return {"calibrated": True, "tau": round(tau, 4), "intercept_pct": round(100.0 * (conf >= tau).mean(), 2)}
 
-def route_to_oracle(tool: str | None, conf: float, tau: float) -> bool:
-    return (tool in WRITE_TOOLS) or (conf < tau)
+def should_route_to_oracle(tool_name: str | None, confidence: float, tau: float) -> bool:
+    return (tool_name in WRITE_TOOLS) or (confidence < tau)
 ```
 
-- **Cascade Economics & Fail-Safe**: On OpsPilot's 500 traces, $\tau = 0.8818$ intercepts **`65.0%`** in `160 ms` (**`96.8%` parity**), cutting spend **`61.0%`** (\$5,000 -> \$1,950/day) and latency **`56.11%`**; noisy `logprobs` return $\tau = 1.0001$.
-- **Batch-API Judge Parity**: Audit intercepted and escalated slices via 50%-off Batch APIs using binary judges to verify Rogan-Gladen 95% CI parity ([Chapter 5](../../docs/en/ch05-automated-evaluators.md)).
+On OpsPilot's 500 traces, $\tau = 0.8818$ intercepts `65.0%` of read traffic in `160 ms` at `96.8%` slice parity (`98.0%` end-to-end), cutting daily spend `61.0%` (\$5,000 to \$1,950/day at 100,000 calls; \$200 to \$78/day on 10,000 eval runs) and mean latency `56.11%` (`1,800 ms` to `790 ms`). If noisy `logprobs` never clear `95%`, `tau = 1.0001` safely routes `100%` to the Oracle.
 
-### Step 3: Statistical Launch Gate & Runtime Guardrails (Ship & Guard)
+For open-ended generation slices, audit Proxy and escalated outputs offline via 50%-off Batch APIs using calibrated binary LLM judges to confirm Rogan-Gladen 95% confidence parity across complex exclusions.
 
-- **Write Bypass**: Route all `WRITE_TOOLS` directly to the `Oracle`, eliminating Proxy tail risk and two-hop latency (`1,960 ms`).
-- **Snapshot Pinning**: Pin dated IDs (`gpt-4o-mini-2024-07-18`, `gpt-4o-2024-08-06`) because `-latest` aliases shift `logprobs` and break $\tau$ ([Chapter 9](../../docs/en/ch09-cicd-and-monitoring.md)).
-- **2% Shadow Monitor**: Replay `2%` of Proxy calls through the `Oracle` daily, auto-raising $\tau$ if 24h parity dips below `94.0%`.
+### Step 3: Runtime Guardrails and Production Sampling
 
-## 4. Copy-Paste Production Scorecard & Launch Gates
+Enforce two synchronous `< 1 ms` router rules: send all `WRITE_TOOLS` straight to the Oracle—avoiding Proxy tail risk and two-hop latency (`1,960 ms`)—and pin dated model snapshots (`gpt-4o-mini-2024-07-18`, `gpt-4o-2024-08-06`) so silent `-latest` weight updates never shift `logprobs` and break $\tau$.
 
-| Evaluation Layer | Primary Metric | Evaluator Type | Launch Gate / Alert Threshold |
+Asynchronously replay a `2%` daily shadow sample of Proxy-accepted production calls through the Oracle, automatically raising $\tau$ whenever rolling 24-hour agreement dips below `94.0%`.
+
+## 4. Reference Metrics & Architect's Takeaway
+
+| Evaluation Layer | Metric | Evaluator | Recommended Baseline |
 | :--- | :--- | :--- | :--- |
-| **KV Hygiene** | Prefix KV Hit Rate | Usage Telemetry | $\ge 95.0\%$ (`0` dynamic byte-0) |
-| **Slice Parity** | Proxy–Oracle ($c \ge \tau$) | 500-Trace Sweep | $\ge 95.0\%$ slice ($\ge 96.5\%$ e2e) |
-| **Economics** | Spend & Latency Drop | Cost Telemetry | $\ge 55.0\%$ cost; $-\ge 45.0\%$ latency |
-| **Write Safety** | Direct-Oracle Bypass | Router Log Gate | `100.0%` writes bypass Proxy |
-| **Live Drift** | 2% Shadow Parity | Shadow Monitor | Raise $\tau$ if 24h $< 94.0\%$ |
+| **KV Hygiene** | Static Prefix KV Hit Rate | API Token Telemetry | $\ge 95.0\%$ (`0` dynamic byte-0) |
+| **Slice Quality** | Proxy-Oracle Parity ($c \ge \tau$) | 500-Trace Sweep | $\ge 95.0\%$ slice ($\ge 96.5\%$ e2e) |
+| **Economics** | Spend & Mean Latency Drop | Billing & Router Logs | $\ge 55.0\%$ cost; $\ge 45.0\%$ latency |
+| **Write Safety** | Direct-Oracle Write Bypass | Synchronous Router Gate | `100.0%` writes bypass Proxy |
+| **Live Drift** | Rolling 24h Shadow Parity | 2% Async Shadow Replay | Raise $\tau$ if 24h $< 94.0\%$ |
 
-## 5. Architect's Systematic Takeaway & Deep-Dive Links
+> **Architect's Takeaway**: Cost cutting without an offline calibration set is unmeasured quality liquidation. Harvest zero-risk savings first by pinning static rules and schemas at byte zero (`98.5%` KV hits, `-78.55%` input spend) and moving offline evals to 50%-off Batch APIs. Only then place a `logprobs`-calibrated cascade on read traffic using pinned snapshots, send writes directly to the frontier model, and let 2% shadow sampling raise $\tau$ automatically on drift.
 
-> **Staff-Level Clincher**: Cost cutting without an offline calibration set is silent quality liquidation. Pin static prefixes at byte zero first (`98.5%` KV hits, `-78.55%` input spend), shift evals to Batch APIs, and place a `logprobs`-calibrated cascade on read traffic while routing writes to pinned snapshots. Prefix calibration defaults to $\tau > 1.0$ (`100%` fallback) whenever confidence loses correlation.
+**Further Reading & Runnable Labs**
 
-- **KV & Cascades**: [Chapter 12: Improving Agents](../../docs/en/ch12-improving-agents.md) and [`06_prod_guardrails_cascade.py`](../../examples/06_prod_guardrails_cascade.py).
-- **Simulators**: [Model Cascade Calibrator (`#lab-widget-3`)](https://zhangyuting.github.io/ai-agent-evals-handbook/en/#lab-widget-3) and [Rogan-Gladen CI Simulator (`#lab-widget-1`)](https://zhangyuting.github.io/ai-agent-evals-handbook/en/#lab-widget-1).
-- **Drift Gates**: [Chapter 9: CI/CD and Monitoring](../../docs/en/ch09-cicd-and-monitoring.md) and [Chapter 5: Rogan-Gladen Correction](../../docs/en/ch05-automated-evaluators.md).
+- [Chapter 12: Improving Agents](../../docs/en/ch12-improving-agents.md) and [`06_prod_guardrails_cascade.py`](../../examples/06_prod_guardrails_cascade.py) for KV prefix accounting and offline `logprobs` calibration.
+- [Chapter 9: CI/CD and Monitoring](../../docs/en/ch09-cicd-and-monitoring.md) for snapshot pinning, `< 1 ms` guardrails, and shadow monitors.
+- [Chapter 5: Automated Evaluators](../../docs/en/ch05-automated-evaluators.md) and [`03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py) for Rogan-Gladen slice parity bounds.

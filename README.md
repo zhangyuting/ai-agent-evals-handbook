@@ -154,11 +154,11 @@ All numbers below are generated offline in under 2 seconds by [`examples/run_all
 
 ---
 
-## 7. Ten Empirical Case Playbooks & Architect FAQ (3-Minute Fast Track)
+## 7. Ten Production Case Studies & Core FAQ
 
-Don't have a full weekend to study all 12 chapters first? Jump directly into **10 empirical production Case Playbooks** ([**Interactive Web Filter View**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [**GitHub Markdown Library**](case-studies/en/README.md))—zero invented problems, each grounded in published benchmarks and postmortems (*Spider 2.0*, Uber *QueryGPT*, *Moffatt v. Air Canada*, Stanford RegLab, *BFCL*, *SWE-bench*, *ALCE*, *WebArena*, UC Berkeley *MAST*, *RouteLLM*) to teach the 10 core pillars of Evaluation Engineering:
+If you prefer starting from a concrete application problem before reading all twelve chapters sequentially, explore the **10 self-contained production case studies** ([**Online Reader**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [**GitHub Markdown**](case-studies/en/README.md)). Each study examines a real-world enterprise agent workflow—explaining how silent failures arise in practice, why standard evaluation shortcuts miss them, and how to combine deterministic code checks with calibrated binary judges:
 
-| # | Production Scenario & Empirical Pain Point | Core Evaluation Blueprint & Launch Gate | Playbook |
+| # | Production Scenario & Core Challenge | Practical Evaluation Blueprint | Case Study |
 | :-: | :--- | :--- | :--- |
 | **01** | **Text-to-SQL & Data Analyst Agents** — *Spider 2.0 drops to 15%–21% on enterprise schemas; queries run cleanly while join fan-out inflates KPIs* | Read-only AST gate + seeded fixture DB result-set invariants + ambiguity clarification binary judge | [English](case-studies/en/01-text-to-sql-and-data-agent.md) · [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) |
 | **02** | **Customer Refund & Write-Action Agents** — *Air Canada liability ruling & RLHF sycophancy: blocking social-engineered payouts without rigid refusals* | Host deterministic eligibility caps + split binary rubrics ($\kappa > 0.80$) + Rogan-Gladen 95% CI gate | [English](case-studies/en/02-refund-and-action-agent.md) · [中文](case-studies/zh/02-refund-and-action-agent.md) |

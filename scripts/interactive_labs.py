@@ -759,9 +759,21 @@ def get_interactive_labs_js(seeds: dict[str, Any], lang: str = "zh") -> str:
   const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
 
   function getRenderedScheme() {{
+    const dt = document.documentElement.dataset.theme;
+    if (dt === "dark" || dt === "light") return dt;
     const content = metaScheme ? metaScheme.content : "light dark";
     if (content === "dark" || content === "light") return content;
     return darkMql.matches ? "dark" : "light";
+  }}
+
+  function applySchemeState(val) {{
+    if (val === "dark" || val === "light") {{
+      if (metaScheme) metaScheme.content = val;
+      document.documentElement.dataset.theme = val;
+    }} else {{
+      if (metaScheme) metaScheme.content = "light dark";
+      delete document.documentElement.dataset.theme;
+    }}
   }}
 
   function safeGetStorage(k) {{
@@ -775,32 +787,36 @@ def get_interactive_labs_js(seeds: dict[str, Any], lang: str = "zh") -> str:
   }}
 
   function syncThemeButtonUI() {{
-    if (!themeBtn || !themeBtnLabel) return;
+    if (!themeBtn) return;
     const current = getRenderedScheme();
-    const stored = safeGetStorage("color-scheme");
-    const suffix = stored ? "" : T.auto_suffix;
-    themeBtnLabel.textContent = current === "dark" ? (T.light_paper + suffix) : (T.dark_mode + suffix);
-    themeBtn.setAttribute("aria-label", current === "dark" ? T.aria_to_light : T.aria_to_dark);
+    if (themeBtnLabel) {{
+      const stored = safeGetStorage("color-scheme");
+      const suffix = stored ? "" : T.auto_suffix;
+      themeBtnLabel.textContent = current === "dark" ? (T.light_paper + suffix) : (T.dark_mode + suffix);
+    }}
+    const lbl = current === "dark" ? T.aria_to_light : T.aria_to_dark;
+    themeBtn.setAttribute("aria-label", lbl);
+    themeBtn.setAttribute("title", lbl);
   }}
 
-  if (themeBtn && metaScheme) {{
+  if (themeBtn) {{
     themeBtn.addEventListener("click", function () {{
       const current = getRenderedScheme();
       const target = current === "dark" ? "light" : "dark";
       const sysScheme = darkMql.matches ? "dark" : "light";
       if (target === sysScheme) {{
         safeSetStorage("color-scheme", null);
-        metaScheme.content = "light dark";
+        applySchemeState(null);
       }} else {{
         safeSetStorage("color-scheme", target);
-        metaScheme.content = target;
+        applySchemeState(target);
       }}
       syncThemeButtonUI();
     }});
     darkMql.addEventListener("change", syncThemeButtonUI);
     window.addEventListener("storage", function (ev) {{
       if (ev.key === "color-scheme") {{
-        metaScheme.content = ev.newValue || "light dark";
+        applySchemeState(ev.newValue);
         syncThemeButtonUI();
       }}
     }});
@@ -812,7 +828,9 @@ def get_interactive_labs_js(seeds: dict[str, Any], lang: str = "zh") -> str:
     desktopTocBtn.addEventListener("click", function () {{
       const collapsed = document.body.classList.toggle("toc-collapsed");
       desktopTocBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      desktopTocBtn.textContent = collapsed ? T.show_toc : T.hide_toc;
+      const lbl = collapsed ? T.show_toc : T.hide_toc;
+      desktopTocBtn.setAttribute("aria-label", lbl);
+      desktopTocBtn.setAttribute("title", lbl);
     }});
   }}
 

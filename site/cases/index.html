@@ -6,82 +6,107 @@
   <meta name="color-scheme" content="light dark">
   <script>
     try {
-      document.querySelector('meta[name="color-scheme"]').content =
-        localStorage.getItem("color-scheme") ?? "light dark";
+      var _s = localStorage.getItem("color-scheme");
+      if (_s === "dark" || _s === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = _s;
+        document.documentElement.dataset.theme = _s;
+      }
     } catch (_) {}
   </script>
-  <title>Field Case Playbooks · AI Agent 评估实战案例库 (10 Empirical Scenarios)</title>
-  <meta name="description" content="10 empirical bilingual production evaluation blueprints by Yuting: Text-to-SQL, Refund Write-Actions, RAG Attribution, 40-Tool MCP Agents, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and Cost Cascades.">
+  <title>AI Agent Evaluation Case Studies · AI Agent 评估实战案例集</title>
+  <meta name="description" content="10 bilingual production AI agent evaluation case studies by Yuting: Text-to-SQL, Refund Write-Actions, RAG, MCP Tools, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and Cost Cascades.">
   <meta name="author" content="Yuting">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="alternate" hreflang="en" href="en/index.html">
   <link rel="alternate" hreflang="zh-Hans" href="zh/index.html">
   <link rel="alternate" hreflang="x-default" href="index.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Field Case Playbooks · AI Agent 评估实战案例库">
-  <meta property="og:description" content="10 empirical production AI agent evaluation blueprints (English & 简体中文).">
+  <meta property="og:title" content="AI Agent Evaluation Case Studies · AI Agent 评估实战案例集">
+  <meta property="og:description" content="10 practical production AI agent evaluation case studies (English & 简体中文).">
   <meta property="og:image" content="../assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23071822'/%3E%3Crect x='0' y='0' width='44' height='6' fill='%2314b8a6'/%3E%3Crect x='44' y='0' width='20' height='6' fill='%23f59e0b'/%3E%3Crect x='11' y='15' width='13' height='13' rx='2.5' fill='%2314b8a6'/%3E%3Crect x='27' y='15' width='13' height='13' rx='2.5' fill='%232dd4bf'/%3E%3Crect x='43' y='15' width='10' height='13' rx='2.5' fill='%2312374a'/%3E%3Crect x='11' y='31' width='29' height='10' rx='2.5' fill='%2312374a'/%3E%3Crect x='43' y='31' width='10' height='10' rx='2.5' fill='%23f59e0b'/%3E%3Cline x1='11' y1='51' x2='53' y2='51' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='51' r='5' fill='%232dd4bf' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Agent Evaluation Field Case Playbooks · AI Agent 评估实战案例库", "author": {"@type": "Person", "name": "Yuting"}, "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-23", "description": "10 empirical bilingual production evaluation blueprints and Staff AI Agent Architect case playbooks."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Agent Evaluation Case Studies · AI Agent 评估实战案例集", "author": {"@type": "Person", "name": "Yuting"}, "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-23", "description": "10 bilingual production AI agent evaluation case studies."}</script>
   <style>
 /* ==========================================================================
-   AI Agent Evaluation Engineering — Online Reader & Interactive Workbench CSS
-   Modeled on ElegantBook Cyan (#008B8B) + Modern Web Guidance Best Practices
+   AI Agent Evaluation Engineering — Editorial Monograph & Case Studies CSS
+   Warm Paper / Calm Graphite Palette · Modern Web Guidance Dark Mode & Layout
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* ElegantBook Cyan Palette (Light Soft Paper / Dark Calm Obsidian) */
-  --bg-page: light-dark(#fcfbf9, #111618);
-  --bg-elevated: light-dark(#ffffff, #161c1f);
-  --bg-subtle: light-dark(#f4f5f6, #1b2226);
-  --code-bg: light-dark(#f6f8fa, #161b22);
-  --inline-code-bg: light-dark(#f1f3f5, #21262d);
+  /* Reflect <meta name="color-scheme"> override back onto :root cascade */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 
-  --ink: light-dark(#1f2328, #e6edf3);
-  --ink-secondary: light-dark(#374151, #c9d1d9);
-  --muted: light-dark(#57606a, #8b949e);
+  /* Warm Editorial Paper (Light) & Calm Graphite (Dark) */
+  --bg-page: light-dark(#faf8f5, #121417);
+  --bg-elevated: light-dark(#ffffff, #181b1f);
+  --bg-subtle: light-dark(#f2efe9, #1b1f24);
+  --code-bg: light-dark(#f3f1ec, #16191e);
+  --inline-code-bg: light-dark(#ebe8e0, #232830);
 
-  --border: light-dark(#d0d7de, #30363d);
-  --border-strong: light-dark(#afb8c1, #484f58);
+  --ink: light-dark(#18181b, #eceef2);
+  --ink-secondary: light-dark(#3f3f46, #c0c5ce);
+  --muted: light-dark(#71717a, #8b929e);
 
-  --accent: light-dark(#008b8b, #2dd4bf);
-  --accent-hover: light-dark(#006d6d, #5eead4);
-  --accent-light: light-dark(#e6f4f4, #142828);
-  --table-th: light-dark(#e0f2f2, #172e2e);
+  --border: light-dark(#e4e1d8, #282d34);
+  --border-strong: light-dark(#c7c2b6, #3d444e);
 
-  /* Semantic Status Tokens for Interactive Labs */
+  /* Understated Editorial Petrol-Teal Accent (used sparingly for links & active states) */
+  --accent: light-dark(#0f5e5e, #5eead4);
+  --accent-hover: light-dark(#094242, #99f6e4);
+  --accent-light: light-dark(#eaf2f1, #162829);
+  --table-th: light-dark(#f3f0ea, #1a1e23);
+
+  /* Semantic Status Tokens for Interactive Simulators */
   --pass: light-dark(#0f766e, #34d399);
-  --pass-bg: light-dark(#e6f7f5, #112924);
+  --pass-bg: light-dark(#e8f5f3, #122823);
   --fail: light-dark(#b91c1c, #f87171);
-  --fail-bg: light-dark(#fef2f2, #2d1618);
+  --fail-bg: light-dark(#fdf2f2, #2b1618);
   --warn: light-dark(#b45309, #fbbf24);
-  --warn-bg: light-dark(#fffbeb, #2b2111);
+  --warn-bg: light-dark(#fef9ec, #292012);
 
   /* SVG Chart Tokens for Live Simulators */
-  --svg-bg: light-dark(#ffffff, #161c1f);
-  --svg-subtle: light-dark(#f6f8fa, #1b2226);
-  --svg-ink: light-dark(#1f2328, #e6edf3);
-  --svg-muted: light-dark(#57606a, #8b949e);
-  --svg-border: light-dark(#afb8c1, #484f58);
-  --svg-hairline: light-dark(#d0d7de, #30363d);
-  --svg-accent: light-dark(#008b8b, #2dd4bf);
-  --svg-accent-soft: light-dark(#e0f2f2, #142828);
+  --svg-bg: light-dark(#ffffff, #181b1f);
+  --svg-subtle: light-dark(#f5f3ee, #1d2126);
+  --svg-ink: light-dark(#18181b, #eceef2);
+  --svg-muted: light-dark(#656870, #8b929e);
+  --svg-border: light-dark(#b8b3a8, #454c56);
+  --svg-hairline: light-dark(#dedad0, #2b3038);
+  --svg-accent: light-dark(#0f5e5e, #5eead4);
+  --svg-accent-soft: light-dark(#e4f0ef, #172a2b);
   --svg-pass: light-dark(#0f766e, #34d399);
-  --svg-pass-bg: light-dark(#e6f7f5, #112924);
+  --svg-pass-bg: light-dark(#e8f5f3, #122823);
   --svg-fail: light-dark(#b91c1c, #f87171);
-  --svg-fail-bg: light-dark(#fef2f2, #2d1618);
+  --svg-fail-bg: light-dark(#fdf2f2, #2b1618);
   --svg-warn: light-dark(#b45309, #fbbf24);
 
-  --font-sans: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
 
-  --topbar-h: 3.45rem;
-  --sidebar-w: 19.5rem;
-  --measure: 46rem;
+  --topbar-h: 3.35rem;
+  --sidebar-w: 17.75rem;
+  --measure: 44.5rem;
+
+  accent-color: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -107,19 +132,21 @@ body {
   background-color: var(--bg-page);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
   line-height: 1.88;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.008em;
   text-align: start;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Refined English Monograph Prose Typography */
+/* English Editorial Serif Body Rhythm */
 html[lang="en"] .chapter-section {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-size: 1.05rem;
-  line-height: 1.8;
-  letter-spacing: 0;
+  font-family: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  letter-spacing: -0.003em;
 }
 
 html[lang="en"] .chapter-section h1,
@@ -127,14 +154,18 @@ html[lang="en"] .chapter-section h2,
 html[lang="en"] .chapter-section h3,
 html[lang="en"] .chapter-section h4,
 html[lang="en"] .chapter-section th,
+html[lang="en"] .chapter-section td,
 html[lang="en"] .chapter-section p.table-caption,
 html[lang="en"] .chapter-section figcaption,
-html[lang="en"] .chapter-section blockquote.callout-roadmap,
 html[lang="en"] .chapter-section .web-only-simulator {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
-/* ── 1. Reading Progress Bar ────────────────────────────────────────────── */
+html[lang="en"] .chapter-section td {
+  font-size: 0.9rem;
+}
+
+/* ── 1. Subtle Reading Progress Hairline ────────────────────────────────── */
 @keyframes grow-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -144,7 +175,7 @@ html[lang="en"] .chapter-section .web-only-simulator {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: 3px;
+  block-size: 2px;
   background-color: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(0);
@@ -159,7 +190,7 @@ html[lang="en"] .chapter-section .web-only-simulator {
   }
 }
 
-/* ── 2. Sticky Top Reader Bar ───────────────────────────────────────────── */
+/* ── 2. Minimal, Quiet Top Navigation Bar ───────────────────────────────── */
 .topbar {
   position: sticky;
   inset-block-start: 0;
@@ -168,42 +199,37 @@ html[lang="en"] .chapter-section .web-only-simulator {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.4rem 1.25rem;
-  background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
-  backdrop-filter: blur(10px);
+  gap: 1rem;
+  padding: 0.35rem clamp(1rem, 3vw, 1.75rem);
+  background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);
+  backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--border);
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
   min-inline-size: 0;
 }
 
 .topbar-brand {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.65rem;
+  gap: 0.5rem;
   text-decoration: none;
   color: var(--ink);
   min-inline-size: 0;
 }
 
-.topbar-badge {
-  font-size: 0.74rem;
-  font-weight: 600;
+.topbar-brand:hover .topbar-title {
   color: var(--accent);
-  background-color: var(--accent-light);
-  padding: 0.14rem 0.5rem;
-  border-radius: 4px;
-  white-space: nowrap;
 }
 
 .topbar-title {
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 0.93rem;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -212,55 +238,153 @@ html[lang="en"] .chapter-section .web-only-simulator {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.25rem;
   flex-shrink: 0;
 }
 
+.topbar-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.62rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.topbar-nav-link:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.topbar-nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.topbar-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.62rem;
+  inset-block-end: -0.42rem;
+  block-size: 2px;
+  background-color: var(--ink);
+  border-radius: 1px;
+}
+
+.topbar-sep {
+  inline-size: 1px;
+  block-size: 1rem;
+  background-color: var(--border);
+  margin-inline: 0.35rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0.32rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.icon-btn svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  display: block;
+}
+
+/* Theme Icon Visibility Driven Directly by Computed Color-Scheme / JS State */
+.icon-btn svg.theme-icon-sun {
+  display: none;
+}
+.icon-btn svg.theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-btn svg.theme-icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-btn svg.theme-icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .icon-btn svg.theme-icon-sun,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-btn svg.theme-icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-btn svg.theme-icon-moon,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-btn svg.theme-icon-moon {
+  display: none;
+}
+
+/* Clean Editorial Buttons (Used inside Hero / Simulators) */
 .btn-chrome {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.34rem 0.68rem;
+  gap: 0.38rem;
+  padding: 0.42rem 0.85rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.83rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
   color: var(--ink-secondary);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
   transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
 }
 
 .btn-chrome:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background-color: var(--bg-subtle);
 }
 
 .btn-chrome-primary {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-page);
 }
 
 .btn-chrome-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #ffffff;
+  background-color: var(--ink-secondary);
+  border-color: var(--ink-secondary);
+  color: var(--bg-page);
 }
 
 #mobile-toc-open {
   display: none;
 }
 
-/* ── 3. Two-Column Book Reader Layout & Sticky Collapsible TOC ──────────── */
+/* ── 3. Two-Column Editorial Layout & Quiet Sticky TOC ──────────────────── */
 .book-layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  max-inline-size: 90rem;
+  max-inline-size: 86rem;
   margin-inline: auto;
 }
 
@@ -275,7 +399,7 @@ body.toc-collapsed .book-layout {
   overflow-y: auto;
   overscroll-behavior: contain;
   border-inline-end: 1px solid var(--border);
-  padding: 1.15rem 0.95rem 2.5rem;
+  padding: 1.5rem 1.05rem 3rem;
   background-color: var(--bg-page);
   scrollbar-width: thin;
 }
@@ -285,16 +409,18 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-part-group {
-  margin-block-end: 1rem;
+  margin-block-end: 1.35rem;
 }
 
 .toc-part-label {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  padding: 0.25rem 0.45rem;
-  margin-block-end: 0.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+  margin-block-end: 0.3rem;
 }
 
 .toc-nav {
@@ -302,7 +428,7 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-chapter-details {
-  margin-block-end: 0.25rem;
+  margin-block-end: 0.18rem;
 }
 
 .toc-chapter-details > summary {
@@ -312,12 +438,18 @@ body.toc-collapsed .toc-sidebar {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.4rem;
-  padding: 0.34rem 0.45rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.42;
+  padding: 0.34rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.toc-chapter-details[open] > summary {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .toc-chapter-details > summary::-webkit-details-marker {
@@ -326,12 +458,12 @@ body.toc-collapsed .toc-sidebar {
 
 .toc-chapter-details > summary:hover {
   background-color: var(--bg-subtle);
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .toc-chapter-details > summary::after {
   content: "▾";
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--muted);
   transition: transform 150ms ease;
 }
@@ -341,39 +473,39 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-ch-prefix {
+  font-family: var(--font-mono);
   color: var(--muted);
   font-weight: 400;
-  font-size: 0.78rem;
-  margin-inline-end: 0.35rem;
+  font-size: 0.74rem;
+  margin-inline-end: 0.4rem;
 }
 
 .toc-sec-list {
   list-style: none;
-  margin: 0.15rem 0 0.45rem 0.6rem;
-  padding-inline-start: 0.6rem;
+  margin: 0.15rem 0 0.5rem 0.65rem;
+  padding-inline-start: 0.65rem;
   border-inline-start: 1px solid var(--border);
 }
 
 .toc-sec-list a {
   display: block;
-  padding: 0.22rem 0.45rem;
-  font-size: 0.8rem;
-  line-height: 1.42;
-  color: var(--ink-secondary);
+  padding: 0.24rem 0.48rem;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--muted);
   text-decoration: none;
   border-radius: 4px;
+  transition: color 120ms ease;
 }
 
 .toc-sec-list a:hover {
-  color: var(--accent);
-  background-color: var(--bg-subtle);
+  color: var(--ink);
 }
 
 .toc-sec-list a:target-current,
 .toc-sec-list a.target-current {
   color: var(--accent);
   font-weight: 600;
-  background-color: var(--accent-light);
 }
 
 /* ── 4. Mobile <dialog> Drawer ──────────────────────────────────────────── */
@@ -383,13 +515,13 @@ dialog.Drawer {
   margin: 0;
   background: transparent;
   max-block-size: 100dvh;
-  max-inline-size: min(22rem, 88vw);
+  max-inline-size: min(21rem, 86vw);
   inline-size: 100%;
   block-size: 100dvh;
 }
 
 dialog.Drawer::backdrop {
-  background: rgb(0 0 0 / 0.42);
+  background: rgb(0 0 0 / 0.45);
 }
 
 .Drawer-sheet {
@@ -398,16 +530,17 @@ dialog.Drawer::backdrop {
   background-color: var(--bg-page);
   color: var(--ink);
   border-inline-end: 1px solid var(--border);
-  padding: 1rem;
+  padding: 1.1rem;
 }
 
 .Drawer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-end: 0.75rem;
-  margin-block-end: 0.75rem;
+  padding-block-end: 0.8rem;
+  margin-block-end: 0.8rem;
   border-block-end: 1px solid var(--border);
+  font-size: 0.9rem;
 }
 
 @media (max-width: 1024px) {
@@ -426,46 +559,27 @@ dialog.Drawer::backdrop {
 @media (max-width: 720px) {
   .topbar {
     padding-inline: 0.75rem;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
-  .topbar-badge {
-    display: none;
+  .topbar-hide-mobile {
+    display: none !important;
   }
-  .topbar-left:has(#mobile-toc-open) {
-    flex-shrink: 0;
+  .topbar-nav-link {
+    padding: 0.32rem 0.45rem;
+    font-size: 0.79rem;
   }
-  .topbar-left:has(#mobile-toc-open) .topbar-brand {
-    display: none;
-  }
-  .topbar-actions {
-    flex: 0 1 auto;
-    flex-shrink: 1;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 0.35rem;
-    min-inline-size: 0;
-  }
-  .topbar-actions::-webkit-scrollbar {
-    display: none;
-  }
-  .topbar-actions a[target="_blank"],
-  .topbar-actions a[download],
-  .topbar-actions a[href$="../index.html"] {
-    display: none;
-  }
-  .btn-chrome {
-    padding: 0.3rem 0.52rem;
-    font-size: 0.75rem;
+  .topbar-sep {
+    margin-inline: 0.15rem;
   }
   .monograph-main {
-    padding: 2rem 1.15rem 4.5rem;
+    padding: 2.2rem 1.2rem 4.5rem;
   }
 }
 
-/* ── 5. Main Book Reading Column ────────────────────────────────────────── */
+/* ── 5. Main Editorial Reading Column ───────────────────────────────────── */
 .monograph-main {
   min-inline-size: 0;
-  padding: 3.25rem clamp(1.5rem, 5vw, 4.5rem) 6.5rem;
+  padding: 3.5rem clamp(1.5rem, 6vw, 5rem) 7rem;
 }
 
 .monograph-container {
@@ -473,168 +587,195 @@ dialog.Drawer::backdrop {
   margin-inline: auto;
 }
 
-/* Book Hero Header */
+/* Left-Aligned Editorial Masthead (Replaces Loud Centered Landing-Page Hero) */
 .book-hero {
-  text-align: center;
-  padding: 2rem 0 2.85rem;
+  text-align: start;
+  padding: 0.5rem 0 2.5rem;
   margin-block-end: 3.25rem;
-  border-block-end: 2px solid var(--accent);
+  border-block-end: 1px solid var(--border);
 }
 
 .book-hero-kicker {
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
   margin-block-end: 0.85rem;
 }
 
 .book-hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.95rem, 3.4vw, 2.55rem);
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0 0 0.85rem 0;
   text-wrap: balance;
 }
 
 .book-hero-subtitle {
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   line-height: 1.72;
-  color: var(--muted);
-  margin: 0 auto 1.65rem;
-  max-inline-size: 39rem;
-  text-wrap: balance;
+  color: var(--ink-secondary);
+  margin: 0 0 1.5rem 0;
+  max-inline-size: 40rem;
+  text-wrap: pretty;
 }
 
 .book-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-block-end: 1.55rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 1.35rem;
 }
 
 .book-hero-meta {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   line-height: 1.65;
   color: var(--muted);
 }
 
-/* Part Divider Banner in Web Stream */
+/* Understated Editorial Part Divider */
 .web-part-divider {
-  margin: 4.2rem 0 2.6rem;
-  padding: 1.85rem 1.75rem;
-  background-color: var(--accent-light);
-  border-radius: 10px;
-  text-align: center;
+  margin: 4.5rem 0 2.75rem;
+  padding: 1.75rem 0 1.5rem;
+  border-block-start: 2px solid var(--ink);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
 }
 
 .web-part-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  margin-block-end: 0.45rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block-end: 0.4rem;
 }
 
 .web-part-title {
-  font-size: 1.48rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
   color: var(--ink);
-  margin: 0 0 0.6rem 0;
+  margin: 0 0 0.55rem 0;
   text-wrap: balance;
 }
 
 .web-part-lead {
   font-size: 0.94rem;
   color: var(--ink-secondary);
-  max-inline-size: 40rem;
-  margin: 0 auto;
-  line-height: 1.76;
+  max-inline-size: 42rem;
+  margin: 0;
+  line-height: 1.78;
 }
 
-/* Chapter Section & ElegantBook Headings */
+/* Chapter & Case Sections — Flowing Directly on Warm Paper Canvas */
 .chapter-section {
-  margin-block-end: 4.8rem;
-  padding-block-start: 1.4rem;
+  margin-block-end: 4.75rem;
+  padding-block-start: 0.5rem;
 }
 
 .chapter-section + .chapter-section {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 3.6rem;
+  padding-block-start: 3.75rem;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.38;
-  font-weight: 600;
+  line-height: 1.36;
+  font-weight: 700;
+  color: var(--ink);
   text-wrap: balance;
 }
 
 h1.chapter-heading {
-  font-size: clamp(1.6rem, 2.5vw, 2rem);
-  margin: 0.5rem 0 1.85rem 0;
-  padding-block-end: 0.7rem;
-  border-block-end: 2px solid var(--accent);
-  color: var(--accent);
-  text-align: center;
-  letter-spacing: 0.02em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.62rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0.25rem 0 1.65rem 0;
+  padding-block-end: 0;
+  border-block-end: none;
+  color: var(--ink);
+  text-align: start;
 }
 
 h1.chapter-heading .section-header-number {
   display: block;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.18em;
-  margin-block-end: 0.42rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-block-end: 0.5rem;
 }
 
 .chapter-section h2 {
-  font-size: 1.38rem;
+  font-size: 1.32rem;
+  font-weight: 700;
   color: var(--ink);
-  margin: 2.85rem 0 1.15rem;
-  padding-block-end: 0.42rem;
+  margin: 2.85rem 0 1.05rem;
+  padding-block-end: 0.45rem;
   border-block-end: 1px solid var(--border);
 }
 
 .chapter-section h3 {
-  font-size: 1.15rem;
-  color: var(--accent);
-  margin: 2.15rem 0 0.85rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 2.1rem 0 0.75rem;
   padding-inline-start: 0;
 }
 
 .chapter-section h4 {
-  font-size: 1.02rem;
-  color: var(--muted);
-  margin: 1.5rem 0 0.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin: 1.5rem 0 0.55rem;
 }
 
 .section-header-number {
-  font-size: 0.78em;
-  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 500;
   color: var(--muted);
-  margin-inline-end: 0.42em;
+  margin-inline-end: 0.45em;
 }
 
 .chapter-section p {
   margin: 0 0 1.35rem 0;
+  color: var(--ink-secondary);
   text-wrap: pretty;
+}
+
+.chapter-section p strong,
+.chapter-section li strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .chapter-section a {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+}
+
+.chapter-section a:hover {
+  color: var(--accent-hover);
 }
 
 .chapter-section ul,
 .chapter-section ol {
-  margin: 0.85rem 0 1.55rem;
-  padding-inline-start: 1.55rem;
+  margin: 0.8rem 0 1.55rem;
+  padding-inline-start: 1.45rem;
+  color: var(--ink-secondary);
 }
 
 .chapter-section li {
@@ -643,53 +784,41 @@ h1.chapter-heading .section-header-number {
   text-wrap: pretty;
 }
 
-/* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
+/* Understated Editorial Notes & Callouts (Zero Loud Colored Stripes) */
 blockquote {
-  margin: 1.8rem 0;
-  padding: 1.25rem 1.55rem;
-  border-inline-start: 3.5px solid var(--accent);
-  background-color: var(--accent-light);
-  border-radius: 0 8px 8px 0;
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  border-radius: 8px;
   font-style: normal;
+  color: var(--ink-secondary);
 }
 
-blockquote.callout-roadmap {
-  background-color: light-dark(#f4fafa, #132224);
-  border: 1px solid light-dark(#c5e0e0, #234245);
-  border-block-start: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 1.35rem 1.65rem;
-  margin: 1.65rem 0 2.1rem;
+blockquote.callout-roadmap,
+blockquote.callout-insight,
+blockquote.callout-practice {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.45rem;
+  margin: 1.65rem 0 2rem;
   font-size: 0.94rem;
   line-height: 1.78;
 }
 
-blockquote.callout-insight {
-  background-color: light-dark(#f2f5f9, #151d28);
-  border: 1px solid light-dark(#dbe3ee, #28364a);
-  border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
-  border-radius: 0 8px 8px 0;
-}
-
-blockquote.callout-practice {
-  background-color: light-dark(#e7f4f4, #142828);
-  border: 1px solid light-dark(#c2dfdf, #234245);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-}
-
 blockquote p {
-  margin: 0.55rem 0;
+  margin: 0.5rem 0;
   text-wrap: pretty;
 }
 
 blockquote ul,
 blockquote ol {
-  margin: 0.6rem 0 0.55rem;
+  margin: 0.55rem 0;
 }
 
 blockquote li {
-  margin-block-end: 0.55rem;
+  margin-block-end: 0.5rem;
   line-height: 1.76;
 }
 
@@ -705,17 +834,16 @@ blockquote ol:last-child { margin-block-end: 0; }
 blockquote p.callout-ref {
   margin-block-start: 0.75rem;
   padding-block-start: 0.55rem;
-  border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
-  font-size: 0.84rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
   color: var(--muted);
-  font-style: normal;
 }
 
 /* Figures & Single-Concept Vector SVGs */
 figure {
-  margin: 2.2rem 0;
+  margin: 2.25rem 0;
   padding: 1.35rem;
-  background-color: #ffffff;
+  background-color: light-dark(#ffffff, #f4f2ec);
   border: 1px solid var(--border);
   border-radius: 8px;
   text-align: center;
@@ -731,12 +859,12 @@ figure svg {
 
 figcaption {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   text-align: center;
   margin-block-start: 0.8rem;
 }
 
-/* Unbordered Soft Inline Code & Clean Code Blocks */
+/* Soft Inline Code & Clean Code Blocks */
 code {
   font-family: var(--font-mono);
 }
@@ -749,10 +877,10 @@ blockquote code,
 figcaption code {
   background-color: var(--inline-code-bg);
   color: var(--ink);
-  padding: 0.12em 0.38em;
-  border-radius: 0.28em;
+  padding: 0.12em 0.36em;
+  border-radius: 0.26em;
   border: none;
-  font-size: 0.87em;
+  font-size: 0.85em;
   word-break: normal;
   overflow-wrap: break-word;
 }
@@ -765,7 +893,7 @@ td code.code-nowrap,
 
 .code-block-wrapper {
   position: relative;
-  margin: 1.6rem 0 1.95rem;
+  margin: 1.55rem 0 1.9rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--code-bg);
@@ -777,30 +905,31 @@ td code.code-nowrap,
   inset-block-start: 0.55rem;
   inset-inline-end: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
-  padding: 0.22rem 0.58rem;
+  font-size: 0.73rem;
+  padding: 0.2rem 0.55rem;
   color: var(--muted);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
-  opacity: 0.86;
+  opacity: 0.88;
 }
 
 .copy-btn:hover,
 .copy-btn[data-copied="true"] {
   opacity: 1;
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink);
+  border-color: var(--border-strong);
 }
 
 .code-block-wrapper pre {
   margin: 0;
-  padding: 1.2rem 1.35rem;
+  padding: 1.15rem 1.35rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.66;
+  color: var(--ink);
 }
 
 .code-block-wrapper pre code {
@@ -810,51 +939,55 @@ td code.code-nowrap,
   font-size: inherit;
 }
 
-/* Syntax Highlighting (Light & Dark Adaptive) */
+/* Calm Adaptive Syntax Highlighting */
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
-.highlight .nb, .highlight .bp { color: light-dark(#006b6b, #56d4dd); }
+.highlight .nb, .highlight .bp { color: light-dark(#0f5e5e, #56d4dd); }
 .highlight .nf, .highlight .fm { color: light-dark(#6639ba, #d2a8ff); }
 .highlight .nc, .highlight .nn { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd { color: light-dark(#0a3069, #a5d6ff); }
 .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: light-dark(#953800, #ffa657); }
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: light-dark(#6e7781, #8b949e); font-style: italic; }
 
-/* Tables (<= 5 Columns, Caption Above) */
+/* Booktabs Editorial Tables (Clean Horizontal Rules, Zero Vertical Prison Bars) */
 p.table-caption {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
-  text-align: center;
-  margin: 1.75rem 0 0.55rem;
+  text-align: start;
+  margin: 1.75rem 0 0.5rem;
 }
 
 .table-wrapper {
   overflow-x: auto;
-  margin: 0.65rem 0 2.1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background-color: var(--bg-elevated);
+  margin: 0.75rem 0 2.1rem;
+  border-block-start: 1.5px solid var(--border-strong);
+  border-block-end: 1.5px solid var(--border-strong);
+  background-color: transparent;
 }
 
 .table-wrapper table {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-  line-height: 1.66;
+  font-size: 0.89rem;
+  line-height: 1.65;
 }
 
 .table-wrapper th,
 .table-wrapper td {
-  padding: 0.78rem 1.05rem;
+  padding: 0.75rem 0.9rem;
   border-block-end: 1px solid var(--border);
-  border-inline-end: 1px solid var(--border);
   text-align: start;
   vertical-align: top;
 }
 
+.table-wrapper th:first-child,
+.table-wrapper td:first-child {
+  padding-inline-start: 0.35rem;
+}
+
 .table-wrapper th:last-child,
 .table-wrapper td:last-child {
-  border-inline-end: none;
+  padding-inline-end: 0.35rem;
 }
 
 .table-wrapper tbody tr:last-child td {
@@ -862,17 +995,21 @@ p.table-caption {
 }
 
 .table-wrapper th {
-  background-color: var(--table-th);
+  background-color: transparent;
+  border-block-end: 1px solid var(--border-strong);
+  color: var(--ink);
   font-weight: 600;
+  font-size: 0.83rem;
+  letter-spacing: 0.01em;
 }
 
-.table-wrapper tbody tr:nth-child(even) {
-  background-color: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+.table-wrapper td {
+  color: var(--ink-secondary);
 }
 
 /* OpenType MathML Core & Textbook Equation Blocks */
 math {
-  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "TeX Gyre Pagella Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
+  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
   line-height: 1.2;
 }
 
@@ -893,21 +1030,21 @@ math[display="block"] {
 }
 
 .math-display {
-  margin: 1.2rem 0 1.3rem;
-  padding: 0.85rem 1.25rem;
-  background-color: light-dark(#f8fbfb, #142123);
-  border: 1px solid light-dark(#d7e7e7, #243b3e);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  margin: 1.4rem 0 1.55rem;
+  padding: 1rem 1.35rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   overflow-x: auto;
   text-align: center;
+  color: var(--ink);
 }
 
 /* ── 6. Web-Only Interactive Engineering Simulators (Ch 5, Ch 8, Ch 12) ─── */
 .web-only-simulator {
-  margin: 2.2rem 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
+  margin: 2.5rem 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
   background-color: var(--bg-elevated);
   overflow: hidden;
 }
@@ -918,26 +1055,29 @@ math[display="block"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem 1.15rem;
-  background-color: var(--accent-light);
+  padding: 0.85rem 1.25rem;
+  background-color: var(--bg-subtle);
   border-block-end: 1px solid var(--border);
 }
 
 .lab-banner-title {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  color: var(--ink);
 }
 
 .lab-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 0.14rem 0.48rem;
-  background-color: var(--accent);
-  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  background-color: var(--ink);
+  color: var(--bg-page);
   border-radius: 4px;
 }
 
@@ -948,57 +1088,62 @@ math[display="block"] {
 }
 
 .lab-body {
-  padding: 1.15rem 1.25rem;
+  padding: 1.3rem 1.35rem;
 }
 
 .lab-desc {
   font-size: 0.88rem;
   color: var(--ink-secondary);
-  margin: 0 0 1rem 0;
-  line-height: 1.65;
+  margin: 0 0 1.1rem 0;
+  line-height: 1.68;
 }
 
 .lab-presets {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.1rem;
 }
 
 .lab-preset-btn {
   font-family: var(--font-sans);
   font-size: 0.79rem;
   font-weight: 500;
-  padding: 0.34rem 0.72rem;
+  padding: 0.36rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
   cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
-.lab-preset-btn:hover,
+.lab-preset-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
 .lab-preset-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: #ffffff;
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--bg-page);
 }
 
 .lab-controls-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-  gap: 0.9rem 1.2rem;
-  padding: 0.9rem 1rem;
+  gap: 0.95rem 1.25rem;
+  padding: 1rem 1.1rem;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  margin-block-end: 1rem;
+  border-radius: 8px;
+  margin-block-end: 1.1rem;
 }
 
 .lab-slider-field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
 }
 
 .lab-slider-label {
@@ -1006,12 +1151,13 @@ math[display="block"] {
   justify-content: space-between;
   font-size: 0.8rem;
   font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 .lab-slider-val {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .lab-slider-field input[type="range"] {
@@ -1024,11 +1170,11 @@ math[display="block"] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 0.75rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.1rem;
 }
 
 .lab-metric-card {
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 0.95rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1044,6 +1190,7 @@ math[display="block"] {
   font-family: var(--font-mono);
   font-size: 1.15rem;
   font-weight: 700;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1056,7 +1203,7 @@ math[display="block"] {
 .verdict-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
@@ -1080,7 +1227,6 @@ math[display="block"] {
   border: 1px solid var(--warn);
 }
 
-/* Interactive Heatmap Grid inside Web Simulator */
 .heatmap-grid-wrap {
   overflow-x: auto;
   margin-block-end: 1rem;
@@ -1106,7 +1252,7 @@ math[display="block"] {
 }
 
 .heatmap-table tbody th {
-  text-align: left;
+  text-align: start;
   padding-inline-start: 0.65rem;
 }
 
@@ -1127,7 +1273,7 @@ math[display="block"] {
 }
 
 .trace-inspector {
-  padding: 0.95rem 1.05rem;
+  padding: 1rem 1.1rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1163,15 +1309,16 @@ math[display="block"] {
 }
 
 .book-footer {
-  margin-block-start: 4rem;
-  padding-block-start: 1.5rem;
+  margin-block-start: 4.5rem;
+  padding-block-start: 1.65rem;
   border-block-start: 1px solid var(--border);
   font-size: 0.82rem;
+  line-height: 1.7;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 @media print {
@@ -1185,220 +1332,182 @@ math[display="block"] {
 }
 
 
-/* ── Spacious Editorial Case Playbooks Layout & Progressive Disclosure ──── */
-.monograph-container.cases-container {
-  max-inline-size: 54rem;
+/* ── Editorial Case Studies Directory & Seamless Canvas Stream ─────────── */
+
+/* 1. Minimal Inline Filter Strip (Zero Outer Box, Zero Colored Border Stripes) */
+.cases-directory-section {
+  margin-block-end: 4.25rem;
 }
 
-/* 1. Evaluation Engineering System Map (3-Phase Overview Strip) */
-.eval-system-map {
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.55rem 1.75rem;
-  margin-block-end: 2.35rem;
-}
-
-.eval-system-map-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.65rem;
-  margin-block-end: 1.15rem;
-}
-
-.eval-system-map-title {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0;
-}
-
-.eval-system-map-sub {
-  font-size: 0.84rem;
-  color: var(--muted);
-  margin: 0;
-}
-
-.eval-phases-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.15rem;
-}
-
-.eval-phase-col {
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.05rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.eval-phase-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.eval-phase-desc {
-  font-size: 0.82rem;
-  line-height: 1.58;
-  color: var(--muted);
-  margin: 0;
-}
-
-.eval-phase-chips {
-  display: flex;
-  flex-direction: column;
-  gap: 0.42rem;
-}
-
-.sys-map-chip {
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--ink-secondary);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.36rem 0.62rem;
-  text-decoration: none;
-  transition: border-color 0.14s ease, color 0.14s ease;
-}
-
-.sys-map-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.sys-map-num {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-/* 2. Filter Bar */
-.cases-filter-bar {
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-block-start: 3px solid var(--accent);
-  border-radius: 12px;
-  padding: 1.35rem 1.55rem;
-  margin-block-end: 1.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cases-search-row {
+.cases-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: 0.85rem 1.25rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--border-strong);
 }
 
-.cases-search-input {
-  flex: 1 1 18rem;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  color: var(--ink);
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 0.6rem 0.95rem;
-  min-inline-size: 0;
-}
-
-.cases-search-input:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.cases-match-status {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.cases-pill-row {
+.cases-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.2rem;
 }
 
 .case-filter-pill {
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.36rem 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 0.34rem 0.65rem;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: color 120ms ease, background-color 120ms ease;
 }
 
 .case-filter-pill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  color: var(--ink);
+  background-color: var(--bg-subtle);
 }
 
 .case-filter-pill[aria-pressed="true"] {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  color: var(--ink);
+  font-weight: 600;
+  background-color: var(--bg-subtle);
 }
 
-@media (prefers-color-scheme: dark) {
-  .case-filter-pill[aria-pressed="true"] {
-    color: #071822;
+.cases-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 0 1 15.5rem;
+  min-inline-size: 12rem;
+}
+
+.cases-search-input {
+  inline-size: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--ink);
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.36rem 0.7rem;
+  min-inline-size: 0;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.cases-search-input::placeholder {
+  color: var(--muted);
+}
+
+.cases-search-input:focus {
+  outline: none;
+  border-color: var(--ink);
+  background-color: var(--bg-elevated);
+}
+
+/* 2. Editorial Numbered Directory Rows (Replaces Cluttered Left-Striped Cards) */
+.cases-index-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-index-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+  padding: 1.05rem 0.25rem;
+  border-block-end: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 120ms ease;
+}
+
+.case-index-row:hover {
+  background-color: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+}
+
+.case-index-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-index-main {
+  min-inline-size: 0;
+}
+
+.case-index-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 0.22rem 0;
+  transition: color 120ms ease;
+}
+
+.case-index-row:hover .case-index-title {
+  color: var(--accent);
+}
+
+.case-index-desc {
+  font-size: 0.85rem;
+  line-height: 1.62;
+  color: var(--muted);
+  margin: 0;
+}
+
+.case-index-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: end;
+}
+
+@media (max-width: 640px) {
+  .case-index-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .case-index-meta {
+    grid-column: 2;
+    text-align: start;
+    margin-block-start: 0.15rem;
+  }
+  .cases-search-wrap {
+    flex: 1 1 100%;
   }
 }
 
-/* 3. Spacious 2-Column Scenario Summary Grid */
-.cases-matrix-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.5rem), 1fr));
-  gap: 1.3rem;
-  margin-block-end: 3.5rem;
-}
-
-.case-summary-card {
+.cases-match-bar {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 0.9rem;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 12px;
-  padding: 1.35rem 1.5rem;
-  text-decoration: none;
-  color: var(--ink);
-  transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+  align-items: center;
+  padding-block-start: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
-.case-summary-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.05);
-  text-decoration: none;
+/* 3. Seamless Editorial Article Stream (No Floating White Card Boxes) */
+article.case-playbook-article {
+  margin-block-end: 4.75rem;
+  padding-block-start: 0.5rem;
 }
 
-.case-summary-top {
+article.case-playbook-article + article.case-playbook-article {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 3.85rem;
+}
+
+.case-eyebrow-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1407,365 +1516,129 @@ math[display="block"] {
   margin-block-end: 0.55rem;
 }
 
-.case-num-tag {
+.case-eyebrow-tag {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.case-pillar-badge {
-  font-family: var(--font-sans);
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--accent);
-  background-color: var(--accent-light);
-  padding: 0.16rem 0.58rem;
-  border-radius: 999px;
-}
-
-.case-cat-badge {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 0.14rem 0.55rem;
-  border-radius: 5px;
 }
 
-.case-summary-title {
-  font-size: 1.06rem;
-  font-weight: 700;
-  line-height: 1.44;
+.case-lang-switch-inline {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.case-lang-switch-inline:hover {
   color: var(--ink);
-  margin: 0 0 0.5rem 0;
+  text-decoration: underline;
 }
 
-.case-summary-prompt {
-  font-size: 0.88rem;
-  line-height: 1.66;
-  color: var(--muted);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.case-summary-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  padding-block-start: 0.75rem;
-  border-block-start: 1px solid var(--border);
-  font-size: 0.78rem;
-}
-
-.case-evidence-label {
-  font-family: var(--font-mono);
-  color: var(--muted);
-  font-size: 0.74rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.case-read-cta {
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-/* 4. Progressive Disclosure Section Header & Editorial Case Cards */
-.cases-stream-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  margin-block-end: 1.35rem;
-  padding-block-end: 0.85rem;
-  border-block-end: 1px solid var(--border);
-}
-
-.cases-stream-heading {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0;
-}
-
-.cases-stream-hint {
-  font-size: 0.84rem;
-  color: var(--muted);
-  margin: 0.2rem 0 0;
-}
-
-article.case-playbook-article {
-  margin-block-end: 1.35rem;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background-color: var(--bg-elevated);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-article.case-playbook-article + article.case-playbook-article {
-  border-block-start: 1px solid var(--border);
-  padding-block-start: 0;
-}
-
-article.case-playbook-article:has(> details[open]) {
-  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.045);
-  margin-block-end: 2.25rem;
-}
-
-details.case-card-details > summary.case-card-summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 1.45rem 1.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  transition: background-color 0.14s ease;
-}
-
-details.case-card-details > summary.case-card-summary::-webkit-details-marker {
-  display: none;
-}
-
-details.case-card-details:not([open]) > summary.case-card-summary:hover {
-  background-color: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
-}
-
-.case-card-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-}
-
-.case-card-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.case-toggle-indicator {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent);
-  background-color: var(--accent-light);
-  padding: 0.22rem 0.68rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-details.case-card-details[open] .case-toggle-open-lbl {
-  display: none;
-}
-
-details.case-card-details:not([open]) .case-toggle-close-lbl {
-  display: none;
-}
-
-.case-card-title-main {
-  font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 2vw, 1.46rem);
-  font-weight: 700;
-  line-height: 1.42;
-  color: var(--ink);
-  margin: 0.15rem 0 0;
-}
-
-.case-card-collapsed-preview {
-  font-size: 0.9rem;
-  line-height: 1.68;
-  color: var(--muted);
-  margin: 0.15rem 0 0;
-}
-
-details.case-card-details[open] .case-card-collapsed-preview {
-  display: none;
-}
-
-.case-card-body {
-  border-block-start: 1px solid var(--border);
-  padding: 1.5rem clamp(1.4rem, 4.5vw, 3.25rem) 2.75rem;
-}
-
-.case-prose-column {
-  max-inline-size: 44rem;
-  margin-inline: auto;
-}
-
-.case-article-header-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  margin-block-end: 1.35rem;
-}
-
-.case-article-footer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
+.case-article-footer {
   margin-block-start: 2.25rem;
-  padding-block-start: 1.15rem;
-  border-block-start: 1px dashed var(--border);
-  font-size: 0.84rem;
+  padding-block-start: 0.9rem;
+  font-size: 0.82rem;
+}
+
+.case-article-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.case-article-footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .case-empty-state {
   display: none;
   text-align: center;
-  padding: 2.5rem 1.5rem;
-  background-color: var(--bg-subtle);
-  border: 1px dashed var(--border-strong);
-  border-radius: 12px;
+  padding: 2.5rem 1.25rem;
   color: var(--muted);
-  margin-block-end: 2.5rem;
+  font-size: 0.9rem;
+  border-block-end: 1px solid var(--border);
 }
 
 .case-hidden {
   display: none !important;
 }
 
-    .hub-wrap { max-inline-size: 62rem; margin: 0 auto; padding: calc(var(--topbar-h) + 3rem) clamp(1.5rem, 4vw, 2.5rem) 5rem; }
-    .hub-hero { text-align: center; margin-block-end: 2.8rem; }
-    .hub-emblem { inline-size: 5rem; block-size: 5rem; margin: 0 auto 1.2rem; }
-    .hub-emblem svg { inline-size: 100%; block-size: 100%; display: block; }
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr)); gap: 1.75rem; margin-block-end: 2.5rem; }
-    .hub-card { background-color: var(--bg-elevated); border: 1px solid var(--border); border-block-start: 3.5px solid var(--accent); border-radius: 12px; padding: 1.85rem 1.95rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.35rem; }
-    .hub-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .hub-wrap { max-inline-size: 52rem; margin: 0 auto; padding: 3.5rem clamp(1.5rem, 5vw, 3rem) 6rem; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
       <a class="topbar-brand" href="../index.html">
-        <span class="topbar-badge">10 CASES</span>
-        <span class="topbar-title">Field Case Playbooks · AI Agent 评估实战案例库</span>
+        <span class="topbar-title">AI Agent Evaluation Engineering</span>
       </a>
     </div>
-    <div class="topbar-actions">
-      <a class="btn-chrome" href="../index.html">← Monograph Hub · 返回总门户</a>
-      <a class="btn-chrome btn-chrome-primary" href="en/index.html">English Playbooks</a>
-      <a class="btn-chrome btn-chrome-primary" href="zh/index.html">中文实战案例库</a>
-      <button type="button" class="btn-chrome" id="hub-theme-btn" aria-label="Toggle color theme">
-        <span id="hub-theme-lbl">Dark Mode · 深色</span>
+    <nav class="topbar-actions" aria-label="Primary">
+      <a class="topbar-nav-link" href="../index.html">Monograph Hub</a>
+      <a class="topbar-nav-link" href="en/index.html">English Cases</a>
+      <a class="topbar-nav-link" href="zh/index.html">中文实战案例</a>
+      <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-    </div>
+    </nav>
   </header>
 
   <main class="hub-wrap">
-    <header class="hub-hero">
-      <div class="hub-emblem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Evaluation Engineering architectural mark">
-  <rect x="4" y="4" width="88" height="88" rx="16" fill="#071822" stroke="#1e4b60" stroke-width="2"/>
-  <rect x="4" y="4" width="60" height="7" rx="3" fill="#14b8a6"/>
-  <rect x="64" y="4" width="28" height="7" rx="3" fill="#f59e0b"/>
-  <!-- 3x2 bold geometric calibration matrix -->
-  <rect x="18" y="22" width="16" height="16" rx="3" fill="#0d6e73"/>
-  <rect x="40" y="22" width="16" height="16" rx="3" fill="#2dd4bf"/>
-  <rect x="62" y="22" width="16" height="16" rx="3" fill="#103245" stroke="#1e4d63" stroke-width="1.5"/>
-  <rect x="18" y="44" width="16" height="16" rx="3" fill="#103245" stroke="#1e4d63" stroke-width="1.5"/>
-  <rect x="40" y="44" width="16" height="16" rx="3" fill="#14b8a6"/>
-  <rect x="62" y="44" width="16" height="16" rx="3" fill="#f59e0b"/>
-  <!-- Bold white calibrated CI bar & vertical gate -->
-  <line x1="54" y1="67" x2="54" y2="85" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,2" opacity="0.85"/>
-  <line x1="18" y1="76" x2="78" y2="76" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="64" cy="76" r="5.5" fill="#ffffff" stroke="#071822" stroke-width="2"/>
-</svg></div>
-      <div class="book-hero-kicker">EMPIRICAL PRODUCTION SCENARIOS · COMPLETE EVALUATION SYSTEM MAP</div>
-      <h1 class="book-hero-title">AI Agent Evaluation Case Playbooks</h1>
+    <header class="book-hero">
+      <div class="book-hero-kicker">BILINGUAL PRODUCTION CASE STUDIES · 10 SCENARIOS</div>
+      <h1 class="book-hero-title">AI Agent Evaluation Case Studies</h1>
       <p class="book-hero-subtitle">
-        10 Benchmark-Grounded Production Evaluation Blueprints &amp; Launch Scorecards<br>
-        <span lang="zh-CN">AI Agent 评估工程十大高频实证案例库：从真实工程痛点快速掌握完整评估体系</span>
+        Practical evaluation architectures across ten real-world agent workflows.<br>
+        <span lang="zh-CN">十个真实业务场景的 AI Agent 评估落地指南（提供英文版与简体中文版）。</span>
       </p>
-      <div class="book-hero-meta">By <strong>Yuting</strong> · v1.0 · December 2026 / 2026 年 12 月</div>
+      <div class="book-hero-actions">
+        <a class="btn-chrome btn-chrome-primary" href="zh/index.html">阅读中文实战案例集 →</a>
+        <a class="btn-chrome" href="en/index.html">Read English Case Studies →</a>
+      </div>
+      <div class="book-hero-meta">By <strong>Yuting</strong> · v1.0 · December 2026</div>
     </header>
 
-    <section class="hub-grid" aria-label="Case Playbook Editions">
-      <article class="hub-card" lang="en">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.45rem;">ENGLISH PLAYBOOKS · 10 SCENARIOS</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin:0 0 0.55rem 0;">Interactive Case Explorer (English)</h2>
-          <p style="font-size:0.91rem;color:var(--ink-secondary);line-height:1.74;margin:0;">
-            Grounded in Spider 2.0, Uber QueryGPT, Stanford RegLab, BFCL, SWE-bench, ALCE, WebArena, UC Berkeley MAST, and RouteLLM—complete with Python 3.12 assertions and launch gates.
-          </p>
-        </div>
-        <div class="hub-actions">
-          <a class="btn-chrome btn-chrome-primary" href="en/index.html">Open English Case Playbooks →</a>
-          <a class="btn-chrome" href="../en/index.html">12-Ch Monograph (EN)</a>
-        </div>
-      </article>
-
-      <article class="hub-card" lang="zh-CN">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.45rem;">简体中文实战案例库 · 10 大高频场景</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin:0 0 0.55rem 0;">中文交互式实证案例库</h2>
-          <p style="font-size:0.91rem;color:var(--ink-secondary);line-height:1.74;margin:0;">
-            锚定公开学术基准与一线大厂故障复盘：既能按当前项目痛点一键复用 Python 确定性断言与上线红线看板，也能通过 10 个核心支柱快速建立系统化评估认知。
-          </p>
-        </div>
-        <div class="hub-actions">
-          <a class="btn-chrome btn-chrome-primary" href="zh/index.html">进入中文实战案例库 →</a>
-          <a class="btn-chrome" href="../zh/index.html">12 章完整专著（中文）</a>
-        </div>
-      </article>
-    </section>
-
-    <div class="table-wrapper" tabindex="0" role="region" aria-label="10 Scenarios Directory">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Scenario · 实战场景</th>
-            <th>Eval Pillar &amp; Empirical Anchor</th>
-            <th>Open</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#01</td><td><strong><a href="en/index.html#case-01">Text-to-SQL &amp; Data Analyst Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-01">Text-to-SQL 与数据分析 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Result-Set Invariants</span><br><span style="font-size:0.82rem;color:var(--muted);">Spider 2.0 · Uber QueryGPT</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-01">EN</a> <a class="btn-chrome" href="zh/index.html#case-01">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#02</td><td><strong><a href="en/index.html#case-02">Customer Refund &amp; State-Mutating Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-02">客服售后与资金写操作 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Split Rubrics &amp; Rogan-Gladen CI</span><br><span style="font-size:0.82rem;color:var(--muted);">Air Canada Ruling · RLHF Sycophancy</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-02">EN</a> <a class="btn-chrome" href="zh/index.html#case-02">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#03</td><td><strong><a href="en/index.html#case-03">Enterprise RAG Blame Attribution</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-03">企业知识库 RAG 四象限定责</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">4-Quadrant Attribution &amp; NDCG@k</span><br><span style="font-size:0.82rem;color:var(--muted);">Stanford RegLab · LegalBench-RAG</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-03">EN</a> <a class="btn-chrome" href="zh/index.html#case-03">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#04</td><td><strong><a href="en/index.html#case-04">Multi-Step MCP &amp; 40+ Tool Workflows</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-04">多步 MCP 与 40+ 工具编排 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">6×6 State-Transition Heatmap</span><br><span style="font-size:0.82rem;color:var(--muted);">Berkeley BFCL · MSFT MCP Study</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-04">EN</a> <a class="btn-chrome" href="zh/index.html#case-04">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#05</td><td><strong><a href="en/index.html#case-05">Coding &amp; Multi-File Refactoring Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-05">Coding 与多文件代码重构 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Immutable Held-Out F2P/P2P</span><br><span style="font-size:0.82rem;color:var(--muted);">SWE-bench Audits · UTBoost</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-05">EN</a> <a class="btn-chrome" href="zh/index.html#case-05">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#06</td><td><strong><a href="en/index.html#case-06">Deep Research &amp; Legal/Clinical Long Docs</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-06">Deep Research 与法律/医疗长文档</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Atomic-Claim NLI &amp; 30s Review UI</span><br><span style="font-size:0.82rem;color:var(--muted);">Lost in the Middle · Princeton ALCE</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-06">EN</a> <a class="btn-chrome" href="zh/index.html#case-06">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#07</td><td><strong><a href="en/index.html#case-07">Multi-Turn Copilots &amp; Long-Term Memory</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-07">多轮对话与跨会话长期记忆</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Single-Turn Compression &amp; 4D Memory</span><br><span style="font-size:0.82rem;color:var(--muted);">MSFT/Salesforce 200k Study · LongMemEval</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-07">EN</a> <a class="btn-chrome" href="zh/index.html#case-07">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#08</td><td><strong><a href="en/index.html#case-08">Browser &amp; GUI Computer-Use Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-08">浏览器与 GUI 自动化操作 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">World-State Postconditions</span><br><span style="font-size:0.82rem;color:var(--muted);">WebArena · OSWorld · Indirect Injection</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-08">EN</a> <a class="btn-chrome" href="zh/index.html#case-08">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#09</td><td><strong><a href="en/index.html#case-09">Multi-Agent Orchestrators (Planner–Worker)</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-09">多智能体协同（Planner-Worker-Verifier）</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Single-Agent ROI &amp; Handoff Schema</span><br><span style="font-size:0.82rem;color:var(--muted);">UC Berkeley MAST (1,642 Traces)</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-09">EN</a> <a class="btn-chrome" href="zh/index.html#case-09">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#10</td><td><strong><a href="en/index.html#case-10">Slashing Agent Inference Spend by 60%+</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-10">高并发 Agent 推理降本 60%+ 实战</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">KV Cache Audit &amp; logprobs Cascade</span><br><span style="font-size:0.82rem;color:var(--muted);">Stanford FrugalGPT · LMSYS RouteLLM</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-10">EN</a> <a class="btn-chrome" href="zh/index.html#case-10">中文</a></td></tr>
-        </tbody>
-      </table>
+    <div class="cases-index-list" style="border-block-start: 1px solid var(--border-strong);">
+      <div class="case-index-row"><span class="case-index-num">01</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-01" style="color:inherit;text-decoration:none;">Text-to-SQL &amp; Data Analyst Agents</a> · <span lang="zh-CN"><a href="zh/index.html#case-01" style="color:inherit;text-decoration:none;">Text-to-SQL 与数据分析 Agent</a></span></div><p class="case-index-desc">Catching join fan-out and missing business filters when generated SQL executes without syntax errors.<br><span lang="zh-CN">当 SQL 语法零报错也能跑出数字时，如何自动测出多表关联翻倍与漏筛退款等口径错误。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-01" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-01" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">02</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-02" style="color:inherit;text-decoration:none;">Customer Refund &amp; Write-Action Agents</a> · <span lang="zh-CN"><a href="zh/index.html#case-02" style="color:inherit;text-decoration:none;">客服售后与资金写操作 Agent</a></span></div><p class="case-index-desc">Preventing social-engineered unauthorized payouts while keeping refusal and escalation empathetic.<br><span lang="zh-CN">把退款资格与金额上限收归宿主代码强校验，同时用两把简单二元评委衡量沟通体验。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-02" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-02" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">03</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-03" style="color:inherit;text-decoration:none;">Enterprise RAG Knowledge Assistants</a> · <span lang="zh-CN"><a href="zh/index.html#case-03" style="color:inherit;text-decoration:none;">企业知识库 RAG 问答系统</a></span></div><p class="case-index-desc">Separating retrieval misses from model hallucinations so engineering teams fix the actual bottleneck.<br><span lang="zh-CN">回答半真半假时，如何快速分清究竟是检索没召回对的切片，还是模型没按文档回答。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-03" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-03" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">04</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-04" style="color:inherit;text-decoration:none;">Multi-Step MCP &amp; Tool-Calling Workflows</a> · <span lang="zh-CN"><a href="zh/index.html#case-04" style="color:inherit;text-decoration:none;">多步 MCP 与多工具编排 Agent</a></span></div><p class="case-index-desc">Reducing tool-space interference across 40+ endpoints and localizing mid-chain execution bottlenecks.<br><span lang="zh-CN">接入几十个工具后长链路成功率停滞时，如何收敛工具范围并精确定位最常出错的环节。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-04" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-04" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">05</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-05" style="color:inherit;text-decoration:none;">Coding &amp; Multi-File Refactoring Agents</a> · <span lang="zh-CN"><a href="zh/index.html#case-05" style="color:inherit;text-decoration:none;">Coding 与多文件代码重构 Agent</a></span></div><p class="case-index-desc">Stopping agents from passing CI by weakening unit tests, swallowing errors, or breaking architecture.<br><span lang="zh-CN">防止智能体通过修改测试断言“作弊过关”，并守住跨文件重构的架构边界与代码质量。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-05" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-05" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">06</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-06" style="color:inherit;text-decoration:none;">Deep Research &amp; Long-Document Synthesis</a> · <span lang="zh-CN"><a href="zh/index.html#case-06" style="color:inherit;text-decoration:none;">长文档分析与 Deep Research Agent</a></span></div><p class="case-index-desc">Auditing citation support and middle-of-document omissions across 3,000-word synthesized reports.<br><span lang="zh-CN">面对动辄数千字的长报告与十几处引文，如何自动核查引文真伪与中段关键例外条款漏检。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-06" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-06" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">07</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-07" style="color:inherit;text-decoration:none;">Multi-Turn Copilots &amp; Long-Term Memory</a> · <span lang="zh-CN"><a href="zh/index.html#case-07" style="color:inherit;text-decoration:none;">多轮对话与跨会话记忆助手</a></span></div><p class="case-index-desc">Diagnosing why agents drop early constraints by turn 8 and testing memory updates and expiration.<br><span lang="zh-CN">前两轮表现正常、聊到后面却忘掉开头约束或记串跨会话偏好时，如何定量测出多轮衰减。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-07" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-07" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">08</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-08" style="color:inherit;text-decoration:none;">Browser &amp; GUI Automation Agents</a> · <span lang="zh-CN"><a href="zh/index.html#case-08" style="color:inherit;text-decoration:none;">浏览器与 GUI 自动化操作 Agent</a></span></div><p class="case-index-desc">Evaluating dynamic web workflows via backend end-state checks and guarding irreversible UI actions.<br><span lang="zh-CN">告别一改前端样式就碎的点击路径比对，改按操作后的真实状态验收并拦截高危误触与网页注入。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-08" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-08" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">09</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-09" style="color:inherit;text-decoration:none;">Multi-Agent Orchestration Systems</a> · <span lang="zh-CN"><a href="zh/index.html#case-09" style="color:inherit;text-decoration:none;">多智能体协同系统（Planner-Worker）</a></span></div><p class="case-index-desc">Proving multi-agent ROI against a strong single-agent baseline and preventing handoff constraint loss.<br><span lang="zh-CN">拆成多个子 Agent 后 Token 翻了几倍效果却没提升，如何用单智能体基线与结构化交接定位内耗。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-09" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-09" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div><div class="case-index-row"><span class="case-index-num">10</span><div class="case-index-main"><div class="case-index-title"><a href="en/index.html#case-10" style="color:inherit;text-decoration:none;">Reducing Agent Inference Cost &amp; Latency</a> · <span lang="zh-CN"><a href="zh/index.html#case-10" style="color:inherit;text-decoration:none;">高并发线上 Agent 推理降本与提速</a></span></div><p class="case-index-desc">Cutting inference spend by 60%+ via KV prefix caching and calibrated routing without hurting accuracy.<br><span lang="zh-CN">如何利用静态前缀缓存与离线校准的大小模型级联把推理成本砍半，并严谨证明线上质量不掉点。</span></p></div><span class="case-index-meta"><a href="en/index.html#case-10" style="color:var(--accent);text-decoration:none;margin-right:0.6rem;">EN →</a><a href="zh/index.html#case-10" style="color:var(--accent);text-decoration:none;">中文 →</a></span></div>
     </div>
   </main>
 
   <script>
   (function () {
+    "use strict";
     const meta = document.querySelector('meta[name="color-scheme"]');
-    const btn = document.getElementById("hub-theme-btn");
-    const lbl = document.getElementById("hub-theme-lbl");
+    const btn = document.getElementById("theme-toggle-btn");
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
     function cur() {
+      const dt = document.documentElement.dataset.theme;
+      if (dt === "dark" || dt === "light") return dt;
       const c = meta ? meta.content : "light dark";
       return (c === "dark" || c === "light") ? c : (mql.matches ? "dark" : "light");
     }
-    function sync() {
-      if (lbl) lbl.textContent = cur() === "dark" ? "Light Paper · 浅色" : "Dark Mode · 深色";
+    function apply(val) {
+      if (val === "dark" || val === "light") {
+        if (meta) meta.content = val;
+        document.documentElement.dataset.theme = val;
+      } else {
+        if (meta) meta.content = "light dark";
+        delete document.documentElement.dataset.theme;
+      }
     }
-    if (btn && meta) {
+    if (btn) {
       btn.addEventListener("click", function () {
         const next = cur() === "dark" ? "light" : "dark";
-        meta.content = next;
-        try { localStorage.setItem("color-scheme", next); } catch (_) {}
-        sync();
+        const sys = mql.matches ? "dark" : "light";
+        if (next === sys) {
+          try { localStorage.removeItem("color-scheme"); } catch (_) {}
+          apply(null);
+        } else {
+          try { localStorage.setItem("color-scheme", next); } catch (_) {}
+          apply(next);
+        }
       });
-      mql.addEventListener("change", sync);
-      sync();
     }
   })();
   </script>

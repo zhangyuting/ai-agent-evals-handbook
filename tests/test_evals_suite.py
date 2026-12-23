@@ -412,20 +412,27 @@ def test_bilingual_case_playbooks_integrity() -> None:
     link_re = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)\s]*)?\)")
     py_fence_re = re.compile(r"```python\s*\n(.*?)```", re.S)
 
+    disallowed_meta = ("拒绝凭空臆造", "零臆造", "抄作业", "作战卡", "外行", "真实翻车现场")
+    for root_doc in (REPO_ROOT / "README.md", REPO_ROOT / "README.zh-CN.md", cases_root / "README.md", cases_root / "zh" / "README.md"):
+        doc_txt = root_doc.read_text(encoding="utf-8")
+        for bad in disallowed_meta:
+            assert bad not in doc_txt, f"Meta-slogan '{bad}' found in {root_doc}"
+
     for lang, files in (("en", en_files), ("zh", zh_files)):
         for md_file in files:
             txt = md_file.read_text(encoding="utf-8")
+            for bad in disallowed_meta:
+                assert bad not in txt, f"Meta-slogan '{bad}' found in {md_file}"
             if lang == "en":
                 assert not re.search(r"[\u4e00-\u9fff]", txt), f"CJK character leaked in {md_file}"
-                assert "## 1. Documented Industry Failure Mode & Empirical Evidence" in txt, (
-                    f"Missing empirical grounding heading in {md_file}"
+                assert "## 1. How the Failure Happens in Practice" in txt, (
+                    f"Missing clear narrative Section 1 heading in {md_file}"
                 )
             else:
-                assert len(re.findall(r"[\u4e00-\u9fff]", txt)) >= 1300, f"Too short Chinese playbook: {md_file}"
-                assert "## 一、行业高频痛点与实证依据" in txt, (
-                    f"Missing empirical grounding heading in {md_file}"
+                assert len(re.findall(r"[\u4e00-\u9fff]", txt)) >= 1500, f"Too short Chinese case study: {md_file}"
+                assert "## 一、问题是怎么发生的" in txt, (
+                    f"Missing clear narrative Section 1 heading in {md_file}"
                 )
-                assert "真实翻车现场" not in txt, f"Legacy fictional-sounding heading remained in {md_file}"
 
             # Every case playbook must contain at least one syntactically valid Python 3.12 assertion snippet
             py_blocks = py_fence_re.findall(txt)

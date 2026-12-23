@@ -13,8 +13,8 @@
 - Live Interactive Site: https://zhangyuting.github.io/ai-agent-evals-handbook/
 
 ## Primary Reading & Download Entrypoints
-- [English Interactive Case Playbooks Explorer (10 Production Scenarios)](site/cases/en/index.html): Fast-track 3-minute production blueprints, runnable Python assertions, launch scorecards, and Staff AI Agent Architect interview scenarios.
-- [Simplified Chinese Interactive Case Playbooks Explorer (十大高频实战案例库)](site/cases/zh/index.html): Filterable Chinese production case playbooks and architect interview battle cards.
+- [English Production Case Studies (10 Real-World Scenarios)](site/cases/en/index.html): Ten self-contained production agent failure analyses, 3-step evaluation blueprints, runnable Python assertions, and reference launch metrics.
+- [Simplified Chinese Production Case Studies (AI Agent 评估实战案例集)](site/cases/zh/index.html): Ten Chinese production evaluation case studies with step-by-step architecture guidance and runnable Python evaluators.
 - [English Online Interactive Monograph (12 Chapters + 3 Live Simulators)](site/en/index.html): Complete 12-chapter English edition with Rogan-Gladen CI Gate (#lab-widget-1), 2D Tool Transition Heatmap (#lab-widget-2), and Model Cascade Calibrator (#lab-widget-3).
 - [Simplified Chinese Online Interactive Monograph (中文在线交互专著)](site/zh/index.html): Complete 12-chapter idiomatic Chinese edition with localized simulators.
 - [English Print Book PDF (138 pages, A4)](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf): Two-pass exact TOC, OpenType MathML equation cards, 18 English vector diagrams.
@@ -22,7 +22,7 @@
 - [English EPUB 3.0](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub): EPUBCheck-verified reflowable e-book with embedded SVGs and native MathML.
 - [Simplified Chinese EPUB 3.0](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub): EPUBCheck-verified reflowable Chinese e-book for Apple Books, Kindle, Calibre, and WeRead.
 
-## Ten Empirical Production Field Case Playbooks (10 Evaluation Engineering Pillars, English & Chinese)
+## Ten Production Evaluation Case Studies (English & Chinese)
 - [Case 01: Text-to-SQL & Data Analyst Agents](case-studies/en/01-text-to-sql-and-data-agent.md) | [中文案例 01](case-studies/zh/01-text-to-sql-and-data-agent.md): Grounded in Spider 2.0 (15%–21% enterprise pass rate) & Uber QueryGPT; catches silent join-fanout and missing-filter metric bugs via read-only AST gates, seeded fixture DB result-set invariants, and ambiguity clarification binary judges.
 - [Case 02: Customer Refund & State-Mutating Agents](case-studies/en/02-refund-and-action-agent.md) | [中文案例 02](case-studies/zh/02-refund-and-action-agent.md): Grounded in Moffatt v. Air Canada (2024 BCCRT 149) & RLHF sycophancy; offloads hard eligibility caps to deterministic host code, splits compound rubrics (Kappa > 0.80), and gates release on Rogan-Gladen 95% lower confidence bounds.
 - [Case 03: Enterprise RAG Knowledge Assistants](case-studies/en/03-enterprise-rag-attribution.md) | [中文案例 03](case-studies/zh/03-enterprise-rag-attribution.md): Grounded in Stanford RegLab Legal RAG Audit (17%–33% hallucination rate) & LegalBench-RAG; settles retrieval vs. generation blame via 4-quadrant attribution, graded NDCG@5 chunk grid search, and Context Swapping counterfactual grounding tests.

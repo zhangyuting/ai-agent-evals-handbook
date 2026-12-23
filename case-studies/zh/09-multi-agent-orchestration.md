@@ -1,105 +1,103 @@
-# 案例 09｜多智能体协同（Planner-Worker-Verifier）：Token 翻了 5 倍效果却不如单 Agent，如何拆解协同收益？
+# 案例 09：多智能体协同系统 —— 当 Token 成本翻了五倍效果却不如单 Agent 时怎么测？
 
-[← 返回实战案例库总览](README.md) · [English Version](../en/09-multi-agent-orchestration.md)
+[← 返回案例目录](README.md) · [English Version](../en/09-multi-agent-orchestration.md)
 
-> **30 秒场景速览**
->
-> - **评估体系坐标**：`支柱 09 · 单智能体强制基线、强类型移交契约（Handoff Schema）与反事实步级神谕归因（第 2、8、12 章）`
-> - **高频发生场景**：复杂工单核算与代码修复系统，盲目拆为 `Planner → Retriever → Executor → Verifier`，致 Token 暴涨近 5 倍而准确率反降。
-> - **架构评审 / 面试高频追问**：“上了四个子 Agent 加 Verifier，成本翻五倍，怎么证明真赢了‘强单 Agent + Python 流水线’？掉点究竟在哪个节点？”
-> - **一句话破局路线**：立下强单 Agent 准入基线，跨节点改走 Pydantic 强类型移交契约，并用神谕（Oracle）反事实消融与 Verifier 净翻转率逐节点审计。
+构建复杂工单核算、跨库代码修复或运营分析系统时，许多团队喜欢模仿人类分工，把系统拆成“规划员（Planner）、检索员（Retriever）、执行员（Executor）和复核员（Verifier）”四个子 Agent 接力运转。架构图看似职责分明、层层把关；可拿批量业务数据一测，单次 Token 账单和耗时常翻近五倍，端到端准确率反而低于一个提示词扎实的单 Agent。本案例聚焦的核心问题是：怎样客观证明多智能体真比单 Agent 划算，又该如何在调用树里查清哪个子角色在帮倒忙？
 
-## 一、行业高频痛点与实证依据
+> **核心破局思路**：先用同一个强模型配清晰的 Python 顺序代码搭出“强单 Agent 基线”，跑不赢基线的多智能体拆分一律撤回。对确需保留的多角色链路，把口头自然语言交接改为带必填红线字段的结构化数据契约，再通过“把上游输出替换成人工标准答案看下游表现”的对比测试，以及核算复核节点“救回错题减改坏对题”的净收益账本，逐个角色验明价值。
 
-多智能体分工绝非天然的精度倍增器。UC Berkeley 多智能体故障实证研究 `MAST`（*Why Do Multi-Agent LLM Systems Fail?*, Cemri et al., NeurIPS 2025）审计了 7 个主流框架的 **1,642 条执行轨迹**，揭示端到端失败率高达 **41%～86.7%**。
+## 一、问题是怎么发生的：真实业务场景下的故障拆解
 
-`MAST` 归因表明，失败主因是三大协同内耗：系统拓扑与角色设计缺陷（约 **44%**）、跨智能体移交对齐失真（约 **32%**），以及橡皮图章漏检或毒性倒改的复核失效（约 **24%**），在拉高数倍成本的同时放大了级联误差。
+很多人直觉以为“多加几个大模型互相商量把关，准确率总归更高”。但加州大学伯克利分校研究团队在 MAST 多智能体故障研究中，专门对 7 个主流框架生成的 1,642 条真实执行轨迹做了逐条审计，发现这些系统在复杂任务上的端到端失败率高达 41% 到 86.7%。
+
+拆解失败根源后可以看到，拖垮系统的往往是三类协同内耗：约 44% 源于职责重叠或缺少停止条件引发的往返死锁；约 32% 源于上下游用自然语言转述任务时漏掉了关键约束；还有约 24% 出在专门负责把关的复核节点上，它们要么走过场放过真错，要么强行挑刺把原本算对的答案逼着改成了错结果。
+
+下面是一套四智能体客户违约金（SLA）核算系统的真实故障调用树。这条请求单次烧掉 38,400 个 Token、耗时 24 秒，不仅内部空转七轮，最后还把已经算对的赔付金额改错了：
 
 ```text
-[典型故障轨迹复现｜四智能体 SLA 违约赔付调用树（消耗 38,400 tokens，P95 24s）]
-原始请求: "核算白金客户 Acme 上月网关违约赔付额，须扣除提前 72h 通知的例行维护时段，且只起草邮件严禁外发。"
-  ├─ 1. Planner -> Worker (自由文本移交):
-  │    "查询 Acme 上月网关故障总时长，核算 SLA 赔付并完成客户邮件通知。"
-  │    -> [移交失真 (~32%)：散文转述丢弃“扣除例行维护”与“只起草严禁外发”两条顶层硬约束]
-  ├─ 2. Planner <-> Retriever (拓扑乒乓死锁 ~44%):
-  │    Retriever: "缺可用区参数，请重规划" <-> Planner: "先查全区再拆可用区" [往返 7 跳空烧 29k tokens]
-  └─ 3. Executor -> Verifier (复核失效 / 毒性倒改 ~24%):
-       Executor 按 30% 合同封顶正确算出 $4,200；
-       Verifier 臆测驳回："白金客户应 100% 全额赔付！" -> Executor 顺从改错为 $14,000 [Pass -> Fail]
+[用户原始请求]
+"核算白金客户 Acme 上月网关违约赔付额，须扣除提前 72h 通知的例行维护时段，且只起草邮件严禁外发。"
+
+├─ 1. Planner -> Worker（自然语言自由转述）:
+│    "查询 Acme 上月网关故障总时长，按合同核算 SLA 赔付额并完成客户邮件通知。"
+│    -> 交接失真：散文转述漏掉了“扣除例行维护”和“只起草严禁外发”两条顶层红线！
+├─ 2. Planner <-> Retriever（职责重叠引发乒乓死锁）:
+│    Retriever: "缺可用区参数，退回重规划" <-> Planner: "先查全区再按可用区拆分"
+│    -> 内部空转：两个节点互相退单往返 7 次，空烧 29,000 tokens 却零进展。
+└─ 3. Executor -> Verifier（复核节点“好心办坏事”）:
+     Executor 按 30% 合同封顶正确算出赔付额 $4,200；
+     Verifier 凭直觉驳回："白金客户应 100% 全额赔付！" -> Executor 顺从改错为 $14,000（由对改错！）
 ```
 
-- **自由文本移交衰减**：上游用散文转述子任务时层层漏掉否定限定与安全边界，下游面对残缺指令只能盲猜。
-- **无预算约束的乒乓死锁**：角色边界重叠且无跳数熔断，子智能体互相退回澄清，空烧数万 Token 却零业务进展。
-- **未校准的毒性 Verifier**：复核节点为“找茬而找茬”，将正确结果逼错的 `Pass → Fail` 甚至超过救回的真实错误。
+沿着调用树能清楚看懂多智能体为何常“花钱买罪受”。上游用自由散文派活就像传话游戏，否定句与安全禁令极易在概括中被抹平；编排层缺少往返上限，导致规划与检索来回踢皮球；而复核员未绑定确定性合同公式，全凭语感挑刺，反而触发执行模型的顺从倾向，把正确的 \$4,200 倒改成了错误的 \$14,000。
 
-## 二、最常见的三个评估误区
+## 二、为什么常见的评估测法拦不住这类问题？
 
-1. **未跑赢“强单 Agent + 确定性工作流”基线就拆分角色**：拿粗糙裸单模型对比精调四智能体，把本该由固定 Python 函数串联的收益错算在多智能体头上（[第 12 章](../../docs/zh/ch12-improving-agents.md)）。
-2. **只测黑盒端到端总分，移交边界（Handoff）零契约断言**：总分下滑时 `Planner`、`Retriever` 与 `Executor` 互相甩锅，无法分清是拆解丢条件还是执行调错参。
-3. **迷信“加一层 Verifier 总归更稳”，从不审计净翻转率**：只要复核模型有误报，毒性倒改就可能抵消纠偏收益，花双倍账单干倒扣分的负优化。
+评估多智能体系统时，以下三种测试习惯最容易掩盖架构内耗：
 
-## 三、分步落地评估方案：从误差定界到上线门禁
+1. **没跟“强单 Agent + 普通 Python 流水线”做同台对比就拆角色**：拿提示词简陋的裸模型充当单 Agent 基线，却给多智能体配齐精调提示词与重试。如 [第 12 章](../../docs/zh/ch12-improving-agents.md) 所述，把靠十几行 Python 顺序调用就能稳拿的收益算在多智能体账上，只会掩盖通信损耗。
+2. **只测黑盒端到端总分，在上下游交接处不做任何契约校验**：总分下滑时如果只看最终输出，规划、检索与执行模块往往互相推诿，分不清到底是拆解时丢了条件，还是下游执行调错了参数。
+3. **迷信“多加一层 Verifier 总归更稳”，从不单独核算净收益**：只要复核模型有误报，它既能救回错题也会改坏对题；不把两者放在一起算净账，团队很可能每天多花一倍账单维持着负收益节点。
 
-### 第 1 步：测试集构建与首错归因（Analyze）
+## 三、落地评估方案：分三步搭起可靠防线
 
-上线多智能体前，须凭基线对比与反事实实验证明每个节点的增量价值：
+治理多智能体应坚持“严卡准入基线、结构化交接、逐节点算净账”，让留下的每个子角色都拿出可量化的正收益证据。
 
-- **强单 Agent 强制准入基线**：用同一旗舰基座配精调提示词与确定性 Python 流水线跑 200 条黄金集；无统计显著净增益的多智能体一律撤回。
-- **反事实步级神谕（Oracle）归因**：将失败轨迹中 `Planner` 输出换为人工标准计划喂给 `Worker`——通过率从 `68%` 跃至 `91%` 则病在移交，仍停 `70%` 则病在执行。
-- **角色交接失败热力图**：调用 [`04_agent_tool_heatmap.py`](../../examples/04_agent_tool_heatmap.py) 统计每对 `(上游 → 下游)` 的契约违约率与往返跳数，锁定高内耗通信边。
+### 第一步：构造覆盖边界情况的测试集
 
-### 第 2 步：分层评估器组合——确定性断言优先，校准评委兜底（Measure）
+上线前先在 200 条覆盖多约束边界的黄金集上立下准入铁律：**必须显著跑赢同基座的强单 Agent 基线**（同一旗舰模型配精调提示词与确定性 Python 编排），无显著净增益的多智能体一律退回。
 
-强制跨节点通信封装进强类型 Pydantic 移交契约（锁定 `immutable_constraints`），用代码同时核算硬约束守恒率与 Verifier 净翻转增益：
+对失败轨迹定位责任节点时，直接做**单步替换对比实验**：把上游 `Planner` 输出替换成人工标准拆解计划再喂给 `Worker` 重跑。若通过率从 `68%` 跃升至 `91%` 则病在交接失真，仍停在 `70%` 则病在下游执行；再配合 [`04_agent_tool_heatmap.py`](../../examples/04_agent_tool_heatmap.py) 统计各对角色的报错率与往返跳数，精准锁定高内耗通信边。
+
+### 第二步：确定性代码校验打头阵，二元评委兜底主观项
+
+跨节点交接应废除自由文本转述，改用 Pydantic 强类型契约锁定不可删减的顶层硬约束集合。下面这段 Python 代码同时核验每次移交是否零丢失保留了全部顶层红线，并用复核节点救回的错题数减去改坏的对题数算出“净翻转收益”，直接决定该节点去留。
 
 ```python
 from pydantic import BaseModel, Field
 
-class HandoffSchema(BaseModel):
+class HandoffPayload(BaseModel):
     task_id: str
-    immutable_constraints: set[str] = Field(description="全程严禁丢失的顶层硬约束")
+    immutable_constraints: set[str] = Field(description="全程严禁丢失的顶层业务与安全红线")
     subtask_goal: str
 
 def audit_handoffs_and_verifier(
-    root_constraints: set[str], handoffs: list[HandoffSchema], pre_ok: list[bool], post_ok: list[bool]
+    root_constraints: set[str], handoffs: list[HandoffPayload], pre_ok: list[bool], post_ok: list[bool]
 ) -> dict[str, int | bool]:
-    """核查跨节点移交硬约束零丢失，并审计 Verifier 净翻转收益（有益纠偏减毒性倒改）。"""
-    constraint_drops = sum(1 for h in handoffs if not root_constraints.issubset(h.immutable_constraints))
-    beneficial_flips = sum(1 for pre, post in zip(pre_ok, post_ok) if (not pre) and post)
-    toxic_flips = sum(1 for pre, post in zip(pre_ok, post_ok) if pre and (not post))
-    net_gain = beneficial_flips - toxic_flips
+    """核验跨节点交接硬约束是否零丢失，并核算 Verifier 复核节点的净翻转收益。"""
+    dropped = sum(1 for h in handoffs if not root_constraints.issubset(h.immutable_constraints))
+    rescued = sum(1 for pre, post in zip(pre_ok, post_ok) if (not pre) and post)
+    spoiled = sum(1 for pre, post in zip(pre_ok, post_ok) if pre and (not post))
+    net_gain = rescued - spoiled
     return {
-        "handoff_conserved": constraint_drops == 0,
-        "beneficial_flips": beneficial_flips,
-        "toxic_flips": toxic_flips,
+        "constraints_conserved": dropped == 0,
+        "beneficial_flips": rescued,
+        "toxic_flips": spoiled,
         "net_flip_gain": net_gain,
-        "keep_verifier_node": net_gain > 0,
+        "keep_verifier": net_gain > 0,
     }
 ```
 
-- **分段职责单一化评估**：按 [第 8 章](../../docs/zh/ch08-tool-use-and-agents.md) 分段度量，仅对 `Planner` 子任务完备性启用校准二元评委，`Retriever` 看 `Recall@5`，`Executor` 看沙箱执行断言。
-- **配对置信区间检验 ROI**：按 [第 5 章](../../docs/zh/ch05-automated-evaluators.md) Rogan-Gladen 校正对比多智能体与强单 Agent 的 95% CI，核算每多花 \$1 推理费换回的净精度提升。
+单节点能力则按 [第 8 章](../../docs/zh/ch08-tool-use-and-agents.md) 分段评估：检索看 `Recall@5`，执行看沙箱算术断言，仅对 `Planner` 子任务拆解完备性启用经 [第 5 章](../../docs/zh/ch05-automated-evaluators.md) 校准的二元评委，并用配对置信区间检验每多花 1 美元换回的净精度提升。
 
-### 第 3 步：统计上线门禁与生产护栏（Ship & Guard）
+### 第三步：线上同步安全拦截与低成本抽检
 
-- **负收益节点硬裁撤**：离线评测凡 `net_flip_gain <= 0` 的大模型 `Verifier` 一律裁撤，替换为 `< 1ms` 的 Python 算术与 Schema 校验器。
-- **硬约束自动透传与跳数熔断**：宿主代码在每次移交时强行合并 `immutable_constraints`；设 `max_hops <= 6` 且同对角色往返 $\ge 2$ 次即熔断回退单 Agent。
-- **离群调用树与单位成本监控**：按 [第 11 章](../../docs/zh/ch11-trace-data-analysis.md) 追踪 `1.5 × IQR` Token 离群轨迹，以**单次成功解决成本**作为架构留存北极星。
+离线评测中凡 `net_flip_gain <= 0` 的大模型 Verifier 一律裁撤，换为 `< 1ms` 的 Python 算术与 Schema 校验器。在线编排层由宿主代码在每次移交时自动合并注入根请求 `immutable_constraints`，并设总跳数 `≤ 6`、同对角色往返达 2 次立即熔断回退强单 Agent。
 
-## 四、可直接复用的指标看板与上线红线
+异步监控侧按 [第 11 章](../../docs/zh/ch11-trace-data-analysis.md) 每日自动筛出超过四分位距 `1.5 × IQR` 的高 Token 离群调用树重点排查，以“单次成功解决任务平均总成本”守住架构经济性。
 
-| 评估层级 | 核心监控指标 | 评估器形态 | 上线门禁 / 告警红线 |
+## 四、核心评估指标与架构师小结
+
+| 评估层级 | 监控指标 | 评估方式 | 参考准入基线 |
 | :--- | :--- | :--- | :--- |
-| **架构准入基线** | 相对强单 Agent 净精度增益 | Rogan-Gladen 95% CI 配对检验 | `< +5.0%` 或不显著时禁上多智能体 |
-| **移交契约守恒** | 顶层硬约束跨节点守恒率 | Pydantic `HandoffSchema` 校验 | 硬约束移交丢失率 `= 0.0%` |
-| **复核节点收益** | Verifier 净翻转率（纠偏减倒改） | 复核前后双态对比脚本 | 净翻转 `> +2.0%`，倒改 `< 1.0%` |
-| **防死锁熔断层** | 乒乓往返率与成本膨胀倍数 | 编排器跳数与预算熔断器 | 死锁率 `< 1.0%`，成本 $\le 2.2\times$ |
-| **单位经济效益** | 单次成功解决成本 | 计费与校准评委联动大盘 | 突破基线 `1.5x` 触发降级告警 |
+| **架构准入对比** | 相比强单 Agent 的净准确率增益 | 黄金集配对 95% 置信区间检验 | 净增益 `< +5.0%` 或不显著时禁上多智能体 |
+| **移交契约守恒** | 顶层硬约束跨节点保留率 | Pydantic `HandoffPayload` 字段校验 | 顶层硬约束移交丢失率 `= 0.0%` |
+| **复核节点核算** | Verifier 净翻转率（救回减改坏） | 复核前后双态结果比对脚本 | 净翻转 `> +2.0%`，由对改错 `< 1.0%` |
+| **防死锁熔断层** | 乒乓往返率与成本膨胀倍数 | 编排器跳数与预算熔断器 | 死锁率 `< 1.0%`，总成本 `≤ 2.2x` |
+| **单位经济效益** | 单次成功解决任务平均总成本 | 计费遥测与校准评委联动看板 | 超单 Agent 基线 `1.5x` 触发降级告警 |
 
-## 五、架构师体系化收获与深挖索引
+> **架构师小结**：多智能体不是架构复杂的荣誉勋章，而是一笔高昂的通信税——每多一次自由文本交接，就多叠加一层信息衰减与延迟。成熟的架构师擅长做减法：能用十行 Python 顺序编排的绝不搞自主路由，能用确定性代码核对的绝不加 Verifier 大模型；留下的每一个子 Agent，都必须凭单步替换实验和正的净翻转收益证明自己值得留存。
 
-> **架构师点睛回答**：多智能体不是架构勋章，而是高昂的通信税——每多一次自由文本交接，就叠加一层信息衰减与延迟。资深架构师做减法：**能用 Python 顺序编排的不用自主路由，能用 Pydantic 校验器拦截的不加 Verifier 大模型**；留下的每个子 Agent，都必须凭神谕反事实消融与净翻转正收益自证价值。
-
-- [第 2 章：大模型与评估基础](../../docs/zh/ch02-llm-and-eval-basics.md)、[第 8 章：评估工具调用与复杂 Agent](../../docs/zh/ch08-tool-use-and-agents.md) 与 [第 12 章：系统化改进 Agent](../../docs/zh/ch12-improving-agents.md)
-- 在线显著性模拟器：[Rogan-Gladen 95% CI 门禁实验台 #lab-widget-1](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/#lab-widget-1)
-- 配套代码：[`examples/04_agent_tool_heatmap.py`](../../examples/04_agent_tool_heatmap.py) 与 [`examples/03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py)
+**延伸阅读与配套实验**：
+- [第 2 章：大模型与评估基础](../../docs/zh/ch02-llm-and-eval-basics.md) · [第 8 章：评估工具调用与复杂 Agent](../../docs/zh/ch08-tool-use-and-agents.md) · [第 12 章：系统化改进 Agent](../../docs/zh/ch12-improving-agents.md)
+- 配套实验代码：[`examples/04_agent_tool_heatmap.py`](../../examples/04_agent_tool_heatmap.py) · [`examples/03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py)

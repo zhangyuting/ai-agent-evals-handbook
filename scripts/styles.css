@@ -1,60 +1,79 @@
 /* ==========================================================================
-   AI Agent Evaluation Engineering — Online Reader & Interactive Workbench CSS
-   Modeled on ElegantBook Cyan (#008B8B) + Modern Web Guidance Best Practices
+   AI Agent Evaluation Engineering — Editorial Monograph & Case Studies CSS
+   Warm Paper / Calm Graphite Palette · Modern Web Guidance Dark Mode & Layout
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* ElegantBook Cyan Palette (Light Soft Paper / Dark Calm Obsidian) */
-  --bg-page: light-dark(#fcfbf9, #111618);
-  --bg-elevated: light-dark(#ffffff, #161c1f);
-  --bg-subtle: light-dark(#f4f5f6, #1b2226);
-  --code-bg: light-dark(#f6f8fa, #161b22);
-  --inline-code-bg: light-dark(#f1f3f5, #21262d);
+  /* Reflect <meta name="color-scheme"> override back onto :root cascade */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 
-  --ink: light-dark(#1f2328, #e6edf3);
-  --ink-secondary: light-dark(#374151, #c9d1d9);
-  --muted: light-dark(#57606a, #8b949e);
+  /* Warm Editorial Paper (Light) & Calm Graphite (Dark) */
+  --bg-page: light-dark(#faf8f5, #121417);
+  --bg-elevated: light-dark(#ffffff, #181b1f);
+  --bg-subtle: light-dark(#f2efe9, #1b1f24);
+  --code-bg: light-dark(#f3f1ec, #16191e);
+  --inline-code-bg: light-dark(#ebe8e0, #232830);
 
-  --border: light-dark(#d0d7de, #30363d);
-  --border-strong: light-dark(#afb8c1, #484f58);
+  --ink: light-dark(#18181b, #eceef2);
+  --ink-secondary: light-dark(#3f3f46, #c0c5ce);
+  --muted: light-dark(#71717a, #8b929e);
 
-  --accent: light-dark(#008b8b, #2dd4bf);
-  --accent-hover: light-dark(#006d6d, #5eead4);
-  --accent-light: light-dark(#e6f4f4, #142828);
-  --table-th: light-dark(#e0f2f2, #172e2e);
+  --border: light-dark(#e4e1d8, #282d34);
+  --border-strong: light-dark(#c7c2b6, #3d444e);
 
-  /* Semantic Status Tokens for Interactive Labs */
+  /* Understated Editorial Petrol-Teal Accent (used sparingly for links & active states) */
+  --accent: light-dark(#0f5e5e, #5eead4);
+  --accent-hover: light-dark(#094242, #99f6e4);
+  --accent-light: light-dark(#eaf2f1, #162829);
+  --table-th: light-dark(#f3f0ea, #1a1e23);
+
+  /* Semantic Status Tokens for Interactive Simulators */
   --pass: light-dark(#0f766e, #34d399);
-  --pass-bg: light-dark(#e6f7f5, #112924);
+  --pass-bg: light-dark(#e8f5f3, #122823);
   --fail: light-dark(#b91c1c, #f87171);
-  --fail-bg: light-dark(#fef2f2, #2d1618);
+  --fail-bg: light-dark(#fdf2f2, #2b1618);
   --warn: light-dark(#b45309, #fbbf24);
-  --warn-bg: light-dark(#fffbeb, #2b2111);
+  --warn-bg: light-dark(#fef9ec, #292012);
 
   /* SVG Chart Tokens for Live Simulators */
-  --svg-bg: light-dark(#ffffff, #161c1f);
-  --svg-subtle: light-dark(#f6f8fa, #1b2226);
-  --svg-ink: light-dark(#1f2328, #e6edf3);
-  --svg-muted: light-dark(#57606a, #8b949e);
-  --svg-border: light-dark(#afb8c1, #484f58);
-  --svg-hairline: light-dark(#d0d7de, #30363d);
-  --svg-accent: light-dark(#008b8b, #2dd4bf);
-  --svg-accent-soft: light-dark(#e0f2f2, #142828);
+  --svg-bg: light-dark(#ffffff, #181b1f);
+  --svg-subtle: light-dark(#f5f3ee, #1d2126);
+  --svg-ink: light-dark(#18181b, #eceef2);
+  --svg-muted: light-dark(#656870, #8b929e);
+  --svg-border: light-dark(#b8b3a8, #454c56);
+  --svg-hairline: light-dark(#dedad0, #2b3038);
+  --svg-accent: light-dark(#0f5e5e, #5eead4);
+  --svg-accent-soft: light-dark(#e4f0ef, #172a2b);
   --svg-pass: light-dark(#0f766e, #34d399);
-  --svg-pass-bg: light-dark(#e6f7f5, #112924);
+  --svg-pass-bg: light-dark(#e8f5f3, #122823);
   --svg-fail: light-dark(#b91c1c, #f87171);
-  --svg-fail-bg: light-dark(#fef2f2, #2d1618);
+  --svg-fail-bg: light-dark(#fdf2f2, #2b1618);
   --svg-warn: light-dark(#b45309, #fbbf24);
 
-  --font-sans: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
 
-  --topbar-h: 3.45rem;
-  --sidebar-w: 19.5rem;
-  --measure: 46rem;
+  --topbar-h: 3.35rem;
+  --sidebar-w: 17.75rem;
+  --measure: 44.5rem;
+
+  accent-color: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -80,19 +99,21 @@ body {
   background-color: var(--bg-page);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
   line-height: 1.88;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.008em;
   text-align: start;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Refined English Monograph Prose Typography */
+/* English Editorial Serif Body Rhythm */
 html[lang="en"] .chapter-section {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-size: 1.05rem;
-  line-height: 1.8;
-  letter-spacing: 0;
+  font-family: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  letter-spacing: -0.003em;
 }
 
 html[lang="en"] .chapter-section h1,
@@ -100,14 +121,18 @@ html[lang="en"] .chapter-section h2,
 html[lang="en"] .chapter-section h3,
 html[lang="en"] .chapter-section h4,
 html[lang="en"] .chapter-section th,
+html[lang="en"] .chapter-section td,
 html[lang="en"] .chapter-section p.table-caption,
 html[lang="en"] .chapter-section figcaption,
-html[lang="en"] .chapter-section blockquote.callout-roadmap,
 html[lang="en"] .chapter-section .web-only-simulator {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
-/* ── 1. Reading Progress Bar ────────────────────────────────────────────── */
+html[lang="en"] .chapter-section td {
+  font-size: 0.9rem;
+}
+
+/* ── 1. Subtle Reading Progress Hairline ────────────────────────────────── */
 @keyframes grow-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -117,7 +142,7 @@ html[lang="en"] .chapter-section .web-only-simulator {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: 3px;
+  block-size: 2px;
   background-color: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(0);
@@ -132,7 +157,7 @@ html[lang="en"] .chapter-section .web-only-simulator {
   }
 }
 
-/* ── 2. Sticky Top Reader Bar ───────────────────────────────────────────── */
+/* ── 2. Minimal, Quiet Top Navigation Bar ───────────────────────────────── */
 .topbar {
   position: sticky;
   inset-block-start: 0;
@@ -141,42 +166,37 @@ html[lang="en"] .chapter-section .web-only-simulator {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.4rem 1.25rem;
-  background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
-  backdrop-filter: blur(10px);
+  gap: 1rem;
+  padding: 0.35rem clamp(1rem, 3vw, 1.75rem);
+  background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);
+  backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--border);
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
   min-inline-size: 0;
 }
 
 .topbar-brand {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.65rem;
+  gap: 0.5rem;
   text-decoration: none;
   color: var(--ink);
   min-inline-size: 0;
 }
 
-.topbar-badge {
-  font-size: 0.74rem;
-  font-weight: 600;
+.topbar-brand:hover .topbar-title {
   color: var(--accent);
-  background-color: var(--accent-light);
-  padding: 0.14rem 0.5rem;
-  border-radius: 4px;
-  white-space: nowrap;
 }
 
 .topbar-title {
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 0.93rem;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -185,55 +205,153 @@ html[lang="en"] .chapter-section .web-only-simulator {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.25rem;
   flex-shrink: 0;
 }
 
+.topbar-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.62rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.topbar-nav-link:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.topbar-nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.topbar-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.62rem;
+  inset-block-end: -0.42rem;
+  block-size: 2px;
+  background-color: var(--ink);
+  border-radius: 1px;
+}
+
+.topbar-sep {
+  inline-size: 1px;
+  block-size: 1rem;
+  background-color: var(--border);
+  margin-inline: 0.35rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0.32rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.icon-btn svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  display: block;
+}
+
+/* Theme Icon Visibility Driven Directly by Computed Color-Scheme / JS State */
+.icon-btn svg.theme-icon-sun {
+  display: none;
+}
+.icon-btn svg.theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-btn svg.theme-icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-btn svg.theme-icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .icon-btn svg.theme-icon-sun,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-btn svg.theme-icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-btn svg.theme-icon-moon,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-btn svg.theme-icon-moon {
+  display: none;
+}
+
+/* Clean Editorial Buttons (Used inside Hero / Simulators) */
 .btn-chrome {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.34rem 0.68rem;
+  gap: 0.38rem;
+  padding: 0.42rem 0.85rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.83rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
   color: var(--ink-secondary);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
   transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
 }
 
 .btn-chrome:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background-color: var(--bg-subtle);
 }
 
 .btn-chrome-primary {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-page);
 }
 
 .btn-chrome-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #ffffff;
+  background-color: var(--ink-secondary);
+  border-color: var(--ink-secondary);
+  color: var(--bg-page);
 }
 
 #mobile-toc-open {
   display: none;
 }
 
-/* ── 3. Two-Column Book Reader Layout & Sticky Collapsible TOC ──────────── */
+/* ── 3. Two-Column Editorial Layout & Quiet Sticky TOC ──────────────────── */
 .book-layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  max-inline-size: 90rem;
+  max-inline-size: 86rem;
   margin-inline: auto;
 }
 
@@ -248,7 +366,7 @@ body.toc-collapsed .book-layout {
   overflow-y: auto;
   overscroll-behavior: contain;
   border-inline-end: 1px solid var(--border);
-  padding: 1.15rem 0.95rem 2.5rem;
+  padding: 1.5rem 1.05rem 3rem;
   background-color: var(--bg-page);
   scrollbar-width: thin;
 }
@@ -258,16 +376,18 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-part-group {
-  margin-block-end: 1rem;
+  margin-block-end: 1.35rem;
 }
 
 .toc-part-label {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  padding: 0.25rem 0.45rem;
-  margin-block-end: 0.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+  margin-block-end: 0.3rem;
 }
 
 .toc-nav {
@@ -275,7 +395,7 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-chapter-details {
-  margin-block-end: 0.25rem;
+  margin-block-end: 0.18rem;
 }
 
 .toc-chapter-details > summary {
@@ -285,12 +405,18 @@ body.toc-collapsed .toc-sidebar {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.4rem;
-  padding: 0.34rem 0.45rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.42;
+  padding: 0.34rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.toc-chapter-details[open] > summary {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .toc-chapter-details > summary::-webkit-details-marker {
@@ -299,12 +425,12 @@ body.toc-collapsed .toc-sidebar {
 
 .toc-chapter-details > summary:hover {
   background-color: var(--bg-subtle);
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .toc-chapter-details > summary::after {
   content: "▾";
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--muted);
   transition: transform 150ms ease;
 }
@@ -314,39 +440,39 @@ body.toc-collapsed .toc-sidebar {
 }
 
 .toc-ch-prefix {
+  font-family: var(--font-mono);
   color: var(--muted);
   font-weight: 400;
-  font-size: 0.78rem;
-  margin-inline-end: 0.35rem;
+  font-size: 0.74rem;
+  margin-inline-end: 0.4rem;
 }
 
 .toc-sec-list {
   list-style: none;
-  margin: 0.15rem 0 0.45rem 0.6rem;
-  padding-inline-start: 0.6rem;
+  margin: 0.15rem 0 0.5rem 0.65rem;
+  padding-inline-start: 0.65rem;
   border-inline-start: 1px solid var(--border);
 }
 
 .toc-sec-list a {
   display: block;
-  padding: 0.22rem 0.45rem;
-  font-size: 0.8rem;
-  line-height: 1.42;
-  color: var(--ink-secondary);
+  padding: 0.24rem 0.48rem;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--muted);
   text-decoration: none;
   border-radius: 4px;
+  transition: color 120ms ease;
 }
 
 .toc-sec-list a:hover {
-  color: var(--accent);
-  background-color: var(--bg-subtle);
+  color: var(--ink);
 }
 
 .toc-sec-list a:target-current,
 .toc-sec-list a.target-current {
   color: var(--accent);
   font-weight: 600;
-  background-color: var(--accent-light);
 }
 
 /* ── 4. Mobile <dialog> Drawer ──────────────────────────────────────────── */
@@ -356,13 +482,13 @@ dialog.Drawer {
   margin: 0;
   background: transparent;
   max-block-size: 100dvh;
-  max-inline-size: min(22rem, 88vw);
+  max-inline-size: min(21rem, 86vw);
   inline-size: 100%;
   block-size: 100dvh;
 }
 
 dialog.Drawer::backdrop {
-  background: rgb(0 0 0 / 0.42);
+  background: rgb(0 0 0 / 0.45);
 }
 
 .Drawer-sheet {
@@ -371,16 +497,17 @@ dialog.Drawer::backdrop {
   background-color: var(--bg-page);
   color: var(--ink);
   border-inline-end: 1px solid var(--border);
-  padding: 1rem;
+  padding: 1.1rem;
 }
 
 .Drawer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-end: 0.75rem;
-  margin-block-end: 0.75rem;
+  padding-block-end: 0.8rem;
+  margin-block-end: 0.8rem;
   border-block-end: 1px solid var(--border);
+  font-size: 0.9rem;
 }
 
 @media (max-width: 1024px) {
@@ -399,46 +526,27 @@ dialog.Drawer::backdrop {
 @media (max-width: 720px) {
   .topbar {
     padding-inline: 0.75rem;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
-  .topbar-badge {
-    display: none;
+  .topbar-hide-mobile {
+    display: none !important;
   }
-  .topbar-left:has(#mobile-toc-open) {
-    flex-shrink: 0;
+  .topbar-nav-link {
+    padding: 0.32rem 0.45rem;
+    font-size: 0.79rem;
   }
-  .topbar-left:has(#mobile-toc-open) .topbar-brand {
-    display: none;
-  }
-  .topbar-actions {
-    flex: 0 1 auto;
-    flex-shrink: 1;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 0.35rem;
-    min-inline-size: 0;
-  }
-  .topbar-actions::-webkit-scrollbar {
-    display: none;
-  }
-  .topbar-actions a[target="_blank"],
-  .topbar-actions a[download],
-  .topbar-actions a[href$="../index.html"] {
-    display: none;
-  }
-  .btn-chrome {
-    padding: 0.3rem 0.52rem;
-    font-size: 0.75rem;
+  .topbar-sep {
+    margin-inline: 0.15rem;
   }
   .monograph-main {
-    padding: 2rem 1.15rem 4.5rem;
+    padding: 2.2rem 1.2rem 4.5rem;
   }
 }
 
-/* ── 5. Main Book Reading Column ────────────────────────────────────────── */
+/* ── 5. Main Editorial Reading Column ───────────────────────────────────── */
 .monograph-main {
   min-inline-size: 0;
-  padding: 3.25rem clamp(1.5rem, 5vw, 4.5rem) 6.5rem;
+  padding: 3.5rem clamp(1.5rem, 6vw, 5rem) 7rem;
 }
 
 .monograph-container {
@@ -446,168 +554,195 @@ dialog.Drawer::backdrop {
   margin-inline: auto;
 }
 
-/* Book Hero Header */
+/* Left-Aligned Editorial Masthead (Replaces Loud Centered Landing-Page Hero) */
 .book-hero {
-  text-align: center;
-  padding: 2rem 0 2.85rem;
+  text-align: start;
+  padding: 0.5rem 0 2.5rem;
   margin-block-end: 3.25rem;
-  border-block-end: 2px solid var(--accent);
+  border-block-end: 1px solid var(--border);
 }
 
 .book-hero-kicker {
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
   margin-block-end: 0.85rem;
 }
 
 .book-hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.95rem, 3.4vw, 2.55rem);
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0 0 0.85rem 0;
   text-wrap: balance;
 }
 
 .book-hero-subtitle {
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   line-height: 1.72;
-  color: var(--muted);
-  margin: 0 auto 1.65rem;
-  max-inline-size: 39rem;
-  text-wrap: balance;
+  color: var(--ink-secondary);
+  margin: 0 0 1.5rem 0;
+  max-inline-size: 40rem;
+  text-wrap: pretty;
 }
 
 .book-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-block-end: 1.55rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 1.35rem;
 }
 
 .book-hero-meta {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   line-height: 1.65;
   color: var(--muted);
 }
 
-/* Part Divider Banner in Web Stream */
+/* Understated Editorial Part Divider */
 .web-part-divider {
-  margin: 4.2rem 0 2.6rem;
-  padding: 1.85rem 1.75rem;
-  background-color: var(--accent-light);
-  border-radius: 10px;
-  text-align: center;
+  margin: 4.5rem 0 2.75rem;
+  padding: 1.75rem 0 1.5rem;
+  border-block-start: 2px solid var(--ink);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
 }
 
 .web-part-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  margin-block-end: 0.45rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block-end: 0.4rem;
 }
 
 .web-part-title {
-  font-size: 1.48rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
   color: var(--ink);
-  margin: 0 0 0.6rem 0;
+  margin: 0 0 0.55rem 0;
   text-wrap: balance;
 }
 
 .web-part-lead {
   font-size: 0.94rem;
   color: var(--ink-secondary);
-  max-inline-size: 40rem;
-  margin: 0 auto;
-  line-height: 1.76;
+  max-inline-size: 42rem;
+  margin: 0;
+  line-height: 1.78;
 }
 
-/* Chapter Section & ElegantBook Headings */
+/* Chapter & Case Sections — Flowing Directly on Warm Paper Canvas */
 .chapter-section {
-  margin-block-end: 4.8rem;
-  padding-block-start: 1.4rem;
+  margin-block-end: 4.75rem;
+  padding-block-start: 0.5rem;
 }
 
 .chapter-section + .chapter-section {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 3.6rem;
+  padding-block-start: 3.75rem;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.38;
-  font-weight: 600;
+  line-height: 1.36;
+  font-weight: 700;
+  color: var(--ink);
   text-wrap: balance;
 }
 
 h1.chapter-heading {
-  font-size: clamp(1.6rem, 2.5vw, 2rem);
-  margin: 0.5rem 0 1.85rem 0;
-  padding-block-end: 0.7rem;
-  border-block-end: 2px solid var(--accent);
-  color: var(--accent);
-  text-align: center;
-  letter-spacing: 0.02em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.62rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0.25rem 0 1.65rem 0;
+  padding-block-end: 0;
+  border-block-end: none;
+  color: var(--ink);
+  text-align: start;
 }
 
 h1.chapter-heading .section-header-number {
   display: block;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.18em;
-  margin-block-end: 0.42rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-block-end: 0.5rem;
 }
 
 .chapter-section h2 {
-  font-size: 1.38rem;
+  font-size: 1.32rem;
+  font-weight: 700;
   color: var(--ink);
-  margin: 2.85rem 0 1.15rem;
-  padding-block-end: 0.42rem;
+  margin: 2.85rem 0 1.05rem;
+  padding-block-end: 0.45rem;
   border-block-end: 1px solid var(--border);
 }
 
 .chapter-section h3 {
-  font-size: 1.15rem;
-  color: var(--accent);
-  margin: 2.15rem 0 0.85rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 2.1rem 0 0.75rem;
   padding-inline-start: 0;
 }
 
 .chapter-section h4 {
-  font-size: 1.02rem;
-  color: var(--muted);
-  margin: 1.5rem 0 0.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin: 1.5rem 0 0.55rem;
 }
 
 .section-header-number {
-  font-size: 0.78em;
-  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 500;
   color: var(--muted);
-  margin-inline-end: 0.42em;
+  margin-inline-end: 0.45em;
 }
 
 .chapter-section p {
   margin: 0 0 1.35rem 0;
+  color: var(--ink-secondary);
   text-wrap: pretty;
+}
+
+.chapter-section p strong,
+.chapter-section li strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .chapter-section a {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+}
+
+.chapter-section a:hover {
+  color: var(--accent-hover);
 }
 
 .chapter-section ul,
 .chapter-section ol {
-  margin: 0.85rem 0 1.55rem;
-  padding-inline-start: 1.55rem;
+  margin: 0.8rem 0 1.55rem;
+  padding-inline-start: 1.45rem;
+  color: var(--ink-secondary);
 }
 
 .chapter-section li {
@@ -616,53 +751,41 @@ h1.chapter-heading .section-header-number {
   text-wrap: pretty;
 }
 
-/* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
+/* Understated Editorial Notes & Callouts (Zero Loud Colored Stripes) */
 blockquote {
-  margin: 1.8rem 0;
-  padding: 1.25rem 1.55rem;
-  border-inline-start: 3.5px solid var(--accent);
-  background-color: var(--accent-light);
-  border-radius: 0 8px 8px 0;
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  border-radius: 8px;
   font-style: normal;
+  color: var(--ink-secondary);
 }
 
-blockquote.callout-roadmap {
-  background-color: light-dark(#f4fafa, #132224);
-  border: 1px solid light-dark(#c5e0e0, #234245);
-  border-block-start: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 1.35rem 1.65rem;
-  margin: 1.65rem 0 2.1rem;
+blockquote.callout-roadmap,
+blockquote.callout-insight,
+blockquote.callout-practice {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.45rem;
+  margin: 1.65rem 0 2rem;
   font-size: 0.94rem;
   line-height: 1.78;
 }
 
-blockquote.callout-insight {
-  background-color: light-dark(#f2f5f9, #151d28);
-  border: 1px solid light-dark(#dbe3ee, #28364a);
-  border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
-  border-radius: 0 8px 8px 0;
-}
-
-blockquote.callout-practice {
-  background-color: light-dark(#e7f4f4, #142828);
-  border: 1px solid light-dark(#c2dfdf, #234245);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-}
-
 blockquote p {
-  margin: 0.55rem 0;
+  margin: 0.5rem 0;
   text-wrap: pretty;
 }
 
 blockquote ul,
 blockquote ol {
-  margin: 0.6rem 0 0.55rem;
+  margin: 0.55rem 0;
 }
 
 blockquote li {
-  margin-block-end: 0.55rem;
+  margin-block-end: 0.5rem;
   line-height: 1.76;
 }
 
@@ -678,17 +801,16 @@ blockquote ol:last-child { margin-block-end: 0; }
 blockquote p.callout-ref {
   margin-block-start: 0.75rem;
   padding-block-start: 0.55rem;
-  border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
-  font-size: 0.84rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.83rem;
   color: var(--muted);
-  font-style: normal;
 }
 
 /* Figures & Single-Concept Vector SVGs */
 figure {
-  margin: 2.2rem 0;
+  margin: 2.25rem 0;
   padding: 1.35rem;
-  background-color: #ffffff;
+  background-color: light-dark(#ffffff, #f4f2ec);
   border: 1px solid var(--border);
   border-radius: 8px;
   text-align: center;
@@ -704,12 +826,12 @@ figure svg {
 
 figcaption {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   text-align: center;
   margin-block-start: 0.8rem;
 }
 
-/* Unbordered Soft Inline Code & Clean Code Blocks */
+/* Soft Inline Code & Clean Code Blocks */
 code {
   font-family: var(--font-mono);
 }
@@ -722,10 +844,10 @@ blockquote code,
 figcaption code {
   background-color: var(--inline-code-bg);
   color: var(--ink);
-  padding: 0.12em 0.38em;
-  border-radius: 0.28em;
+  padding: 0.12em 0.36em;
+  border-radius: 0.26em;
   border: none;
-  font-size: 0.87em;
+  font-size: 0.85em;
   word-break: normal;
   overflow-wrap: break-word;
 }
@@ -738,7 +860,7 @@ td code.code-nowrap,
 
 .code-block-wrapper {
   position: relative;
-  margin: 1.6rem 0 1.95rem;
+  margin: 1.55rem 0 1.9rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--code-bg);
@@ -750,30 +872,31 @@ td code.code-nowrap,
   inset-block-start: 0.55rem;
   inset-inline-end: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
-  padding: 0.22rem 0.58rem;
+  font-size: 0.73rem;
+  padding: 0.2rem 0.55rem;
   color: var(--muted);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
-  opacity: 0.86;
+  opacity: 0.88;
 }
 
 .copy-btn:hover,
 .copy-btn[data-copied="true"] {
   opacity: 1;
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--ink);
+  border-color: var(--border-strong);
 }
 
 .code-block-wrapper pre {
   margin: 0;
-  padding: 1.2rem 1.35rem;
+  padding: 1.15rem 1.35rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.66;
+  color: var(--ink);
 }
 
 .code-block-wrapper pre code {
@@ -783,51 +906,55 @@ td code.code-nowrap,
   font-size: inherit;
 }
 
-/* Syntax Highlighting (Light & Dark Adaptive) */
+/* Calm Adaptive Syntax Highlighting */
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
-.highlight .nb, .highlight .bp { color: light-dark(#006b6b, #56d4dd); }
+.highlight .nb, .highlight .bp { color: light-dark(#0f5e5e, #56d4dd); }
 .highlight .nf, .highlight .fm { color: light-dark(#6639ba, #d2a8ff); }
 .highlight .nc, .highlight .nn { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd { color: light-dark(#0a3069, #a5d6ff); }
 .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: light-dark(#953800, #ffa657); }
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: light-dark(#6e7781, #8b949e); font-style: italic; }
 
-/* Tables (<= 5 Columns, Caption Above) */
+/* Booktabs Editorial Tables (Clean Horizontal Rules, Zero Vertical Prison Bars) */
 p.table-caption {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
-  text-align: center;
-  margin: 1.75rem 0 0.55rem;
+  text-align: start;
+  margin: 1.75rem 0 0.5rem;
 }
 
 .table-wrapper {
   overflow-x: auto;
-  margin: 0.65rem 0 2.1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background-color: var(--bg-elevated);
+  margin: 0.75rem 0 2.1rem;
+  border-block-start: 1.5px solid var(--border-strong);
+  border-block-end: 1.5px solid var(--border-strong);
+  background-color: transparent;
 }
 
 .table-wrapper table {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-  line-height: 1.66;
+  font-size: 0.89rem;
+  line-height: 1.65;
 }
 
 .table-wrapper th,
 .table-wrapper td {
-  padding: 0.78rem 1.05rem;
+  padding: 0.75rem 0.9rem;
   border-block-end: 1px solid var(--border);
-  border-inline-end: 1px solid var(--border);
   text-align: start;
   vertical-align: top;
 }
 
+.table-wrapper th:first-child,
+.table-wrapper td:first-child {
+  padding-inline-start: 0.35rem;
+}
+
 .table-wrapper th:last-child,
 .table-wrapper td:last-child {
-  border-inline-end: none;
+  padding-inline-end: 0.35rem;
 }
 
 .table-wrapper tbody tr:last-child td {
@@ -835,17 +962,21 @@ p.table-caption {
 }
 
 .table-wrapper th {
-  background-color: var(--table-th);
+  background-color: transparent;
+  border-block-end: 1px solid var(--border-strong);
+  color: var(--ink);
   font-weight: 600;
+  font-size: 0.83rem;
+  letter-spacing: 0.01em;
 }
 
-.table-wrapper tbody tr:nth-child(even) {
-  background-color: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+.table-wrapper td {
+  color: var(--ink-secondary);
 }
 
 /* OpenType MathML Core & Textbook Equation Blocks */
 math {
-  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "TeX Gyre Pagella Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
+  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
   line-height: 1.2;
 }
 
@@ -866,21 +997,21 @@ math[display="block"] {
 }
 
 .math-display {
-  margin: 1.2rem 0 1.3rem;
-  padding: 0.85rem 1.25rem;
-  background-color: light-dark(#f8fbfb, #142123);
-  border: 1px solid light-dark(#d7e7e7, #243b3e);
-  border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  margin: 1.4rem 0 1.55rem;
+  padding: 1rem 1.35rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   overflow-x: auto;
   text-align: center;
+  color: var(--ink);
 }
 
 /* ── 6. Web-Only Interactive Engineering Simulators (Ch 5, Ch 8, Ch 12) ─── */
 .web-only-simulator {
-  margin: 2.2rem 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
+  margin: 2.5rem 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
   background-color: var(--bg-elevated);
   overflow: hidden;
 }
@@ -891,26 +1022,29 @@ math[display="block"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem 1.15rem;
-  background-color: var(--accent-light);
+  padding: 0.85rem 1.25rem;
+  background-color: var(--bg-subtle);
   border-block-end: 1px solid var(--border);
 }
 
 .lab-banner-title {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  color: var(--ink);
 }
 
 .lab-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 0.14rem 0.48rem;
-  background-color: var(--accent);
-  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  background-color: var(--ink);
+  color: var(--bg-page);
   border-radius: 4px;
 }
 
@@ -921,57 +1055,62 @@ math[display="block"] {
 }
 
 .lab-body {
-  padding: 1.15rem 1.25rem;
+  padding: 1.3rem 1.35rem;
 }
 
 .lab-desc {
   font-size: 0.88rem;
   color: var(--ink-secondary);
-  margin: 0 0 1rem 0;
-  line-height: 1.65;
+  margin: 0 0 1.1rem 0;
+  line-height: 1.68;
 }
 
 .lab-presets {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.1rem;
 }
 
 .lab-preset-btn {
   font-family: var(--font-sans);
   font-size: 0.79rem;
   font-weight: 500;
-  padding: 0.34rem 0.72rem;
+  padding: 0.36rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
   cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
-.lab-preset-btn:hover,
+.lab-preset-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
 .lab-preset-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: #ffffff;
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--bg-page);
 }
 
 .lab-controls-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-  gap: 0.9rem 1.2rem;
-  padding: 0.9rem 1rem;
+  gap: 0.95rem 1.25rem;
+  padding: 1rem 1.1rem;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  margin-block-end: 1rem;
+  border-radius: 8px;
+  margin-block-end: 1.1rem;
 }
 
 .lab-slider-field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
 }
 
 .lab-slider-label {
@@ -979,12 +1118,13 @@ math[display="block"] {
   justify-content: space-between;
   font-size: 0.8rem;
   font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 .lab-slider-val {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .lab-slider-field input[type="range"] {
@@ -997,11 +1137,11 @@ math[display="block"] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 0.75rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.1rem;
 }
 
 .lab-metric-card {
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 0.95rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1017,6 +1157,7 @@ math[display="block"] {
   font-family: var(--font-mono);
   font-size: 1.15rem;
   font-weight: 700;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1029,7 +1170,7 @@ math[display="block"] {
 .verdict-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
@@ -1053,7 +1194,6 @@ math[display="block"] {
   border: 1px solid var(--warn);
 }
 
-/* Interactive Heatmap Grid inside Web Simulator */
 .heatmap-grid-wrap {
   overflow-x: auto;
   margin-block-end: 1rem;
@@ -1079,7 +1219,7 @@ math[display="block"] {
 }
 
 .heatmap-table tbody th {
-  text-align: left;
+  text-align: start;
   padding-inline-start: 0.65rem;
 }
 
@@ -1100,7 +1240,7 @@ math[display="block"] {
 }
 
 .trace-inspector {
-  padding: 0.95rem 1.05rem;
+  padding: 1rem 1.1rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1136,15 +1276,16 @@ math[display="block"] {
 }
 
 .book-footer {
-  margin-block-start: 4rem;
-  padding-block-start: 1.5rem;
+  margin-block-start: 4.5rem;
+  padding-block-start: 1.65rem;
   border-block-start: 1px solid var(--border);
   font-size: 0.82rem;
+  line-height: 1.7;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 @media print {

@@ -1,56 +1,56 @@
-# Case 06 | Deep Research & Legal/Clinical Long-Document Agents: Verifying 3,000-Word Syntheses When Human Review Takes 30 Minutes
+# Case 06: Evaluating Long-Document Research Agents When Human Review Takes Thirty Minutes
 
-[<- Back to Case Playbooks Index](README.md) · [Chinese Edition](../zh/06-deep-research-long-doc-agent.md)
+[<- Back to Case Index](README.md) · [Chinese Edition](../zh/06-deep-research-long-doc-agent.md)
 
-> **30-Second Executive Snapshot**
->
-> - **Evaluation Pillar**: `Pillar 06 · Atomic-Claim NLI Citation Verification, Multi-Depth Recall & 30-Second Dual-Pane Review UI (Ch 7, Ch 10)`
-> - **Where It Breaks in Production**: Synthesizing 15–40 files (`60,000+` tokens) into a 3,000-word legal or clinical dossier under a 90-second SLA silently drops mid-context clauses or inverts carve-outs behind valid citations.
-> - **Architecture Review / Interview Prompt**: *"Our agent digests 60,000 tokens across 15 PDFs into a 3,000-word cited memo. Experts need 30 minutes per review while holistic LLM judges score fluent drafts 4.8/5—how do you verify grounding and completeness?"*
-> - **Core Architectural Blueprint**: Decompose reports into atomic claims anchored to verbatim spans, verify substring containment in Python before context-isolated binary NLI judges, and measure completeness via seeded clause recall across `0% / 50% / 95%` depths.
+Legal, clinical, and financial teams use deep-research agents to digest 15 to 40 PDFs (`60,000+` tokens) into a cited 3,000-word memo in ninety seconds. Early demos look authoritative because the prose is clear, every claim carries bracketed citations, and opening facts check out. In production, however, agents quietly drop critical mid-packet exceptions or invert a cited carve-out. Because manual review takes thirty minutes per dossier, this chapter decomposes long syntheses into fast claim-level grounding and recall checks.
 
-## 1. Documented Industry Failure Mode & Empirical Evidence
+> **Core Approach**: Split every report into atomic claims paired with verbatim source quotes, verify quote existence in Python, and pass only the local source window to a focused yes-or-no LLM judge. Measure completeness separately using test bundles where mandatory exceptions rotate across the start, middle, and end of the prompt.
 
-***Lost in the Middle* (Liu et al., TACL 2024)** proved long-context recall follows a steep U-curve where accuracy on middle-positioned clauses drops by **20+ percentage points** versus prompt edges. Independently, **Princeton's `ALCE` Citation Benchmark (Gao et al., EMNLP 2023)** showed **20%–50%** of LLM citations in long-form synthesis fail strict NLI entailment—citing valid passages that do not support the claim.
+## 1. How the Failure Happens in Practice
 
-Enterprise research agents rarely fail with garbled prose or fake filenames. Instead, compression inverts exception clauses while mid-context decay mistakes unattended tokens for zero risk:
+Long-document synthesis rarely fails with garbled prose or fake filenames; instead, two model behaviors quietly erode accuracy. First, *Lost in the Middle* (Liu et al., TACL 2024) showed that long-context recall follows a steep U-curve: models recall facts near the beginning or end of a prompt reliably, while accuracy on middle-positioned clauses drops by over twenty percentage points.
+
+Second, citing the right section does not guarantee logical support. Princeton's ALCE benchmark (Gao et al., EMNLP 2023) evaluated syntheses using natural language inference (NLI)—testing whether a cited passage logically entails the attached statement—and found that 20% to 50% of LLM citations fail because summarization strips qualifiers or flips exceptions.
+
+Consider a due-diligence agent summarizing 15 acquisition agreements (`62,400` tokens) into an executive risk memo. Every cited document ID is real and the Markdown reads cleanly, yet contract auditing exposes two severe defects:
 
 ```text
-[Canonical Diagnostic Trace — 15-PDF Due-Diligence Synthesis | 62,400 Input Tokens]
-Claim A: "Seller's liability—including IP and tax fraud—is capped at $15,000,000 [Source 7]."
-Source 7 (§9.4b, 13.0% depth): "Liability shall not exceed $15,000,000 ('General Cap'); PROVIDED,
-  HOWEVER, that General Cap shall NOT apply to IP Infringement or Tax Fraud ($180,000,000 cap)."
-Claim B: "Existing credit facilities carry no unilateral lender acceleration triggers."
-Source 11 (§6.12, 54.8% depth): "Change-of-Control Default: Upon >50% equity transfer without
-  prior waiver, Agent may declare $42,000,000 principal due immediately."
-Audit Verdict: 100% valid doc IDs, fluent prose, $207,000,000 silent liability blind spot.
-Root Defect: Source 7 exception polarity inverted; Source 11 dropped in 54.8% mid-context trough.
-Holistic 1-5 Judge Score: 4.8 / 5.0 (shared mid-context blind spot + formatting halo).
+[Diagnostic Trace — 15-PDF Due-Diligence Synthesis | 62,400 Input Tokens]
+Claim A: "Seller's total liability, including IP and tax fraud, is capped at $15,000,000 [Source 7]."
+Source 7 (Section 9.4b, 13.0% depth): "Liability shall not exceed $15,000,000 ('General Cap');
+  PROVIDED, HOWEVER, that General Cap shall NOT apply to IP Infringement or Tax Fraud ($180,000,000 cap)."
+
+Claim B: "Existing credit facilities contain no unilateral lender acceleration triggers."
+Source 11 (Section 6.12, 54.8% depth): "Change-of-Control Default: Upon >50% equity transfer without
+  prior lender waiver, Agent may declare $42,000,000 principal due immediately."
+
+Audit Outcome: 100% valid document IDs, fluent prose, $207,000,000 unflagged liability exposure.
+Holistic 1-5 LLM Judge Score: 4.8 / 5.0 (rewarded structure and missed the 54.8% depth clause).
 ```
 
-- **Citation Polarity Inversion (`ALCE`)**: `[Source 7]` points to the right clause, yet compression inverted the `PROVIDED, HOWEVER` exception from \$180M into a \$15M cap.
-- **Mid-Context Omission (*Lost in the Middle*)**: `[Source 11]` sat at `54.8%` depth ([Chapter 7](../../docs/en/ch07-evaluating-rag.md)), causing the model to mistake unattended tokens for zero acceleration risk.
-- **Shared-Blind-Spot Judge Collapse**: Monolithic judges reading all 60,000 tokens inherit the same middle-context blind spot while rewarding polished Markdown.
+In Claim A, `[Source 7]` points to the right paragraph, yet compressing a multi-clause sentence inverted the `PROVIDED, HOWEVER` exception—turning a \$180,000,000 carve-out into a \$15,000,000 cap. In Claim B, `[Source 11]` sat at `54.8%` depth inside the middle-context blind spot, so the agent mistook an overlooked clause for zero acceleration risk. Worse, a monolithic judge reading all 62,400 tokens shares that same middle-context blind spot and scores the report `4.8 / 5.0`.
 
-## 2. Three Common Evaluation Anti-Patterns
+## 2. Why Common Evaluation Shortcuts Fall Short
 
-1. **Scoring full 3,000-word reports plus 60,000 source tokens with a holistic 1–5 judge**: Monolithic judges suffer verbosity bias and share the generator's mid-context trough, scoring inverted carve-outs `4.7/5`.
-2. **Equating valid Document IDs or HTTP 200 checks with citation faithfulness**: Confirming `[Source 7]` exists catches fake filenames, yet misses real sources attached to inverted exceptions.
-3. **Assigning raw 15-PDF bundles to crowd raters or spreadsheet reviews**: Non-experts miss statutory exclusions, while \$600/hour experts burn 30 minutes per trace and collapse agreement ($\kappa < 0.35$, [Chapter 10](../../docs/en/ch10-human-review-interfaces.md)).
+Broad document-level checks miss synthesis errors because they replicate the generator's own attention limits.
 
-## 3. Step-by-Step Evaluation Blueprint: From Triage to Launch Gate
+1. **Scoring full 3,000-word reports and 60,000 source tokens with one 1–5 LLM rubric.** Monolithic judges reward polished headers (verbosity bias) while suffering the same mid-context attention drop as the generator. When both models miss a clause at `55%` depth, inverted carve-outs still earn `4.7` out of `5`.
+2. **Equating valid document IDs or live links with faithful citations.** Confirming `[Source 7]` exists catches invented filenames, which is basic hygiene rather than factual verification. High-cost legal and clinical failures almost always attach real citations to inverted exceptions.
+3. **Sending raw 15-PDF packets to crowd raters or spreadsheet queues.** General raters miss statutory or renal-dosing qualifiers, while specialists billing \$600 per hour burn thirty minutes hunting through PDFs per trace. Fatigue sets in quickly, collapsing inter-annotator agreement—measured by chance-adjusted Cohen's kappa ($\kappa$)—below `0.35`.
 
-### Step 1: Test Set Construction & First-Failure Attribution (Analyze)
+## 3. Step-by-Step Evaluation Blueprint
 
-Build a 40-bundle golden set seeded with mandatory legal carve-outs, clinical contraindications, and superseding side-letter amendments permuted across `0–15%`, `45–55%`, and `85–100%` depths:
+A trustworthy long-document harness pairs fast deterministic quote verification with narrow, context-isolated binary judges and depth-permuted recall tests.
 
-- **Document Parsing Fidelity**: Verify PDF table and footnote extraction never strips negative qualifiers (`NOT`, `CrCl < 30 mL/min`) prior to prompting.
-- **Depth-Stratified Recall**: Measure whether seeded clauses at `50%` depth drop from intermediate notes more often than identical clauses at `0%` or `95%`.
-- **Temporal Amendment Resolution**: Pair 2023 base contracts with superseding 2026 addenda to verify synthesis enforces active overrides over expired caps.
+### Step 1: Build a Boundary-Rich Test Set
 
-### Step 2: Layered Evaluators — Deterministic Assertions First, Calibrated Judges Second (Measure)
+Assemble 40 multi-document bundles seeded with high-stakes conditional rules: legal liability carve-outs, clinical contraindications (`CrCl < 30 mL/min`), and superseding side-letter addenda. First, audit your PDF parser independently so table borders and footnotes never strip negative tokens like `NOT` before prompting begins.
 
-Replace essay grading with an **Atomic Claim & Span Entailment Pipeline**. Require `(doc_id, quote_anchor)` on every factual claim and verify verbatim 8+-word substring containment in Python 3.12 (`< 5 ms`) before calling any LLM judge:
+Next, build three permuted versions of each bundle rotating those target clauses across `0–15%`, `45–55%`, and `85–100%` context depths, while pairing 2023 base contracts with overriding 2026 amendments. Comparing recall across depths separates true mid-context forgetting from date-precedence or reasoning bugs.
+
+### Step 2: Run Deterministic Checks First, Binary LLM Judges Second
+
+Require the agent to attach a `doc_id` and an exact `quote_anchor` of at least eight consecutive words to every factual claim. Before paying for any LLM judge, run a deterministic Python check in under five milliseconds to confirm each cited document exists and contains the verbatim quote after whitespace normalization.
 
 ```python
 import re
@@ -62,45 +62,47 @@ class ClaimCitation:
     doc_id: str
     quote_anchor: str
 
-def _norm(text: str) -> str:
+def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 def verify_citation_spans(claims: list[ClaimCitation], docs: dict[str, str]) -> dict:
-    ok, errors = 0, []
-    for c in claims:
-        raw = docs.get(c.doc_id)
-        if raw is None:
-            errors.append((c.claim_id, "unknown_doc_id"))
-        elif len(c.quote_anchor.split()) < 8 or _norm(c.quote_anchor) not in _norm(raw):
-            errors.append((c.claim_id, "invalid_anchor"))
+    """Verify every cited document exists and contains an 8+ word verbatim quote."""
+    verified, errors = 0, []
+    for claim in claims:
+        source_text = docs.get(claim.doc_id)
+        if source_text is None:
+            errors.append((claim.claim_id, "unknown_doc_id"))
+        elif len(claim.quote_anchor.split()) < 8 or _normalize(claim.quote_anchor) not in _normalize(source_text):
+            errors.append((claim.claim_id, "unmatched_quote_anchor"))
         else:
-            ok += 1
-    return {"span_integrity": round(ok / max(len(claims), 1), 4), "errors": errors}
+            verified += 1
+    return {"span_integrity": round(verified / max(len(claims), 1), 4), "errors": errors}
 ```
 
-- **Context-Isolated Per-Claim Binary NLI Judge**: Pass *only* `(claim_text, +/- 300-token window around quote_anchor)` to a binary NLI judge (`Supported` vs. `Unsupported`) calibrated on 100 SME labels ($\kappa \ge 0.75$, [Chapter 5](../../docs/en/ch05-automated-evaluators.md)).
-- **Depth-Stratified Clause Judge**: Run a binary checklist judge across seeded bundles at `0%`, `50%`, and `95%` depth, blocking CI whenever mid-depth recall trails edges by `> 5.0%`.
+For claims passing Python verification, slice only a `+/- 300`-token window around `quote_anchor` and pass it with the single claim to a binary NLI judge (`Supported` vs. `Unsupported`). Reading 600 tokens instead of 60,000 eliminates mid-context decay and reaches strong expert agreement ($\kappa \ge 0.75$) on 100 labeled claims.
 
-### Step 3: Statistical Launch Gate & Runtime Guardrails (Ship & Guard)
+Convert raw judge pass rates into bias-corrected accuracy bounds using Rogan-Gladen adjustment—which accounts for the judge's measured false-positive and false-negative rates—requiring the 95% confidence lower bound to hit `96.0%`. In parallel, block CI builds whenever mid-depth (`45–55%`) seeded recall trails prompt edges by more than `5.0` percentage points.
 
-- **Synchronous Span Gate (`< 5 ms`)**: Run `verify_citation_spans` pre-delivery; broken `quote_anchor` spans trigger paragraph repair or an `[Unverified Claim]` badge.
-- **Rogan-Gladen CI Release Gate**: Block releases unless Rogan-Gladen 95% CI citation precision hits $\ge 96.0\%$ and `45–55%` recall hits $\ge 92.0\%$.
-- **30-Second Dual-Pane UI**: Sample `10%` of live reports via Batch APIs ([Chapter 12](../../docs/en/ch12-improving-agents.md)) into a dual-pane highlighted PDF UI ([Chapter 10](../../docs/en/ch10-human-review-interfaces.md)).
+### Step 3: Runtime Guardrails and Production Sampling
 
-## 4. Copy-Paste Production Scorecard & Launch Gates
+Run `verify_citation_spans` synchronously (`< 5 ms` per report, `< 1 ms` per paragraph) before delivery. Broken `quote_anchor` spans trigger an immediate single-paragraph repair constrained to retrieved passages, or attach a visible `[Unverified Claim]` badge rather than shipping ungrounded citations silently.
 
-| Evaluation Layer | Primary Metric | Evaluator Type | Launch Gate / Alert Threshold |
+Asynchronously sample `10%` of live syntheses overnight via 50%-off Batch APIs for isolated per-claim NLI scoring. Route flagged claims into a dual-pane review UI that pairs the claim on the left with the auto-scrolled, highlighted PDF span on the right—cutting expert review from thirty minutes to thirty seconds.
+
+## 4. Reference Metrics & Architect's Takeaway
+
+| Evaluation Layer | Metric | Evaluator | Recommended Baseline |
 | :--- | :--- | :--- | :--- |
-| **Span Integrity** | Anchor Resolution Rate | Python (`< 5 ms`) | `100.0%` post-repair (`0` broken) |
-| **Grounding** | Per-Claim Citation Precision | Binary NLI Judge | 95% CI lower bound $\ge 96.0\%$ |
-| **Mid-Depth Recall** | `45–55%` Clause Recall | Seeded Checklist | $\ge 92.0\%$, `< 5.0%` edge gap |
-| **Amendments** | Addendum Conflict Accuracy | Conflict Suite | $\ge 95.0\%$ (`0` stale overrides) |
-| **SME Velocity** | Median Review Time / Claim | Dual-Pane PDF UI | $\le 30\text{ s}$; $\kappa \ge 0.75$ |
+| **Span Integrity** | Quote Anchor Resolution Rate | Deterministic Python (`< 5 ms`) | `100.0%` post-repair (`0` broken) |
+| **Factual Grounding** | Per-Claim Citation Precision | Context-Isolated Binary Judge | Rogan-Gladen 95% CI $\ge 96.0\%$ |
+| **Mid-Depth Recall** | `45–55%` Seeded Clause Recall | Permuted Checklist Suite | $\ge 92.0\%$; `< 5.0%` edge gap |
+| **Amendments** | Addendum Override Accuracy | Contract Conflict Suite | $\ge 95.0\%$ (`0` stale caps) |
+| **Review Speed** | Median Expert Time / Claim | Dual-Pane Highlighted PDF UI | $\le 30\text{ s}$; $\kappa \ge 0.75$ |
 
-## 5. Architect's Systematic Takeaway & Deep-Dive Links
+> **Architect's Takeaway**: Never grade a 3,000-word synthesis at the full-document level, where human specialists burn thirty minutes per file and LLM judges share the generator's middle-context blind spot. Refactoring one opaque 60,000-token review into millisecond quote-span checks, isolated 600-token binary entailment calls, and depth-permuted recall probes turns long prose into testable engineering units. Paired with dual-pane source highlighting, experts verify critical claims in thirty seconds instead of half an hour.
 
-> **Staff-Level Clincher**: Never grade a 3,000-word synthesis at the document level, where judges share mid-context blind spots and reward fluent authority. Refactor one opaque 60,000-token review into $M$ isolated 400-token NLI checks plus U-curve depth probes. Millisecond span checks, isolated NLI, and dual-pane highlighting cut expert verification from 30 minutes to 30 seconds.
+**Further Reading & Runnable Labs**
 
-- **RAG & U-Curve Probes**: [Chapter 7: Evaluating RAG](../../docs/en/ch07-evaluating-rag.md) and [`05_multiturn_rag_diagnostics.py`](../../examples/05_multiturn_rag_diagnostics.py).
-- **Binary NLI & CI Gates**: [Chapter 5: Automated Evaluators](../../docs/en/ch05-automated-evaluators.md), [`03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py), and [Live Rogan-Gladen CI Simulator](https://zhangyuting.github.io/ai-agent-evals-handbook/en/#lab-widget-1).
-- **Expert Review UX**: [Chapter 10: High-Throughput Human Review Interfaces](../../docs/en/ch10-human-review-interfaces.md).
+- [Chapter 7: Evaluating RAG](../../docs/en/ch07-evaluating-rag.md) and [`05_multiturn_rag_diagnostics.py`](../../examples/05_multiturn_rag_diagnostics.py) for grounding and context-position diagnostics.
+- [Chapter 5: Automated Evaluators](../../docs/en/ch05-automated-evaluators.md) and [`03_judge_rogan_gladen_ci.py`](../../examples/03_judge_rogan_gladen_ci.py) for binary NLI calibration and Rogan-Gladen confidence intervals.
+- [Chapter 10: Human Review Interfaces](../../docs/en/ch10-human-review-interfaces.md) for dual-pane highlighted PDF review design.
