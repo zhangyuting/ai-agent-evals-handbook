@@ -51,10 +51,21 @@ jobs:
           Read online with dark mode and three browser-native interactive simulators (Rogan-Gladen 95% CI Launch Gate, 2D State-Transition Failure Heatmap, Model Cascade Threshold Calibrator) via **GitHub Pages** or open `site/index.html` locally.
           EOF
 
-          gh release create "$TAG_NAME" \
-            dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf \
-            dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub \
-            dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf \
-            dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub \
-            --title "AI Agent Evaluation Engineering ($TAG_NAME · Bilingual PDF & EPUB 3.0)" \
-            --notes-file /tmp/release_notes.md
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" --clobber \
+              dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf \
+              dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub \
+              dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf \
+              dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub
+            gh release edit "$TAG_NAME" \
+              --title "AI Agent Evaluation Engineering ($TAG_NAME · Bilingual PDF & EPUB 3.0)" \
+              --notes-file /tmp/release_notes.md
+          else
+            gh release create "$TAG_NAME" \
+              dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf \
+              dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub \
+              dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf \
+              dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub \
+              --title "AI Agent Evaluation Engineering ($TAG_NAME · Bilingual PDF & EPUB 3.0)" \
+              --notes-file /tmp/release_notes.md
+          fi

@@ -25,8 +25,6 @@ import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
-from bs4 import BeautifulSoup
-
 
 EPUB_STYLESHEET = """/* ==========================================================================
    AI Agent Evaluation Engineering — EPUB 3.0 Stylesheet (ElegantBook Cyan)
@@ -462,6 +460,8 @@ def _replace_html_entities_for_xml(xml_str: str) -> str:
 
 def html_fragment_to_xhtml_body(fragment_html: str) -> tuple[str, bool]:
     """Convert an HTML fragment into strict XML-well-formed XHTML body content and report if MathML is present."""
+    from bs4 import BeautifulSoup
+
     soup = BeautifulSoup(f"<div id='__root__'>{fragment_html}</div>", "html.parser")
     root = soup.find("div", id="__root__")
     assert root is not None
