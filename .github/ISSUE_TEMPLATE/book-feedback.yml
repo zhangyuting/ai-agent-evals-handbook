@@ -1,0 +1,29 @@
+name: Book Feedback / Chapter Errata
+description: Suggest an improvement, report a typo, or propose a new cross-domain transfer pattern (EN or 中文)
+title: "[Book]: "
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition & Format
+      options:
+        - English Edition (docs/en/ · PDF · EPUB · Web)
+        - Simplified Chinese Edition (docs/zh/ · PDF · EPUB · Web)
+        - Both Editions
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Chapter / Section / Figure
+      placeholder: "e.g., Chapter 5 · Section 5.4 (Rogan-Gladen Formula 5-2)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Feedback or Suggested Edit
+      description: Share what was unclear, inaccurate, or could be strengthened for AI agent developers and architects.
+    validations:
+      required: true

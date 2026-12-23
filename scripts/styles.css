@@ -1,0 +1,1099 @@
+/* ==========================================================================
+   AI Agent Evaluation Engineering — Online Reader & Interactive Workbench CSS
+   Modeled on ElegantBook Cyan (#008B8B) + Modern Web Guidance Best Practices
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ElegantBook Cyan Palette (Light Soft Paper / Dark Calm Obsidian) */
+  --bg-page: light-dark(#fcfbf9, #111618);
+  --bg-elevated: light-dark(#ffffff, #161c1f);
+  --bg-subtle: light-dark(#f4f5f6, #1b2226);
+  --code-bg: light-dark(#f6f8fa, #161b22);
+  --inline-code-bg: light-dark(#f1f3f5, #21262d);
+
+  --ink: light-dark(#1f2328, #e6edf3);
+  --ink-secondary: light-dark(#374151, #c9d1d9);
+  --muted: light-dark(#57606a, #8b949e);
+
+  --border: light-dark(#d0d7de, #30363d);
+  --border-strong: light-dark(#afb8c1, #484f58);
+
+  --accent: light-dark(#008b8b, #2dd4bf);
+  --accent-hover: light-dark(#006d6d, #5eead4);
+  --accent-light: light-dark(#e6f4f4, #142828);
+  --table-th: light-dark(#e0f2f2, #172e2e);
+
+  /* Semantic Status Tokens for Interactive Labs */
+  --pass: light-dark(#0f766e, #34d399);
+  --pass-bg: light-dark(#e6f7f5, #112924);
+  --fail: light-dark(#b91c1c, #f87171);
+  --fail-bg: light-dark(#fef2f2, #2d1618);
+  --warn: light-dark(#b45309, #fbbf24);
+  --warn-bg: light-dark(#fffbeb, #2b2111);
+
+  /* SVG Chart Tokens for Live Simulators */
+  --svg-bg: light-dark(#ffffff, #161c1f);
+  --svg-subtle: light-dark(#f6f8fa, #1b2226);
+  --svg-ink: light-dark(#1f2328, #e6edf3);
+  --svg-muted: light-dark(#57606a, #8b949e);
+  --svg-border: light-dark(#afb8c1, #484f58);
+  --svg-hairline: light-dark(#d0d7de, #30363d);
+  --svg-accent: light-dark(#008b8b, #2dd4bf);
+  --svg-accent-soft: light-dark(#e0f2f2, #142828);
+  --svg-pass: light-dark(#0f766e, #34d399);
+  --svg-pass-bg: light-dark(#e6f7f5, #112924);
+  --svg-fail: light-dark(#b91c1c, #f87171);
+  --svg-fail-bg: light-dark(#fef2f2, #2d1618);
+  --svg-warn: light-dark(#b45309, #fbbf24);
+
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+
+  --topbar-h: 3.35rem;
+  --sidebar-w: 19.5rem;
+  --measure: 50rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.78;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Refined English Monograph Prose Typography */
+html[lang="en"] .chapter-section {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+html[lang="en"] .chapter-section h1,
+html[lang="en"] .chapter-section h2,
+html[lang="en"] .chapter-section h3,
+html[lang="en"] .chapter-section h4,
+html[lang="en"] .chapter-section th,
+html[lang="en"] .chapter-section p.table-caption,
+html[lang="en"] .chapter-section figcaption,
+html[lang="en"] .chapter-section blockquote.callout-roadmap,
+html[lang="en"] .chapter-section .web-only-simulator {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── 1. Reading Progress Bar ────────────────────────────────────────────── */
+@keyframes grow-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+#reading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background-color: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 200;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  #reading-progress {
+    animation: grow-progress linear;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* ── 2. Sticky Top Reader Bar ───────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  block-size: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 1.25rem;
+  background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--border);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+  min-inline-size: 0;
+}
+
+.topbar-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  padding: 0.14rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.topbar-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.btn-chrome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.68rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.btn-chrome:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-chrome-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-chrome-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+#mobile-toc-open {
+  display: none;
+}
+
+/* ── 3. Two-Column Book Reader Layout & Sticky Collapsible TOC ──────────── */
+.book-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  max-inline-size: 90rem;
+  margin-inline: auto;
+}
+
+body.toc-collapsed .book-layout {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.toc-sidebar {
+  position: sticky;
+  inset-block-start: var(--topbar-h);
+  block-size: calc(100dvh - var(--topbar-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-inline-end: 1px solid var(--border);
+  padding: 1.15rem 0.95rem 2.5rem;
+  background-color: var(--bg-page);
+  scrollbar-width: thin;
+}
+
+body.toc-collapsed .toc-sidebar {
+  display: none;
+}
+
+.toc-part-group {
+  margin-block-end: 1rem;
+}
+
+.toc-part-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 0.25rem 0.45rem;
+  margin-block-end: 0.25rem;
+}
+
+.toc-nav {
+  scroll-target-group: auto;
+}
+
+.toc-chapter-details {
+  margin-block-end: 0.25rem;
+}
+
+.toc-chapter-details > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.34rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.toc-chapter-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-chapter-details > summary:hover {
+  background-color: var(--bg-subtle);
+  color: var(--accent);
+}
+
+.toc-chapter-details > summary::after {
+  content: "▾";
+  font-size: 0.72rem;
+  color: var(--muted);
+  transition: transform 150ms ease;
+}
+
+.toc-chapter-details:not([open]) > summary::after {
+  transform: rotate(-90deg);
+}
+
+.toc-ch-prefix {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.78rem;
+  margin-inline-end: 0.35rem;
+}
+
+.toc-sec-list {
+  list-style: none;
+  margin: 0.15rem 0 0.45rem 0.6rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid var(--border);
+}
+
+.toc-sec-list a {
+  display: block;
+  padding: 0.22rem 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.toc-sec-list a:hover {
+  color: var(--accent);
+  background-color: var(--bg-subtle);
+}
+
+.toc-sec-list a:target-current,
+.toc-sec-list a.target-current {
+  color: var(--accent);
+  font-weight: 600;
+  background-color: var(--accent-light);
+}
+
+/* ── 4. Mobile <dialog> Drawer ──────────────────────────────────────────── */
+dialog.Drawer {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  max-block-size: 100dvh;
+  max-inline-size: min(22rem, 88vw);
+  inline-size: 100%;
+  block-size: 100dvh;
+}
+
+dialog.Drawer::backdrop {
+  background: rgb(0 0 0 / 0.42);
+}
+
+.Drawer-sheet {
+  block-size: 100%;
+  overflow-y: auto;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  border-inline-end: 1px solid var(--border);
+  padding: 1rem;
+}
+
+.Drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 0.75rem;
+  margin-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+@media (max-width: 1024px) {
+  .book-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc-sidebar,
+  #desktop-toc-toggle {
+    display: none;
+  }
+  #mobile-toc-open {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-badge {
+    display: none;
+  }
+}
+
+/* ── 5. Main Book Reading Column ────────────────────────────────────────── */
+.monograph-main {
+  min-inline-size: 0;
+  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+}
+
+.monograph-container {
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+
+/* Book Hero Header */
+.book-hero {
+  text-align: center;
+  padding: 1.5rem 0 2.4rem;
+  margin-block-end: 2.6rem;
+  border-block-end: 2px solid var(--accent);
+}
+
+.book-hero-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-block-end: 0.65rem;
+}
+
+.book-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink);
+  margin: 0 0 0.65rem 0;
+}
+
+.book-hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 auto 1.4rem;
+  max-inline-size: 38rem;
+}
+
+.book-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-block-end: 1.4rem;
+}
+
+.book-hero-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Part Divider Banner in Web Stream */
+.web-part-divider {
+  margin: 3.6rem 0 2.2rem;
+  padding: 1.6rem 1.5rem;
+  background-color: var(--accent-light);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.web-part-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-block-end: 0.35rem;
+}
+
+.web-part-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.5rem 0;
+}
+
+.web-part-lead {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  max-inline-size: 40rem;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Chapter Section & ElegantBook Headings */
+.chapter-section {
+  margin-block-end: 4.2rem;
+  padding-block-start: 1.2rem;
+}
+
+.chapter-section + .chapter-section {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 2.8rem;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+h1.chapter-heading {
+  font-size: clamp(1.65rem, 2.6vw, 2.05rem);
+  margin: 0.4rem 0 1.6rem 0;
+  padding-block-end: 0.55rem;
+  border-block-end: 2px solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+h1.chapter-heading .section-header-number {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  margin-block-end: 0.35rem;
+}
+
+.chapter-section h2 {
+  font-size: 1.38rem;
+  color: var(--ink);
+  margin: 2.1rem 0 0.85rem;
+  padding-block-end: 0.3rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.chapter-section h3 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin: 1.6rem 0 0.6rem;
+  padding-inline-start: 0.45rem;
+}
+
+.chapter-section h4 {
+  font-size: 1.02rem;
+  color: var(--muted);
+  margin: 1.25rem 0 0.45rem;
+}
+
+.section-header-number {
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-inline-end: 0.42em;
+}
+
+.chapter-section p {
+  margin: 0 0 0.95rem 0;
+}
+
+.chapter-section a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.chapter-section ul,
+.chapter-section ol {
+  margin: 0.5rem 0 1rem;
+  padding-inline-start: 1.55rem;
+}
+
+.chapter-section li {
+  margin-block-end: 0.32rem;
+}
+
+/* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
+blockquote {
+  margin: 1.35rem 0;
+  padding: 0.9rem 1.25rem;
+  border-inline-start: 3.5px solid var(--accent);
+  background-color: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  font-style: normal;
+}
+
+blockquote.callout-roadmap {
+  background-color: light-dark(#f4fafa, #132224);
+  border: 1px solid light-dark(#c5e0e0, #234245);
+  border-block-start: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  font-size: 0.94rem;
+}
+
+blockquote.callout-insight {
+  background-color: light-dark(#f2f5f9, #151d28);
+  border: 1px solid light-dark(#dbe3ee, #28364a);
+  border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote.callout-practice {
+  background-color: light-dark(#e7f4f4, #142828);
+  border: 1px solid light-dark(#c2dfdf, #234245);
+  border-inline-start: 3.5px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote p {
+  margin: 0.4rem 0;
+}
+
+blockquote ul,
+blockquote ol {
+  margin: 0.35rem 0 0.45rem;
+}
+
+blockquote p:first-child { margin-block-start: 0; }
+blockquote p:last-child,
+blockquote ul:last-child,
+blockquote ol:last-child { margin-block-end: 0; }
+
+blockquote p.callout-ref {
+  margin-block-start: 0.6rem;
+  padding-block-start: 0.45rem;
+  border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* Figures & Single-Concept Vector SVGs */
+figure {
+  margin: 1.75rem 0;
+  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+figure img,
+figure svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin: 0 auto;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: center;
+  margin-block-start: 0.65rem;
+}
+
+/* Unbordered Soft Inline Code & Clean Code Blocks */
+code {
+  font-family: var(--font-mono);
+}
+
+p code,
+li code,
+td code,
+th code,
+blockquote code,
+figcaption code {
+  background-color: var(--inline-code-bg);
+  color: var(--ink);
+  padding: 0.1em 0.34em;
+  border-radius: 0.25em;
+  border: none;
+  font-size: 0.87em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+th code,
+td code.code-nowrap,
+.td-nowrap {
+  white-space: nowrap;
+}
+
+.code-block-wrapper {
+  position: relative;
+  margin: 1.15rem 0 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--code-bg);
+  overflow: hidden;
+}
+
+.copy-btn {
+  position: absolute;
+  inset-block-start: 0.45rem;
+  inset-inline-end: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  padding: 0.18rem 0.52rem;
+  color: var(--muted);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.82;
+}
+
+.copy-btn:hover,
+.copy-btn[data-copied="true"] {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.56;
+}
+
+.code-block-wrapper pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+/* Syntax Highlighting (Light & Dark Adaptive) */
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
+.highlight .nb, .highlight .bp { color: light-dark(#006b6b, #56d4dd); }
+.highlight .nf, .highlight .fm { color: light-dark(#6639ba, #d2a8ff); }
+.highlight .nc, .highlight .nn { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd { color: light-dark(#0a3069, #a5d6ff); }
+.highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: light-dark(#953800, #ffa657); }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: light-dark(#6e7781, #8b949e); font-style: italic; }
+
+/* Tables (<= 5 Columns, Caption Above) */
+p.table-caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  margin: 1.4rem 0 0.45rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin: 0.45rem 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+}
+
+.table-wrapper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  padding: 0.6rem 0.88rem;
+  border-block-end: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-wrapper th:last-child,
+.table-wrapper td:last-child {
+  border-inline-end: none;
+}
+
+.table-wrapper tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.table-wrapper th {
+  background-color: var(--table-th);
+  font-weight: 600;
+}
+
+.table-wrapper tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+}
+
+/* OpenType MathML Core & Textbook Equation Blocks */
+math {
+  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "TeX Gyre Pagella Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
+  line-height: 1.2;
+}
+
+math[display="inline"] {
+  display: math;
+  font-size: 1.02em;
+  padding: 0 0.08em;
+}
+
+.math-nowrap {
+  white-space: nowrap;
+}
+
+math[display="block"] {
+  display: block math;
+  math-style: normal;
+  font-size: 1.12em;
+}
+
+.math-display {
+  margin: 1.2rem 0 1.3rem;
+  padding: 0.85rem 1.25rem;
+  background-color: light-dark(#f8fbfb, #142123);
+  border: 1px solid light-dark(#d7e7e7, #243b3e);
+  border-inline-start: 3.5px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* ── 6. Web-Only Interactive Engineering Simulators (Ch 5, Ch 8, Ch 12) ─── */
+.web-only-simulator {
+  margin: 2.2rem 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  background-color: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.lab-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.15rem;
+  background-color: var(--accent-light);
+  border-block-end: 1px solid var(--border);
+}
+
+.lab-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.lab-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.14rem 0.48rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+.lab-seed-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.lab-body {
+  padding: 1.15rem 1.25rem;
+}
+
+.lab-desc {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0 0 1rem 0;
+  line-height: 1.65;
+}
+
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 1rem;
+}
+
+.lab-preset-btn {
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 0.34rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.lab-preset-btn:hover,
+.lab-preset-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.lab-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.9rem 1.2rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-block-end: 1rem;
+}
+
+.lab-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lab-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.lab-slider-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lab-slider-field input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.lab-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+}
+
+.lab-metric-card {
+  padding: 0.75rem 0.9rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.lab-metric-name {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-block-end: 0.25rem;
+}
+
+.lab-metric-num {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-metric-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-block-start: 0.2rem;
+}
+
+.verdict-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.verdict-pass {
+  background-color: var(--pass-bg);
+  color: var(--pass);
+  border: 1px solid var(--pass);
+}
+
+.verdict-fail {
+  background-color: var(--fail-bg);
+  color: var(--fail);
+  border: 1px solid var(--fail);
+}
+
+.verdict-warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn);
+}
+
+/* Interactive Heatmap Grid inside Web Simulator */
+.heatmap-grid-wrap {
+  overflow-x: auto;
+  margin-block-end: 1rem;
+}
+
+.heatmap-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.heatmap-table th,
+.heatmap-table td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.45rem;
+  text-align: center;
+}
+
+.heatmap-table th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.heatmap-table tbody th {
+  text-align: left;
+  padding-inline-start: 0.65rem;
+}
+
+.hm-cell-btn {
+  inline-size: 100%;
+  min-block-size: 2rem;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hm-cell-btn[aria-selected="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.trace-inspector {
+  padding: 0.95rem 1.05rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.trace-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-end: 0.6rem;
+  margin-block-end: 0.65rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.trace-step-grid {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+}
+
+.trace-kv {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.6rem;
+}
+
+.trace-k {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.book-footer {
+  margin-block-start: 4rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media print {
+  .topbar,
+  .toc-sidebar,
+  #reading-progress,
+  .web-only-simulator,
+  .copy-btn {
+    display: none !important;
+  }
+}

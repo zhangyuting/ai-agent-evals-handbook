@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 336" role="img">
+  <title>团队独立盲标、Kappa 检验与准则拆分对齐流程</title>
+  <desc>多位标注员独立盲标后用 Cohen&#x27;s Kappa 检验一致性；未达标时在对齐会议中拆分复合评分准则并重测。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="336" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="20" y="22" width="166" height="126" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 20 60.0 L 20 28.0 Q 20 22 26.0 22 L 180.0 22 Q 186 22 186 28.0 L 186 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="103.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. 起草评分标准</text>
+  <text x="103.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">定义二元通过边界</text>
+  <text x="103.0" y="121.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">准备 200 条共享集</text>
+  <polyline data-role="connector" points="186,85 214,85" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="216" y="22" width="166" height="126" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 216 60.0 L 216 28.0 Q 216 22 222.0 22 L 376.0 22 Q 382 22 382 28.0 L 382 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="299.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">2. 独立盲标</text>
+  <text x="299.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">领域专家隔离打标</text>
+  <text x="299.0" y="121.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">独立判断不提前串通</text>
+  <polyline data-role="connector" points="382,85 410,85" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_5" data-role="box" x="412" y="22" width="166" height="126" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_6" data-role="box" d="M 412 60.0 L 412 28.0 Q 412 22 418.0 22 L 572.0 22 Q 578 22 578 28.0 L 578 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="495.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">3. 检验 κ 系数</text>
+  <text x="495.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">扣除随机碰巧一致</text>
+  <text x="495.0" y="121.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">验收门槛 κ ≥ 0.80</text>
+  <polyline data-role="connector" points="578,85 632,85" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <text x="605" y="72" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#008B8B" text-anchor="middle">达标</text>
+  <rect id="box_7" data-role="box" x="634" y="22" width="166" height="126" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 634 60.0 L 634 28.0 Q 634 22 640.0 22 L 794.0 22 Q 800 22 800 28.0 L 800 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="717.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">4. 沉淀金标集</text>
+  <text x="717.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">冻结高一致标注结果</text>
+  <text x="717.0" y="121.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">交接第 5 章校准评委</text>
+  <polyline data-role="connector" points="495,148 495,204" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <text x="508" y="181" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#B42318" text-anchor="start">未达标（复合准则 κ = 0.4213）</text>
+  <rect id="box_9" data-role="box" x="216" y="206" width="584" height="106" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="508.0" y="240.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_9">对齐会议：复盘分歧样本并拆分复合评分准则（不做简单少数服从多数）</text>
+  <text x="508.0" y="264.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.3" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_9">OpsPilot 实证：拆为“SLA 事实与金额”（κ = 0.8526）与“披露与语气”（κ = 0.8103）</text>
+  <text x="508.0" y="288.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_9">更新边界说明后，抽取新批次样本重新进入独立盲标</text>
+  <polyline data-role="connector" points="216,259 103,259 103,150" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+</svg>

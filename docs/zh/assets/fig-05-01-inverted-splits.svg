@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 322" role="img">
+  <title>评委工程的反转数据切分与防泄露边界</title>
+  <desc>200 条人工金标按 15% 训练集挑示例、42.5% 开发集调提示词、42.5% 冻结测试集仅测一次 TPR 与 TNR。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="322" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="26" y="18" width="768" height="42" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="410.0" y="44.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">人工高一致金标数据集（共 N = 200 条 · 与传统监督学习相反的切分比例）</text>
+  <rect id="box_2" data-role="box" x="26" y="78" width="164" height="66" rx="6.0" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="108.0" y="105.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">训练集 15%</text>
+  <text x="108.0" y="127.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_2">30 条样本</text>
+  <rect id="box_3" data-role="box" x="206" y="78" width="266" height="66" rx="6.0" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="339.0" y="105.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">开发集 42.5%（85 条）</text>
+  <text x="339.0" y="127.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">43 Pass · 42 Fail</text>
+  <line x1="488" y1="70" x2="488" y2="302" stroke="#B42318" stroke-width="2.0" stroke-dasharray="6,4" />
+  <rect id="box_4" data-role="box" x="504" y="78" width="290" height="66" rx="6.0" fill="#FFFFFF" stroke="#008B8B" stroke-width="1.8" />
+  <text x="649.0" y="105.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_4">冻结测试集 42.5%（85 条）</text>
+  <text x="649.0" y="127.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">43 Pass · 42 Fail</text>
+  <polyline data-role="connector" points="108,144 108,184" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="339,144 339,184" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="649,144 649,184" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <rect id="box_5" data-role="box" x="26" y="186" width="164" height="112" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="108.0" y="224.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">挑选提示词示例</text>
+  <text x="108.0" y="247.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">仅从此处抽 4 条</text>
+  <text x="108.0" y="270.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_5">写入评委提示词</text>
+  <rect id="box_6" data-role="box" x="206" y="186" width="266" height="112" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="339.0" y="224.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">迭代打磨评委提示词</text>
+  <text x="339.0" y="247.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">诊断误判并收紧评分边界</text>
+  <text x="339.0" y="270.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="600" fill="#B42318" text-anchor="middle" data-parent="box_6">严禁将样本贴入提示词</text>
+  <rect id="box_7" data-role="box" x="504" y="186" width="290" height="112" rx="6.0" fill="#E0F2F2" stroke="#008B8B" stroke-width="1.4" />
+  <text x="649.0" y="224.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.0" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_7">零泄露盲测（仅测一次）</text>
+  <text x="649.0" y="247.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">测出无偏 TPR 与 TNR</text>
+  <text x="649.0" y="270.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">输入 Rogan-Gladen 纠偏公式</text>
+</svg>

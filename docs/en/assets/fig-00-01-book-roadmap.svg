@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" role="img">
+  <title>Four-Part, Twelve-Chapter Book Roadmap</title>
+  <desc>Part I builds foundations; Parts II-IV progress through Analyze, Measure, and Production Improvement.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="520" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="18" y="8" width="372" height="172" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path data-role="box" d="M 18 42.0 L 18 14 Q 18 8 24 8 L 384 8 Q 390 8 390 14 L 390 42.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="204.0" y="31.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">Part I: Foundations</text>
+  <text x="204.0" y="70.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">Ch 1. Introduction to AI Agents &amp; Evals</text>
+  <text x="204.0" y="93.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">Where do the Three Gulfs and eval loop begin?</text>
+  <line data-role="divider" x1="32" y1="111.0" x2="376" y2="111.0" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="204.0" y="139.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">Ch 2. LLM Components &amp; Eval Setups</text>
+  <text x="204.0" y="162.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">How do the 5 core blocks &amp; eval modes work?</text>
+  <polyline data-role="connector" points="204,180 204,208" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_2" data-role="box" x="18" y="210" width="372" height="172" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path data-role="box" d="M 18 244.0 L 18 216 Q 18 210 24 210 L 384 210 Q 390 210 390 216 L 390 244.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="204.0" y="233.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">Part II: The Analyze Phase</text>
+  <text x="204.0" y="272.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">Ch 3. Systematic Error Analysis</text>
+  <text x="204.0" y="295.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_2">How to synthesize queries &amp; open-code traces?</text>
+  <line data-role="divider" x1="32" y1="313.0" x2="376" y2="313.0" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="204.0" y="341.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">Ch 4. Collaborative Evaluation &amp; IAA</text>
+  <text x="204.0" y="364.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_2">How to measure Kappa &amp; split compound criteria?</text>
+  <polyline data-role="connector" points="390,296 410,296 410,130 428,130" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="430" y="8" width="372" height="244" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path data-role="box" d="M 430 42.0 L 430 14 Q 430 8 436 8 L 796 8 Q 802 8 802 14 L 802 42.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="616.0" y="31.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">Part III: The Measure Phase</text>
+  <text x="616.0" y="62.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">Ch 5. Automated Evaluators &amp; Calibration</text>
+  <text x="616.0" y="84.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">How to debias judges with Rogan-Gladen CIs?</text>
+  <line data-role="divider" x1="444" y1="94.5" x2="788" y2="94.5" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="616.0" y="114.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">Ch 6. Multi-Turn Conversations &amp; Memory</text>
+  <text x="616.0" y="137.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">How does single-turn reduction isolate drift?</text>
+  <line data-role="divider" x1="444" y1="147.0" x2="788" y2="147.0" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="616.0" y="167.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">Ch 7. Evaluating RAG Pipelines</text>
+  <text x="616.0" y="189.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">How to decouple retrieval recall &amp; faithfulness?</text>
+  <line data-role="divider" x1="444" y1="199.5" x2="788" y2="199.5" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="616.0" y="219.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">Ch 8. Tool Use &amp; Complex Agents</text>
+  <text x="616.0" y="242.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">Where are the 4-stage &amp; transition hotspots?</text>
+  <polyline data-role="connector" points="616,252 616,266" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_4" data-role="box" x="430" y="268" width="372" height="244" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path data-role="box" d="M 430 302.0 L 430 274 Q 430 268 436 268 L 796 268 Q 802 268 802 274 L 802 302.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="616.0" y="291.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">Part IV: Production &amp; Improvement</text>
+  <text x="616.0" y="322.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">Ch 9. CI/CD, Guardrails &amp; Monitoring</text>
+  <text x="616.0" y="344.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_4">How do sub-ms guardrails &amp; sampling stop drift?</text>
+  <line data-role="divider" x1="444" y1="354.5" x2="788" y2="354.5" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="616.0" y="374.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">Ch 10. Human Review Interfaces</text>
+  <text x="616.0" y="397.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_4">How to cut single-trace review to 30 seconds?</text>
+  <line data-role="divider" x1="444" y1="407.0" x2="788" y2="407.0" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="616.0" y="427.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">Ch 11. Exploratory Data Analysis for Traces</text>
+  <text x="616.0" y="449.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_4">How to cluster traces &amp; confirm hypotheses?</text>
+  <line data-role="divider" x1="444" y1="459.5" x2="788" y2="459.5" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="616.0" y="479.75" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">Ch 12. Improving Accuracy &amp; Cost</text>
+  <text x="616.0" y="502.25" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_4">How to order prompt, workflow &amp; cascade fixes?</text>
+  <rect id="box_5" data-role="box" x="18" y="414" width="372" height="98" rx="6.0" fill="#F3F4F6" stroke="#008B8B" stroke-width="1.4" stroke-dasharray="6,4" />
+  <text x="204.0" y="444.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">Continuous Evaluation Flywheel</text>
+  <text x="204.0" y="468.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">New failure modes surfaced in production</text>
+  <text x="204.0" y="492.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_5">flow back to Ch 3 Error Analysis &amp; Golden Set</text>
+  <polyline data-role="connector" points="430,463 392,463" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <polyline data-role="connector" points="204,414 204,384" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+</svg>

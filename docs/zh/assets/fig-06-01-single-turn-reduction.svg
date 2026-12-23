@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 336" role="img">
+  <title>多轮失败会话的单轮还原隔离测试</title>
+  <desc>将多轮失败会话在出错前积累的全部有效条件浓缩为单轮请求重测，区分单轮能力问题与真正的多轮连贯性退化。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="336" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="20" y="56" width="220" height="224" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 20 94.0 L 20 62.0 Q 20 56 26.0 56 L 234.0 56 Q 240 56 240 62.0 L 240 94.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="130.0" y="80.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">多轮失败会话（30 例）</text>
+  <text x="130.0" y="144.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">第 1–7 轮：逐步补充条件</text>
+  <text x="130.0" y="176.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">（禁重启窗口 · 目标区域）</text>
+  <text x="130.0" y="208.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#B42318" text-anchor="middle" data-parent="box_1">第 8 轮：遗忘早期约束出错</text>
+  <text x="130.0" y="240.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">10+ 轮通过率跌至 46.67%</text>
+  <polyline data-role="connector" points="240,168 276,168" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="278" y="92" width="218" height="152" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 278 130.0 L 278 98.0 Q 278 92 284.0 92 L 490.0 92 Q 496 92 496 98.0 L 496 130.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="387.0" y="116.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">单轮还原浓缩重测</text>
+  <text x="387.0" y="166.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">提取出错前全部有效事实</text>
+  <text x="387.0" y="192.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">合并为一条完整单轮请求</text>
+  <text x="387.0" y="218.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">单独测试同一版本 Agent</text>
+  <polyline data-role="connector" points="496,134 524,134 524,86 550,86" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="496,202 524,202 524,250 550,250" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <rect id="box_5" data-role="box" x="552" y="22" width="248" height="128" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_6" data-role="box" d="M 552 60.0 L 552 28.0 Q 552 22 558.0 22 L 794.0 22 Q 800 22 800 28.0 L 800 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="676.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">单轮重测仍失败（33.3%）</text>
+  <text x="676.0" y="87.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">10 / 30 例复现相同错误</text>
+  <text x="676.0" y="110.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">根因：单轮能力或规则遗漏</text>
+  <text x="676.0" y="133.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_5">优先修订提示词与工具校验</text>
+  <rect id="box_7" data-role="box" x="552" y="178" width="248" height="136" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 552 216.0 L 552 184.0 Q 552 178 558.0 178 L 794.0 178 Q 800 178 800 184.0 L 800 216.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="676.0" y="202.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">单轮通过·多轮错（66.7%）</text>
+  <text x="676.0" y="246.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_7">20 / 30 例确认为多轮退化</text>
+  <text x="676.0" y="270.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">错误锚定 50% · 窗口截断 30%</text>
+  <text x="676.0" y="294.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">指令漂移 20% → 状态摘要加固</text>
+</svg>

@@ -1,0 +1,28 @@
+name: Evaluation Lab / Build Bug
+description: Report an issue in the Python OpsPilot labs, unit tests, interactive simulators, or publication build scripts
+title: "[Lab/Build]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - OpsPilot Python Labs (examples/)
+        - Interactive Web Reader / Simulators (site/)
+        - PDF / EPUB / SVG Build Pipeline (scripts/)
+        - GitHub Pages / CI Workflow (.github/)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Expected Behavior
+      placeholder: "1. Run `python3 examples/run_all_labs.py`\n2. Observe ..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g., Python 3.12, macOS 15 / Ubuntu 24.04"

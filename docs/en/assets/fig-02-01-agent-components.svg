@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 368" role="img">
+  <title>Core Components of a Multi-Step LLM Agent Loop</title>
+  <desc>The host harness assembles instructions, history, and retrieved chunks, invokes tools, and feeds observations back.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="368" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="20" y="18" width="536" height="278" rx="8" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="38" y="48" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="start" data-parent="box_1">Agent Execution Loop (bounded by max-step limit)</text>
+  <rect id="box_2" data-role="box" x="38" y="66" width="232" height="210" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_3" data-role="box" d="M 38 104.0 L 38 72.0 Q 38 66 44.0 66 L 264.0 66 Q 270 66 270 72.0 L 270 104.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="154.0" y="90.6" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">Context Assembly</text>
+  <text x="154" y="132" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_2">1. System prompt &amp; tools</text>
+  <line data-role="divider" x1="52" y1="154" x2="256" y2="154" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="154" y="186" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_2">2. Conversation history</text>
+  <line data-role="divider" x1="52" y1="208" x2="256" y2="208" stroke="#D0D7DE" stroke-width="1.0" />
+  <text x="154" y="240" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_2">3. Retrieved chunks (RAG)</text>
+  <polyline data-role="connector" points="270,145 308,145" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_4" data-role="box" x="310" y="86" width="228" height="118" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_5" data-role="box" d="M 310 124.0 L 310 92.0 Q 310 86 316.0 86 L 532.0 86 Q 538 86 538 92.0 L 538 124.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="424.0" y="110.6" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">Large Language Model</text>
+  <text x="424.0" y="157.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">Reasons over full context</text>
+  <text x="424.0" y="181.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">Replies or emits tool call</text>
+  <polyline data-role="connector" points="424,204 424,236" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_6" data-role="box" x="324" y="238" width="200" height="42" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="424.0" y="264.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">Stop condition: Final reply</text>
+  <polyline data-role="connector" points="538,145 614,145" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <text x="586" y="132" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#57606A" text-anchor="middle">Call</text>
+  <rect id="box_7" data-role="box" x="616" y="86" width="184" height="118" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 616 124.0 L 616 92.0 Q 616 86 622.0 86 L 794.0 86 Q 800 86 800 92.0 L 800 124.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="708.0" y="110.6" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="16.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">Host Tools &amp; Env</text>
+  <text x="708.0" y="157.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">Validates &amp; runs tool</text>
+  <text x="708.0" y="181.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">Read query / Write act</text>
+  <polyline data-role="connector" points="708,204 708,338 154,338 154,278" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <text x="431" y="325" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle">Structured tool observations appended to message history for next step</text>
+</svg>

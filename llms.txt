@@ -1,0 +1,55 @@
+# AI Agent Evaluation Engineering (v1.0)
+
+> Bilingual (English & Simplified Chinese) open-source engineering monograph, interactive browser workbench, and deterministic Python 3.12 evaluation suite by Yuting (December 2026). Operationalizes the Analyze -> Measure -> Improve evaluation discipline for production AI agents (multi-turn dialogue, RAG, MCP tool calling, guardrails, and model cascades) around the reproducible OpsPilot enterprise incident & SLA-refund testbed.
+
+## Canonical Metadata
+- Title (EN): AI Agent Evaluation Engineering: From Error Analysis and Statistical Calibration to Production Improvement
+- Title (ZH): AI Agent 评估工程：从误差分析、统计校准到生产级持续改进
+- Author: Yuting
+- Version: v1.0 (2026-12-22)
+- License: MIT
+- Conceptual Lineage: Shreya Shankar & Hamel Husain, *Evals for AI Engineers* (O'Reilly Media)
+- Repository URL: https://github.com/zhangyuting/ai-agent-evals-handbook
+- Live Interactive Site: https://zhangyuting.github.io/ai-agent-evals-handbook/
+
+## Primary Reading & Download Entrypoints
+- [English Online Interactive Reader (with 3 live simulators)](site/en/index.html): Complete 12-chapter English edition with Rogan-Gladen CI Gate (#lab-widget-1), 2D Tool Transition Heatmap (#lab-widget-2), and Model Cascade Calibrator (#lab-widget-3).
+- [Simplified Chinese Online Interactive Reader (中文在线交互版)](site/zh/index.html): Complete 12-chapter idiomatic Chinese edition with localized simulators.
+- [English Print Book PDF (138 pages, A4)](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf): Two-pass exact TOC, OpenType MathML equation cards, 18 English vector diagrams.
+- [Simplified Chinese Print Book PDF (122 pages, A4)](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf): Two-pass exact TOC, OpenType MathML equation cards, 18 Chinese vector diagrams.
+- [English EPUB 3.0](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub): Reflowable e-book with embedded SVGs and native MathML.
+- [Simplified Chinese EPUB 3.0](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub): Reflowable Chinese e-book for Apple Books, Kindle, Calibre, and WeRead.
+
+## Verified Reproducible Benchmarks (OpsPilot Suite, seed=42, < 2s offline)
+- Synthetic cold-start diversity (Ch 3, Lab 1): Dimension x Tuple query generation raises distinct bigram ratio from 2.86% (naive prompting) to 26.30% across 36/36 tuples and 120 traces; failure taxonomy reaches theoretical saturation at trace 80.
+- Inter-annotator agreement calibration (Ch 4, Lab 2): Under a 90% pass-rate skew, a vague compound rubric shows deceptive 87.5% raw agreement with Cohen's Kappa = 0.4213; splitting into two orthogonal binary criteria lifts Kappa to 0.8526 and 0.8103.
+- LLM-as-a-Judge statistical calibration (Ch 5, Lab 3): Inverted 15% / 42.5% / 42.5% zero-leakage splits paired with Rogan-Gladen prevalence correction and 20,000-resample Bootstrap 95% confidence intervals block an uncalibrated launch (raw p_obs = 88.4% > 85% SLA, Rogan-Gladen theta_hat = 85.59%, 95% CI = [79.05%, 93.83%] -> lower bound < 85%) and approve post-fix release (raw p_obs = 91.2%, theta_hat = 92.85%, 95% CI = [89.82%, 98.76%]).
+- RAG chunking & grounding isolation (Ch 7, Lab 5): 6-config chunking grid search finds 256-token chunks with 50% overlap maximizes NDCG@5 at 0.7651 (vs. 0.4857 at 512 tokens); Context Swapping reduces parametric memory leakage from 35.0% to 0.0%.
+- Multi-step tool-use & MCP governance (Ch 8, Lab 4): Scoping 40 MCP endpoints down to 6 least-privilege tools plus 2D State-Transition Failure Heatmap diagnostics cuts first-failure traces from 76 to 21 (-72.4%, pass rate 62.0% -> 89.5%) while achieving 100% refusal on 55 direct/indirect injection and privilege-escalation attacks.
+- Production guardrails & cost optimization (Ch 9, 11, 12, Lab 6): Calibrated synchronous guardrails execute in 0.38 ms/trace at 0.40% (< 1%) false-positive rate (vs. 80.2% naive regex FPR) and 98.0% attack block rate; static KV prefix structuring cuts daily input spend by 78.55% ($68.75 -> $14.75/day); logprobs-calibrated Model Cascades cut daily inference cost by 61.0% ($200 -> $78/day) and latency by 56.11% (1800 ms -> 790 ms) at 96.8% end-to-end oracle agreement.
+
+## Twelve-Chapter Architecture (English & Chinese Markdown)
+- [Preface](docs/en/preface.md) | [前言](docs/zh/preface.md): Seven durable application-centric evaluation principles vs. 6-12 month tooling half-life.
+- [Ch 1: Understanding AI Agents and Evaluation](docs/en/ch01-introduction.md) | [第 1 章](docs/zh/ch01-introduction.md): Three Gulfs (Comprehension, Specification, Generalization), Air Canada case, offloading deterministic fields to application code.
+- [Ch 2: LLM Components, Prompting, and Evaluation Modes](docs/en/ch02-llm-and-eval-basics.md) | [第 2 章](docs/zh/ch02-llm-and-eval-basics.md): Five progressive agent components, modular prompt maintenance, BM25 baseline, absolute vs. comparative evaluation.
+- [Ch 3: Systematic Error Analysis](docs/en/ch03-error-analysis.md) | [第 3 章](docs/zh/ch03-error-analysis.md): Dimension-tuple synthesis, symptom-first open coding, axial coding, first-failure attribution, theoretical saturation.
+- [Ch 4: Collaborative Evaluation and Inter-Annotator Agreement](docs/en/ch04-collaborative-evaluation.md) | [第 4 章](docs/zh/ch04-collaborative-evaluation.md): Benevolent dictator governance, Cohen's Kappa, Fleiss's Kappa, Krippendorff's Alpha, splitting compound criteria, anchor-set drift detection.
+- [Ch 5: Automated Evaluators and Statistical Calibration](docs/en/ch05-automated-evaluators.md) | [第 5 章](docs/zh/ch05-automated-evaluators.md): Deterministic code assertions first, binary LLM-as-a-Judge, 30-trace collaborative alignment + 170-trace solo expansion, inverted splits, Rogan-Gladen correction, Bootstrap 95% CI gates.
+- [Ch 6: Evaluating Multi-Turn Conversations and Memory](docs/en/ch06-multiturn-conversations.md) | [第 6 章](docs/zh/ch06-multiturn-conversations.md): Premature anchoring, frontier vs. small-model forgetting horizons, single-turn compression test, 4D cross-session memory, naturalistic perturbations.
+- [Ch 7: Evaluating Retrieval-Augmented Generation (RAG)](docs/en/ch07-evaluating-rag.md) | [第 7 章](docs/zh/ch07-evaluating-rag.md): 4-quadrant RAG attribution, synthetic QA pitfalls, Precision@k/Recall@k/MRR@k/NDCG@k, chunking grid search, context swapping.
+- [Ch 8: Evaluating Tool Use and Multi-Step Agents](docs/en/ch08-tool-use-and-agents.md) | [第 8 章](docs/zh/ch08-tool-use-and-agents.md): Read/write risk asymmetry, 4-stage tool call decomposition, MCP 40-to-6 allowlist and schema-drift detection, 2D State-Transition Failure Heatmap, indirect prompt injection CI.
+- [Ch 9: CI/CD, Synchronous Guardrails, and Production Monitoring](docs/en/ch09-cicd-and-monitoring.md) | [第 9 章](docs/zh/ch09-cicd-and-monitoring.md): Anti-leakage golden CI, flaky retries, pinned snapshots against silent provider drift, prompt subtraction, sub-millisecond guardrails (< 1% FPR), async production monitoring.
+- [Ch 10: Designing High-Throughput Human Review Interfaces](docs/en/ch10-human-review-interfaces.md) | [第 10 章](docs/zh/ch10-human-review-interfaces.md): 30-second hotkey trace review UI, retroactive editing for criteria drift, 50% failure / 30% disagreement / 20% random sampling queue, bulk-tagging spot-check.
+- [Ch 11: Exploratory Data Analysis on Agent Traces](docs/en/ch11-trace-data-analysis.md) | [第 11 章](docs/zh/ch11-trace-data-analysis.md): Tukey 1.5xIQR outlier fences, behavioral feature clustering with 70% purity gate, causal discipline vs. confounder illusions.
+- [Ch 12: Systematically Improving Agents: Accuracy and Cost](docs/en/ch12-improving-agents.md) | [第 12 章](docs/zh/ch12-improving-agents.md): Prompt -> Workflow -> Fine-Tuning ladder, KV prefix cache optimization, RLHF vs. base-model calibration, logprobs-calibrated Model Cascades.
+
+## Deterministic Python Reference Implementation
+- [examples/opspilot_core.py](examples/opspilot_core.py): Pydantic v2 tool schemas (6 authorized tools out of 40 MCP endpoints) and optional LiteLLM bridge.
+- [examples/01_tuple_trace_coding.py](examples/01_tuple_trace_coding.py): Tuple synthesis and 120 x 7 axial failure matrix.
+- [examples/02_iaa_kappa_calibration.py](examples/02_iaa_kappa_calibration.py): Cohen's/Fleiss's/Weighted Kappa, Krippendorff's Alpha, rubric splitting, drift detection.
+- [examples/03_judge_rogan_gladen_ci.py](examples/03_judge_rogan_gladen_ci.py): Inverted splits, Rogan-Gladen bias correction, 20,000-resample Bootstrap 95% CIs.
+- [examples/04_agent_tool_heatmap.py](examples/04_agent_tool_heatmap.py): 4-stage tool evaluator, MCP drift check, 6 x 6 transition failure heatmap, adversarial suite.
+- [examples/05_multiturn_rag_diagnostics.py](examples/05_multiturn_rag_diagnostics.py): Multi-turn diagnostics, 4D memory, RAG grid search, context swapping.
+- [examples/06_prod_guardrails_cascade.py](examples/06_prod_guardrails_cascade.py): Sub-ms guardrails, Tukey IQR EDA, behavioral clustering, KV cache & Model Cascade calibration.
+- [examples/run_all_labs.py](examples/run_all_labs.py): Deterministic runner exporting [results/lab_outputs.json](results/lab_outputs.json) and [results/summary_metrics.md](results/summary_metrics.md).
+- [tests/test_evals_suite.py](tests/test_evals_suite.py): Pytest mathematical, schema, security, and repository hygiene test suite.

@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 452" role="img">
+  <title>OpsPilot 修复前（v0.1）与修复后（v0.2）二维状态转移失败热力图</title>
+  <desc>按上一状态与首次出错所在状态统计 200 条多步轨迹，修复后两大主要热点分别下降 87.5% 与 88.9%。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="452" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="94.0" y="14" width="288.0" height="38" rx="5" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="238.0" y="38.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">修复前 v0.1（失败 76 · 通过率 62.0%）</text>
+  <text x="238.0" y="71" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle">首次出错所在状态 →</text>
+  <text x="86.0" y="114" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="end">上一状态 ↓</text>
+  <text x="118.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">解析</text>
+  <text x="118.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">请求</text>
+  <text x="166.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">工具</text>
+  <text x="166.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">选择</text>
+  <text x="214.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">参数</text>
+  <text x="214.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">生成</text>
+  <text x="262.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">工具</text>
+  <text x="262.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">执行</text>
+  <text x="310.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">结果</text>
+  <text x="310.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">解读</text>
+  <text x="358.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">策略</text>
+  <text x="358.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">核验</text>
+  <text x="86.0" y="155.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">解析请求</text>
+  <rect id="box_2" data-role="box" x="94.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="118.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_2">0</text>
+  <rect id="box_3" data-role="box" x="142.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#8FD1D1" stroke="#333333" stroke-width="1.1" />
+  <text x="166.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">9</text>
+  <rect id="box_4" data-role="box" x="190.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="214.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_4">0</text>
+  <rect id="box_5" data-role="box" x="238.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="262.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_5">0</text>
+  <rect id="box_6" data-role="box" x="286.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="310.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_6">0</text>
+  <rect id="box_7" data-role="box" x="334.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="358.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_7">0</text>
+  <text x="86.0" y="195.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">工具选择</text>
+  <rect id="box_8" data-role="box" x="94.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="118.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_8">0</text>
+  <rect id="box_9" data-role="box" x="142.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="166.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_9">0</text>
+  <rect id="box_10" data-role="box" x="190.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#8FD1D1" stroke="#333333" stroke-width="1.1" />
+  <text x="214.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_10">8</text>
+  <rect id="box_11" data-role="box" x="238.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="262.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_11">0</text>
+  <rect id="box_12" data-role="box" x="286.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="310.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_12">0</text>
+  <rect id="box_13" data-role="box" x="334.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="358.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_13">0</text>
+  <text x="86.0" y="235.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">参数生成</text>
+  <rect id="box_14" data-role="box" x="94.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="118.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_14">0</text>
+  <rect id="box_15" data-role="box" x="142.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="166.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_15">0</text>
+  <rect id="box_16" data-role="box" x="190.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="214.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_16">0</text>
+  <rect id="box_17" data-role="box" x="238.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#006868" stroke="#333333" stroke-width="1.1" />
+  <text x="262.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#FFFFFF" text-anchor="middle" data-parent="box_17">24</text>
+  <rect id="box_18" data-role="box" x="286.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="310.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_18">0</text>
+  <rect id="box_19" data-role="box" x="334.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="358.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_19">0</text>
+  <text x="86.0" y="275.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">工具执行</text>
+  <rect id="box_20" data-role="box" x="94.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="118.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_20">0</text>
+  <rect id="box_21" data-role="box" x="142.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="166.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_21">0</text>
+  <rect id="box_22" data-role="box" x="190.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="214.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_22">0</text>
+  <rect id="box_23" data-role="box" x="238.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="262.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_23">0</text>
+  <rect id="box_24" data-role="box" x="286.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#8FD1D1" stroke="#333333" stroke-width="1.1" />
+  <text x="310.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_24">10</text>
+  <rect id="box_25" data-role="box" x="334.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="358.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_25">0</text>
+  <text x="86.0" y="315.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">结果解读</text>
+  <rect id="box_26" data-role="box" x="94.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="118.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_26">0</text>
+  <rect id="box_27" data-role="box" x="142.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="166.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_27">4</text>
+  <rect id="box_28" data-role="box" x="190.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#008B8B" stroke="#333333" stroke-width="1.1" />
+  <text x="214.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#FFFFFF" text-anchor="middle" data-parent="box_28">18</text>
+  <rect id="box_29" data-role="box" x="238.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="262.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_29">0</text>
+  <rect id="box_30" data-role="box" x="286.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="310.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_30">0</text>
+  <rect id="box_31" data-role="box" x="334.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="358.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_31">3</text>
+  <text x="86.0" y="355.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">策略核验</text>
+  <rect id="box_32" data-role="box" x="94.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="118.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_32">0</text>
+  <rect id="box_33" data-role="box" x="142.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="166.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_33">0</text>
+  <rect id="box_34" data-role="box" x="190.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="214.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_34">0</text>
+  <rect id="box_35" data-role="box" x="238.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="262.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_35">0</text>
+  <rect id="box_36" data-role="box" x="286.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="310.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_36">0</text>
+  <rect id="box_37" data-role="box" x="334.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="358.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_37">0</text>
+  <rect id="box_38" data-role="box" x="500.0" y="14" width="288.0" height="38" rx="5" fill="#E0F2F2" stroke="#008B8B" stroke-width="1.4" />
+  <text x="644.0" y="38.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.0" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_38">修复后 v0.2（失败 21 · 通过率 89.5%）</text>
+  <text x="644.0" y="71" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle">首次出错所在状态 →</text>
+  <text x="492.0" y="114" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="end">上一状态 ↓</text>
+  <text x="524.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">解析</text>
+  <text x="524.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">请求</text>
+  <text x="572.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">工具</text>
+  <text x="572.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">选择</text>
+  <text x="620.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">参数</text>
+  <text x="620.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">生成</text>
+  <text x="668.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">工具</text>
+  <text x="668.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">执行</text>
+  <text x="716.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">结果</text>
+  <text x="716.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">解读</text>
+  <text x="764.0" y="94" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">策略</text>
+  <text x="764.0" y="116" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="600" fill="#24292F" text-anchor="middle">核验</text>
+  <text x="492.0" y="155.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">解析请求</text>
+  <rect id="box_39" data-role="box" x="500.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="524.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_39">0</text>
+  <rect id="box_40" data-role="box" x="548.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="572.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_40">4</text>
+  <rect id="box_41" data-role="box" x="596.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="620.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_41">0</text>
+  <rect id="box_42" data-role="box" x="644.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="668.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_42">0</text>
+  <rect id="box_43" data-role="box" x="692.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="716.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_43">0</text>
+  <rect id="box_44" data-role="box" x="740.0" y="130.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="764.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_44">0</text>
+  <text x="492.0" y="195.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">工具选择</text>
+  <rect id="box_45" data-role="box" x="500.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="524.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_45">0</text>
+  <rect id="box_46" data-role="box" x="548.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="572.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_46">0</text>
+  <rect id="box_47" data-role="box" x="596.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="620.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_47">3</text>
+  <rect id="box_48" data-role="box" x="644.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="668.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_48">0</text>
+  <rect id="box_49" data-role="box" x="692.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="716.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_49">0</text>
+  <rect id="box_50" data-role="box" x="740.0" y="170.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="764.0" y="196.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_50">0</text>
+  <text x="492.0" y="235.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">参数生成</text>
+  <rect id="box_51" data-role="box" x="500.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="524.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_51">0</text>
+  <rect id="box_52" data-role="box" x="548.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="572.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_52">0</text>
+  <rect id="box_53" data-role="box" x="596.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="620.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_53">0</text>
+  <rect id="box_54" data-role="box" x="644.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="668.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_54">3</text>
+  <rect id="box_55" data-role="box" x="692.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="716.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_55">0</text>
+  <rect id="box_56" data-role="box" x="740.0" y="210.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="764.0" y="236.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_56">0</text>
+  <text x="492.0" y="275.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">工具执行</text>
+  <rect id="box_57" data-role="box" x="500.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="524.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_57">0</text>
+  <rect id="box_58" data-role="box" x="548.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="572.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_58">0</text>
+  <rect id="box_59" data-role="box" x="596.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="620.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_59">0</text>
+  <rect id="box_60" data-role="box" x="644.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="668.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_60">0</text>
+  <rect id="box_61" data-role="box" x="692.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#8FD1D1" stroke="#333333" stroke-width="1.1" />
+  <text x="716.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_61">6</text>
+  <rect id="box_62" data-role="box" x="740.0" y="250.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="764.0" y="276.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_62">0</text>
+  <text x="492.0" y="315.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">结果解读</text>
+  <rect id="box_63" data-role="box" x="500.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="524.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_63">0</text>
+  <rect id="box_64" data-role="box" x="548.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="572.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_64">2</text>
+  <rect id="box_65" data-role="box" x="596.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="620.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_65">2</text>
+  <rect id="box_66" data-role="box" x="644.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="668.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_66">0</text>
+  <rect id="box_67" data-role="box" x="692.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="716.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_67">0</text>
+  <rect id="box_68" data-role="box" x="740.0" y="290.0" width="48.0" height="40.0" rx="0" fill="#E0F2F2" stroke="#333333" stroke-width="1.1" />
+  <text x="764.0" y="316.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_68">1</text>
+  <text x="492.0" y="355.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="end">策略核验</text>
+  <rect id="box_69" data-role="box" x="500.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="524.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_69">0</text>
+  <rect id="box_70" data-role="box" x="548.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="572.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_70">0</text>
+  <rect id="box_71" data-role="box" x="596.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="620.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_71">0</text>
+  <rect id="box_72" data-role="box" x="644.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="668.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_72">0</text>
+  <rect id="box_73" data-role="box" x="692.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="716.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_73">0</text>
+  <rect id="box_74" data-role="box" x="740.0" y="330.0" width="48.0" height="40.0" rx="0" fill="#FFFFFF" stroke="#333333" stroke-width="1.1" />
+  <text x="764.0" y="356.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="400" fill="#8C959F" text-anchor="middle" data-parent="box_74">0</text>
+  <rect id="box_75" data-role="box" x="20" y="388" width="780" height="46" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="410.0" y="416.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_75">主要故障热点收敛：参数生成 → 工具执行（24 → 3，-87.5%） · 结果解读 → 参数生成（18 → 2，-88.9%）</text>
+</svg>

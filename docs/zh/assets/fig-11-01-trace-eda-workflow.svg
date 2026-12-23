@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 322" role="img">
+  <title>海量轨迹的探索性数据分析与假设确认流程</title>
+  <desc>从延迟与轮数分布捕捞离群点，按高准度行为特征聚类，精读 20 条核验 70%-80% 纯度后再用语义搜索扩展。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="322" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="18" y="22" width="180" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 18 60.0 L 18 28.0 Q 18 22 24.0 22 L 192.0 22 Q 198 22 198 28.0 L 198 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="108.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. 分布与离群点</text>
+  <text x="108.0" y="98.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">绘制延迟与轮数分布</text>
+  <text x="108.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">Tukey IQR 捕捞长尾</text>
+  <text x="108.0" y="150.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">(&gt; 1821 ms 检出 26 条)</text>
+  <polyline data-role="connector" points="198,100 220,100" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="222" y="22" width="180" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 222 60.0 L 222 28.0 Q 222 22 228.0 22 L 396.0 22 Q 402 22 402 28.0 L 402 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="312.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">2. 行为特征聚类</text>
+  <text x="312.0" y="98.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">提取轨迹行为摘要</text>
+  <text x="312.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_3">(校验准确率 93.3%)</text>
+  <text x="312.0" y="150.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">避开原始提问主题聚类</text>
+  <polyline data-role="connector" points="402,100 424,100" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_5" data-role="box" x="426" y="22" width="178" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_6" data-role="box" d="M 426 60.0 L 426 28.0 Q 426 22 432.0 22 L 598.0 22 Q 604 22 604 28.0 L 604 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="515.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">3. 精读 20 条核验</text>
+  <text x="515.0" y="98.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">每簇抽读 20 条轨迹</text>
+  <text x="515.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">写下可检验故障判据</text>
+  <text x="515.0" y="150.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">核查纯度 ≥ 70%–80%</text>
+  <polyline data-role="connector" points="604,100 626,100" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <rect id="box_7" data-role="box" x="628" y="22" width="174" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 628 60.0 L 628 28.0 Q 628 22 634.0 22 L 796.0 22 Q 802 22 802 28.0 L 802 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="715.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">4. 确认与扩展</text>
+  <text x="715.0" y="98.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">达标类别纳入故障清单</text>
+  <text x="715.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">语义搜索定位全量影响</text>
+  <text x="715.0" y="150.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">单变量实验验证因果</text>
+  <polyline data-role="connector" points="515,178 515,224" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_9" data-role="box" x="160" y="226" width="508" height="74" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="414.0" y="257.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_9">混杂簇退回重分（如簇 3 实测纯度仅 40.0% &lt; 70%）</text>
+  <text x="414.0" y="280.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_9">细化行为特征定义后重新聚类，不直接采信自动聚类标签</text>
+  <polyline data-role="connector" points="312,226 312,180" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+</svg>

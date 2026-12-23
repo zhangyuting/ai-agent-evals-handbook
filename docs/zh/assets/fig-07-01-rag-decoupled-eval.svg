@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" role="img">
+  <title>RAG 检索阶段与生成阶段的解耦评估体系</title>
+  <desc>将用户提问到检索文档块与检索文档块到最终生成回答分开评估，精准区分检索漏召与生成幻觉。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="356" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="24" y="24" width="196" height="84" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="122.0" y="60.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="16.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">用户提问（Query）</text>
+  <text x="122.0" y="83.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">例：2026 多区域赔付上限</text>
+  <polyline data-role="connector" points="220,66 262,66" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_2" data-role="box" x="264" y="24" width="246" height="84" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="387.0" y="60.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="16.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">检索与重排（Retriever）</text>
+  <text x="387.0" y="83.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_2">召回 Top-k 候选块（256 token）</text>
+  <polyline data-role="connector" points="510,66 550,66" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="552" y="24" width="244" height="84" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="674.0" y="60.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="16.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">生成模型（Generator）</text>
+  <text x="674.0" y="83.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">依据检索上下文合成回答</text>
+  <polyline data-role="connector" points="387,108 387,134 212,134 212,158" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arrow-cyan)" />
+  <polyline data-role="connector" points="674,108 674,134 612,134 612,158" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arrow-cyan)" />
+  <rect id="box_4" data-role="box" x="20" y="160" width="384" height="174" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_5" data-role="box" d="M 20 198.0 L 20 166.0 Q 20 160 26.0 160 L 398.0 160 Q 404 160 404 166.0 L 404 198.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="212.0" y="184.775" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">阶段一：评估检索质量（召回片段是否找对）</text>
+  <text x="212.0" y="230.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">Recall@k / Precision@k：集合召回覆盖度</text>
+  <text x="212.0" y="257.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">MRR：首条命中文档排在第几位</text>
+  <text x="212.0" y="284.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">NDCG@k：兼顾分级相关性与排序位置折损</text>
+  <text x="212.0" y="311.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_4">最优分块实测：Recall@5 = 0.9583，NDCG@5 = 0.7651</text>
+  <rect id="box_6" data-role="box" x="420" y="160" width="380" height="174" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_7" data-role="box" d="M 420 198.0 L 420 166.0 Q 420 160 426.0 160 L 794.0 160 Q 800 160 800 166.0 L 800 198.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="610.0" y="184.775" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">阶段二：评估生成质量（三元组与替换测试）</text>
+  <text x="610.0" y="230.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">上下文相关性：召回片段是否包含有效依据</text>
+  <text x="610.0" y="257.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">回答忠实度：是否严格依据片段、无凭空编造</text>
+  <text x="610.0" y="284.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">回答切题度：是否正面解答用户的核心问题</text>
+  <text x="610.0" y="311.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_6">上下文替换测试：检验套用旧记忆（35.0% → 0.0%）</text>
+</svg>

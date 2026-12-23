@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" role="img">
+  <title>工具调用的四阶段解耦评估流水线</title>
+  <desc>沿着工具选择、参数生成、工具执行与结果解读四个阶段分别设置独立检查点。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="312" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="18.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 18.0 60.0 L 18.0 28.0 Q 18.0 22 24.0 22 L 190.0 22 Q 196.0 22 196.0 28.0 L 196.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="107.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">① 工具选择</text>
+  <text x="107.0" y="87.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">理解意图与自主边界</text>
+  <text x="107.0" y="110.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">挑选合适授权工具</text>
+  <polyline data-role="connector" points="196.0,75 218.0,75" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="107.0,128 107.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="18.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="107.0" y="205.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_3">核心检查点</text>
+  <text x="107.0" y="231.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">漏调或误调高危写工具</text>
+  <text x="107.0" y="257.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">MCP 40→6 白名单裁剪</text>
+  <rect id="box_4" data-role="box" x="220.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_5" data-role="box" d="M 220.0 60.0 L 220.0 28.0 Q 220.0 22 226.0 22 L 392.0 22 Q 398.0 22 398.0 28.0 L 398.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="309.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">② 参数生成</text>
+  <text x="309.0" y="87.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">构造结构化 JSON</text>
+  <text x="309.0" y="110.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">填充标识符与筛选条件</text>
+  <polyline data-role="connector" points="398.0,75 420.0,75" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="309.0,128 309.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_6" data-role="box" x="220.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="309.0" y="205.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_6">核心检查点</text>
+  <text x="309.0" y="231.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">Pydantic 类型与格式校验</text>
+  <text x="309.0" y="257.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">遗漏条件与接口字段变更</text>
+  <rect id="box_7" data-role="box" x="422.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 422.0 60.0 L 422.0 28.0 Q 422.0 22 428.0 22 L 594.0 22 Q 600.0 22 600.0 28.0 L 600.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="511.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">③ 工具执行</text>
+  <text x="511.0" y="87.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">请求宿主或远端服务</text>
+  <text x="511.0" y="110.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">返回状态码与数据载荷</text>
+  <polyline data-role="connector" points="600.0,75 622.0,75" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="511.0,128 511.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_9" data-role="box" x="422.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="511.0" y="205.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_9">核心检查点</text>
+  <text x="511.0" y="231.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_9">接口超时与运行时异常</text>
+  <text x="511.0" y="257.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_9">空返回列表 [] 显式识别</text>
+  <rect id="box_10" data-role="box" x="624.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_11" data-role="box" d="M 624.0 60.0 L 624.0 28.0 Q 624.0 22 630.0 22 L 796.0 22 Q 802.0 22 802.0 28.0 L 802.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="713.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_10">④ 结果解读</text>
+  <text x="713.0" y="87.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_10">提取关键指标与警告</text>
+  <text x="713.0" y="110.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_10">决定下一步或回复用户</text>
+  <polyline data-role="connector" points="713.0,128 713.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_12" data-role="box" x="624.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="713.0" y="205.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_12">核心检查点</text>
+  <text x="713.0" y="231.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_12">忽略 CRITICAL 运维警告</text>
+  <text x="713.0" y="257.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_12">赔付上限算术与舍入核验</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" role="img">
+  <title>Four-Stage Decoupled Tool-Calling Evaluation Pipeline</title>
+  <desc>Set independent verification checkpoints across Tool Selection, Argument Generation, Execution, and Output Handling.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="312" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="18.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 18.0 60.0 L 18.0 28.0 Q 18.0 22 24.0 22 L 190.0 22 Q 196.0 22 196.0 28.0 L 196.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="107.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. Tool Selection</text>
+  <text x="107.0" y="87.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">Match intent &amp; agency</text>
+  <text x="107.0" y="110.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">Pick authorized tool</text>
+  <polyline data-role="connector" points="196.0,75 218.0,75" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="107.0,128 107.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="18.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="107.0" y="205.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_3">Key Checkpoints</text>
+  <text x="107.0" y="231.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">Omitted/premature write</text>
+  <text x="107.0" y="257.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">MCP 40→6 allowlist</text>
+  <rect id="box_4" data-role="box" x="220.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_5" data-role="box" d="M 220.0 60.0 L 220.0 28.0 Q 220.0 22 226.0 22 L 392.0 22 Q 398.0 22 398.0 28.0 L 398.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="309.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">2. Arg Generation</text>
+  <text x="309.0" y="87.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">Build structured JSON</text>
+  <text x="309.0" y="110.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_4">Fill IDs &amp; query filters</text>
+  <polyline data-role="connector" points="398.0,75 420.0,75" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="309.0,128 309.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_6" data-role="box" x="220.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="309.0" y="205.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_6">Key Checkpoints</text>
+  <text x="309.0" y="231.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">Pydantic schema check</text>
+  <text x="309.0" y="257.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">Dropped filters &amp; drift</text>
+  <rect id="box_7" data-role="box" x="422.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 422.0 60.0 L 422.0 28.0 Q 422.0 22 428.0 22 L 594.0 22 Q 600.0 22 600.0 28.0 L 600.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="511.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">3. Tool Execution</text>
+  <text x="511.0" y="87.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">Call host or remote API</text>
+  <text x="511.0" y="110.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">Return status &amp; payload</text>
+  <polyline data-role="connector" points="600.0,75 622.0,75" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="511.0,128 511.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_9" data-role="box" x="422.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="511.0" y="205.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_9">Key Checkpoints</text>
+  <text x="511.0" y="231.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_9">Timeouts &amp; 5xx errors</text>
+  <text x="511.0" y="257.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_9">Silent empty [] handling</text>
+  <rect id="box_10" data-role="box" x="624.0" y="22" width="178.0" height="106" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_11" data-role="box" d="M 624.0 60.0 L 624.0 28.0 Q 624.0 22 630.0 22 L 796.0 22 Q 802.0 22 802.0 28.0 L 802.0 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="713.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_10">4. Output Handling</text>
+  <text x="713.0" y="87.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_10">Read metrics &amp; alerts</text>
+  <text x="713.0" y="110.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_10">Plan next step or reply</text>
+  <polyline data-role="connector" points="713.0,128 713.0,162" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <rect id="box_12" data-role="box" x="624.0" y="164" width="178.0" height="124" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="713.0" y="205.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_12">Key Checkpoints</text>
+  <text x="713.0" y="231.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_12">Ignored CRITICAL alerts</text>
+  <text x="713.0" y="257.5" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_12">SLA cap math &amp; rounding</text>
+</svg>

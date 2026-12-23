@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 262" role="img">
+  <title>Analyze-Measure-Improve 评估与改进闭环</title>
+  <desc>从误差分析起步，建立可信度量，再针对瓶颈实施改进并持续回流生产新样本。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="262" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="24" y="22" width="232" height="148" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 24 60.0 L 24 28.0 Q 24 22 30.0 22 L 250.0 22 Q 256 22 256 28.0 L 256 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="140.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. 分析（Analyze）</text>
+  <text x="140.0" y="96.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">抽样或合成初始轨迹</text>
+  <text x="140.0" y="120.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">开放式编码定位真实故障</text>
+  <text x="140.0" y="144.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">（对应第 3–4 章）</text>
+  <polyline data-role="connector" points="256,96 292,96" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="294" y="22" width="232" height="148" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 294 60.0 L 294 28.0 Q 294 22 300.0 22 L 520.0 22 Q 526 22 526 28.0 L 526 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="410.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">2. 度量（Measure）</text>
+  <text x="410.0" y="96.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">代码检查与二元评委校验</text>
+  <text x="410.0" y="120.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">统计纠偏估计真实成功率</text>
+  <text x="410.0" y="144.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">（对应第 5–8 章）</text>
+  <polyline data-role="connector" points="526,96 562,96" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_5" data-role="box" x="564" y="22" width="232" height="148" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_6" data-role="box" d="M 564 60.0 L 564 28.0 Q 564 22 570.0 22 L 790.0 22 Q 796 22 796 28.0 L 796 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="680.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">3. 改进（Improve）</text>
+  <text x="680.0" y="96.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">优化提示词、检索与级联</text>
+  <text x="680.0" y="120.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">CI 回归、护栏与在线监控</text>
+  <text x="680.0" y="144.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_5">（对应第 9–12 章）</text>
+  <polyline data-role="connector" points="680,170 680,232 140,232 140,172" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <text x="410" y="218" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle">线上分布漂移与新暴露的长尾故障，触发下一轮误差分析</text>
+</svg>

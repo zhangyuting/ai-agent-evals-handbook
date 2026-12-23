@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 332" role="img">
+  <title>维度—元组—自然查询二阶段冷启动流程</title>
+  <desc>先定义正交业务维度并组合为结构化元组，再逐条转化为自然提问，避免冷启动数据同质化。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="332" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="18" y="20" width="246" height="198" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 18 58.0 L 18 26.0 Q 18 20 24.0 20 L 258.0 20 Q 264 20 264 26.0 L 264 58.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="141.0" y="44.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. 定义正交业务维度</text>
+  <text x="141.0" y="101.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">功能（4 类）：赔付 · 排障 · 指标…</text>
+  <text x="141.0" y="129.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">层级（3 类）：免费 · 成长 · 白金</text>
+  <text x="141.0" y="157.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">形态（3 类）：明确 · 模糊 · 对抗</text>
+  <text x="141.0" y="185.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_1">组合空间：4 × 3 × 3 = 36 种元组</text>
+  <polyline data-role="connector" points="264,119 290,119" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="292" y="20" width="232" height="198" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 292 58.0 L 292 26.0 Q 292 20 298.0 20 L 518.0 20 Q 524 20 524 26.0 L 524 58.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="408.0" y="44.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">2. 采样结构化元组</text>
+  <rect id="box_5" data-role="box" x="310" y="74" width="196" height="126" rx="6.0" fill="#F3F4F6" stroke="#8C959F" stroke-width="1.4" />
+  <text x="408.0" y="106.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">元组样本 #14</text>
+  <text x="408.0" y="130.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">特性：指标异常排查</text>
+  <text x="408.0" y="154.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">层级：成长层客户</text>
+  <text x="408.0" y="178.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">形态：输入含糊（旧简称）</text>
+  <polyline data-role="connector" points="524,119 552,119" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_6" data-role="box" x="554" y="20" width="248" height="198" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_7" data-role="box" d="M 554 58.0 L 554 26.0 Q 554 20 560.0 20 L 796.0 20 Q 802 20 802 26.0 L 802 58.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="678.0" y="44.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">3. 转化为自然提问</text>
+  <text x="678.0" y="104.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">“帮我查下 auth-gateway</text>
+  <text x="678.0" y="130.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">最近是不是又抖了，客户在</text>
+  <text x="678.0" y="156.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">群里一直催要排查结果。”</text>
+  <text x="678.0" y="182.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_6">扩展生成 120 条贴近真实分布的查询</text>
+  <rect id="box_8" data-role="box" x="20" y="244" width="780" height="68" rx="6" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="215" y="273" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#57606A" text-anchor="middle" data-parent="box_8">单步直出法（严重同质化）</text>
+  <text x="215" y="297" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_8">去重二元词组比：2.86%（0.0286）</text>
+  <line data-role="divider" x1="410" y1="256" x2="410" y2="300" stroke="#8C959F" stroke-width="1.2" />
+  <text x="605" y="273" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_8">二阶段元组法（OpsPilot 实测）</text>
+  <text x="605" y="297" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_8">去重二元词组比：26.30%（0.2630，提升 9.2 倍）</text>
+</svg>

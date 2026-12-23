@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 352" role="img">
+  <title>CI 黄金集、毫秒同步护栏与异步 CD 监控组成的持续改进飞轮</title>
+  <desc>上线前用黄金集拦截已知退化，实时请求串联亚毫秒代码护栏，旁路抽样运行校准评委并将新故障回流。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="352" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="22" y="22" width="232" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 22 60.0 L 22 28.0 Q 22 22 28.0 22 L 248.0 22 Q 254 22 254 28.0 L 254 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="138.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. 发版前 CI 门禁</text>
+  <text x="138.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">100–200 条黄金数据集</text>
+  <text x="138.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">上线前拦截已知回归缺陷</text>
+  <text x="138.0" y="151.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">防测试集泄漏与固定模型版本</text>
+  <polyline data-role="connector" points="254,100 292,100" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="294" y="22" width="232" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 294 60.0 L 294 28.0 Q 294 22 300.0 22 L 520.0 22 Q 526 22 526 28.0 L 526 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="410.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">2. 实时同步护栏</text>
+  <text x="410.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_3">确定性代码检查（0.38 ms）</text>
+  <text x="410.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">误报率 0.40%（严控 &lt; 1%）</text>
+  <text x="410.0" y="151.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">拦截 98.0% 注入与越权载荷</text>
+  <polyline data-role="connector" points="526,100 564,100" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_5" data-role="box" x="566" y="22" width="232" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_6" data-role="box" d="M 566 60.0 L 566 28.0 Q 566 22 572.0 22 L 792.0 22 Q 798 22 798 28.0 L 798 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="682.0" y="46.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">3. 异步 CD 在线监控</text>
+  <text x="682.0" y="97.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">全量采集生产运行轨迹</text>
+  <text x="682.0" y="124.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">每日异步抽样 1%–5% 流量</text>
+  <text x="682.0" y="151.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_5">Rogan-Gladen 跟踪质量下界</text>
+  <rect id="box_7" data-role="box" x="170" y="224" width="480" height="104" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="410.0" y="256.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_7">4. 故障回流与黄金集扩充飞轮</text>
+  <text x="410.0" y="281.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">护栏触发、点踩信号与置信下界告警进入人工审阅队列</text>
+  <text x="410.0" y="306.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">提炼新故障模式 → 补充代表性样本回流至 CI 黄金数据集</text>
+  <polyline data-role="connector" points="682,178 682,276 652,276" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <polyline data-role="connector" points="170,276 138,276 138,180" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+</svg>

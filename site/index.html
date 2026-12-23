@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>AI Agent Evaluation Engineering · AI Agent 评估工程 — Yuting (v1.0)</title>
+  <meta name="description" content="Bilingual open-source engineering monograph on AI Agent evaluation by Yuting (v1.0, December 2026) — Print PDF, EPUB 3.0, 3 live simulators, and 6 deterministic Python labs.">
+  <meta name="keywords" content="AI Agent Evaluation, LLM Evals, LLM-as-a-Judge, Rogan-Gladen, Error Analysis, RAG Evaluation, MCP Tool Use, Guardrails, Model Cascades, AI Agent 评估工程, 大模型评估">
+  <meta name="author" content="Yuting">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="AI Agent Evaluation Engineering · AI Agent 评估工程">
+  <meta property="og:description" content="Open-source bilingual monograph by Yuting (v1.0, December 2026) with Print PDF, EPUB 3.0, 3 live browser simulators, and 6 deterministic Python evaluation labs.">
+  <meta property="og:image" content="assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f3d4c'/%3E%3Crect x='12' y='12' width='14' height='14' rx='2' fill='%23008b8b'/%3E%3Crect x='30' y='12' width='22' height='14' rx='2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Crect x='12' y='30' width='22' height='10' rx='2' fill='%23ffffff' fill-opacity='0.35'/%3E%3Crect x='38' y='30' width='14' height='10' rx='2' fill='%23f97316'/%3E%3Cline x1='12' y1='50' x2='52' y2='50' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='39' cy='50' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Book", "name": "AI Agent Evaluation Engineering: From Error Analysis and Statistical Calibration to Production Improvement", "alternateName": "AI Agent 评估工程：从误差分析、统计校准到生产级持续改进", "author": {"@type": "Person", "name": "Yuting"}, "inLanguage": ["en", "zh-CN"], "bookEdition": "v1.0", "datePublished": "2026-12-22", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "keywords": "AI Agent Evaluation, LLM Evals, LLM-as-a-Judge, Rogan-Gladen, Error Analysis, RAG Evaluation, MCP Tool Use, Guardrails, Model Cascades"}, {"@type": "SoftwareSourceCode", "name": "OpsPilot Deterministic AI Agent Evaluation Lab Suite", "programmingLanguage": "Python 3.12", "author": {"@type": "Person", "name": "Yuting"}, "license": "https://opensource.org/licenses/MIT", "version": "1.0.0"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you evaluate an AI agent before you have production traffic?", "acceptedAnswer": {"@type": "Answer", "text": "Use two-step Dimension-by-Tuple query synthesis instead of naive prompting to prevent mode collapse (lifting distinct bigram diversity from 2.86% to 26.30%), run full execution traces, perform symptom-first open coding, and consolidate recurring failures into a binary axial matrix until theoretical saturation (around 80-100 traces)."}}, {"@type": "Question", "name": "How do you statistically calibrate an LLM-as-a-Judge before gating a release?", "acceptedAnswer": {"@type": "Answer", "text": "Use an inverted zero-leakage data split (15% train, 42.5% dev, 42.5% test) to measure prevalence-invariant TPR and TNR on held-out human labels, then apply Rogan-Gladen prevalence correction with a 20,000-resample Bootstrap 95% confidence interval and gate release on the lower confidence bound rather than the raw observed pass rate."}}, {"@type": "Question", "name": "How do you diagnose multi-step tool-calling failures in complex AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Enforce least-privilege MCP tool allowlists (e.g., scoping 40 endpoints down to 6 authorized tools), audit each call across four stages (selection, arguments, execution, output handling), and aggregate first-failure traces into a 2D State-Transition Failure Heatmap to localize structural bottlenecks."}}, {"@type": "Question", "name": "How do you reduce AI agent inference cost without sacrificing production accuracy?", "acceptedAnswer": {"@type": "Answer", "text": "Follow a three-tier ladder (prompt specification, workflow/context purification, fine-tuning), pin static system prefixes to exploit KV prompt caching (-78.55% input cost), and deploy offline logprobs-calibrated Model Cascades that route high-confidence traffic to smaller models while escalating uncertain cases (-61.0% cost at 96.8% oracle agreement)."}}]}]}</script>
+  <style>
+/* ==========================================================================
+   AI Agent Evaluation Engineering — Online Reader & Interactive Workbench CSS
+   Modeled on ElegantBook Cyan (#008B8B) + Modern Web Guidance Best Practices
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ElegantBook Cyan Palette (Light Soft Paper / Dark Calm Obsidian) */
+  --bg-page: light-dark(#fcfbf9, #111618);
+  --bg-elevated: light-dark(#ffffff, #161c1f);
+  --bg-subtle: light-dark(#f4f5f6, #1b2226);
+  --code-bg: light-dark(#f6f8fa, #161b22);
+  --inline-code-bg: light-dark(#f1f3f5, #21262d);
+
+  --ink: light-dark(#1f2328, #e6edf3);
+  --ink-secondary: light-dark(#374151, #c9d1d9);
+  --muted: light-dark(#57606a, #8b949e);
+
+  --border: light-dark(#d0d7de, #30363d);
+  --border-strong: light-dark(#afb8c1, #484f58);
+
+  --accent: light-dark(#008b8b, #2dd4bf);
+  --accent-hover: light-dark(#006d6d, #5eead4);
+  --accent-light: light-dark(#e6f4f4, #142828);
+  --table-th: light-dark(#e0f2f2, #172e2e);
+
+  /* Semantic Status Tokens for Interactive Labs */
+  --pass: light-dark(#0f766e, #34d399);
+  --pass-bg: light-dark(#e6f7f5, #112924);
+  --fail: light-dark(#b91c1c, #f87171);
+  --fail-bg: light-dark(#fef2f2, #2d1618);
+  --warn: light-dark(#b45309, #fbbf24);
+  --warn-bg: light-dark(#fffbeb, #2b2111);
+
+  /* SVG Chart Tokens for Live Simulators */
+  --svg-bg: light-dark(#ffffff, #161c1f);
+  --svg-subtle: light-dark(#f6f8fa, #1b2226);
+  --svg-ink: light-dark(#1f2328, #e6edf3);
+  --svg-muted: light-dark(#57606a, #8b949e);
+  --svg-border: light-dark(#afb8c1, #484f58);
+  --svg-hairline: light-dark(#d0d7de, #30363d);
+  --svg-accent: light-dark(#008b8b, #2dd4bf);
+  --svg-accent-soft: light-dark(#e0f2f2, #142828);
+  --svg-pass: light-dark(#0f766e, #34d399);
+  --svg-pass-bg: light-dark(#e6f7f5, #112924);
+  --svg-fail: light-dark(#b91c1c, #f87171);
+  --svg-fail-bg: light-dark(#fef2f2, #2d1618);
+  --svg-warn: light-dark(#b45309, #fbbf24);
+
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+
+  --topbar-h: 3.35rem;
+  --sidebar-w: 19.5rem;
+  --measure: 50rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.78;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Refined English Monograph Prose Typography */
+html[lang="en"] .chapter-section {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+html[lang="en"] .chapter-section h1,
+html[lang="en"] .chapter-section h2,
+html[lang="en"] .chapter-section h3,
+html[lang="en"] .chapter-section h4,
+html[lang="en"] .chapter-section th,
+html[lang="en"] .chapter-section p.table-caption,
+html[lang="en"] .chapter-section figcaption,
+html[lang="en"] .chapter-section blockquote.callout-roadmap,
+html[lang="en"] .chapter-section .web-only-simulator {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── 1. Reading Progress Bar ────────────────────────────────────────────── */
+@keyframes grow-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+#reading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background-color: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 200;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  #reading-progress {
+    animation: grow-progress linear;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* ── 2. Sticky Top Reader Bar ───────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  block-size: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 1.25rem;
+  background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--border);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+  min-inline-size: 0;
+}
+
+.topbar-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  padding: 0.14rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.topbar-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.btn-chrome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.68rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.btn-chrome:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-chrome-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-chrome-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+#mobile-toc-open {
+  display: none;
+}
+
+/* ── 3. Two-Column Book Reader Layout & Sticky Collapsible TOC ──────────── */
+.book-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  max-inline-size: 90rem;
+  margin-inline: auto;
+}
+
+body.toc-collapsed .book-layout {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.toc-sidebar {
+  position: sticky;
+  inset-block-start: var(--topbar-h);
+  block-size: calc(100dvh - var(--topbar-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-inline-end: 1px solid var(--border);
+  padding: 1.15rem 0.95rem 2.5rem;
+  background-color: var(--bg-page);
+  scrollbar-width: thin;
+}
+
+body.toc-collapsed .toc-sidebar {
+  display: none;
+}
+
+.toc-part-group {
+  margin-block-end: 1rem;
+}
+
+.toc-part-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 0.25rem 0.45rem;
+  margin-block-end: 0.25rem;
+}
+
+.toc-nav {
+  scroll-target-group: auto;
+}
+
+.toc-chapter-details {
+  margin-block-end: 0.25rem;
+}
+
+.toc-chapter-details > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.34rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.toc-chapter-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-chapter-details > summary:hover {
+  background-color: var(--bg-subtle);
+  color: var(--accent);
+}
+
+.toc-chapter-details > summary::after {
+  content: "▾";
+  font-size: 0.72rem;
+  color: var(--muted);
+  transition: transform 150ms ease;
+}
+
+.toc-chapter-details:not([open]) > summary::after {
+  transform: rotate(-90deg);
+}
+
+.toc-ch-prefix {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.78rem;
+  margin-inline-end: 0.35rem;
+}
+
+.toc-sec-list {
+  list-style: none;
+  margin: 0.15rem 0 0.45rem 0.6rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid var(--border);
+}
+
+.toc-sec-list a {
+  display: block;
+  padding: 0.22rem 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.toc-sec-list a:hover {
+  color: var(--accent);
+  background-color: var(--bg-subtle);
+}
+
+.toc-sec-list a:target-current,
+.toc-sec-list a.target-current {
+  color: var(--accent);
+  font-weight: 600;
+  background-color: var(--accent-light);
+}
+
+/* ── 4. Mobile <dialog> Drawer ──────────────────────────────────────────── */
+dialog.Drawer {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  max-block-size: 100dvh;
+  max-inline-size: min(22rem, 88vw);
+  inline-size: 100%;
+  block-size: 100dvh;
+}
+
+dialog.Drawer::backdrop {
+  background: rgb(0 0 0 / 0.42);
+}
+
+.Drawer-sheet {
+  block-size: 100%;
+  overflow-y: auto;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  border-inline-end: 1px solid var(--border);
+  padding: 1rem;
+}
+
+.Drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 0.75rem;
+  margin-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+@media (max-width: 1024px) {
+  .book-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc-sidebar,
+  #desktop-toc-toggle {
+    display: none;
+  }
+  #mobile-toc-open {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-badge {
+    display: none;
+  }
+}
+
+/* ── 5. Main Book Reading Column ────────────────────────────────────────── */
+.monograph-main {
+  min-inline-size: 0;
+  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+}
+
+.monograph-container {
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+
+/* Book Hero Header */
+.book-hero {
+  text-align: center;
+  padding: 1.5rem 0 2.4rem;
+  margin-block-end: 2.6rem;
+  border-block-end: 2px solid var(--accent);
+}
+
+.book-hero-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-block-end: 0.65rem;
+}
+
+.book-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink);
+  margin: 0 0 0.65rem 0;
+}
+
+.book-hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 auto 1.4rem;
+  max-inline-size: 38rem;
+}
+
+.book-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-block-end: 1.4rem;
+}
+
+.book-hero-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Part Divider Banner in Web Stream */
+.web-part-divider {
+  margin: 3.6rem 0 2.2rem;
+  padding: 1.6rem 1.5rem;
+  background-color: var(--accent-light);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.web-part-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-block-end: 0.35rem;
+}
+
+.web-part-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.5rem 0;
+}
+
+.web-part-lead {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  max-inline-size: 40rem;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Chapter Section & ElegantBook Headings */
+.chapter-section {
+  margin-block-end: 4.2rem;
+  padding-block-start: 1.2rem;
+}
+
+.chapter-section + .chapter-section {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 2.8rem;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+h1.chapter-heading {
+  font-size: clamp(1.65rem, 2.6vw, 2.05rem);
+  margin: 0.4rem 0 1.6rem 0;
+  padding-block-end: 0.55rem;
+  border-block-end: 2px solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+h1.chapter-heading .section-header-number {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  margin-block-end: 0.35rem;
+}
+
+.chapter-section h2 {
+  font-size: 1.38rem;
+  color: var(--ink);
+  margin: 2.1rem 0 0.85rem;
+  padding-block-end: 0.3rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.chapter-section h3 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin: 1.6rem 0 0.6rem;
+  padding-inline-start: 0.45rem;
+}
+
+.chapter-section h4 {
+  font-size: 1.02rem;
+  color: var(--muted);
+  margin: 1.25rem 0 0.45rem;
+}
+
+.section-header-number {
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-inline-end: 0.42em;
+}
+
+.chapter-section p {
+  margin: 0 0 0.95rem 0;
+}
+
+.chapter-section a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.chapter-section ul,
+.chapter-section ol {
+  margin: 0.5rem 0 1rem;
+  padding-inline-start: 1.55rem;
+}
+
+.chapter-section li {
+  margin-block-end: 0.32rem;
+}
+
+/* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
+blockquote {
+  margin: 1.35rem 0;
+  padding: 0.9rem 1.25rem;
+  border-inline-start: 3.5px solid var(--accent);
+  background-color: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  font-style: normal;
+}
+
+blockquote.callout-roadmap {
+  background-color: light-dark(#f4fafa, #132224);
+  border: 1px solid light-dark(#c5e0e0, #234245);
+  border-block-start: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  font-size: 0.94rem;
+}
+
+blockquote.callout-insight {
+  background-color: light-dark(#f2f5f9, #151d28);
+  border: 1px solid light-dark(#dbe3ee, #28364a);
+  border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote.callout-practice {
+  background-color: light-dark(#e7f4f4, #142828);
+  border: 1px solid light-dark(#c2dfdf, #234245);
+  border-inline-start: 3.5px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote p {
+  margin: 0.4rem 0;
+}
+
+blockquote ul,
+blockquote ol {
+  margin: 0.35rem 0 0.45rem;
+}
+
+blockquote p:first-child { margin-block-start: 0; }
+blockquote p:last-child,
+blockquote ul:last-child,
+blockquote ol:last-child { margin-block-end: 0; }
+
+blockquote p.callout-ref {
+  margin-block-start: 0.6rem;
+  padding-block-start: 0.45rem;
+  border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* Figures & Single-Concept Vector SVGs */
+figure {
+  margin: 1.75rem 0;
+  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+figure img,
+figure svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin: 0 auto;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: center;
+  margin-block-start: 0.65rem;
+}
+
+/* Unbordered Soft Inline Code & Clean Code Blocks */
+code {
+  font-family: var(--font-mono);
+}
+
+p code,
+li code,
+td code,
+th code,
+blockquote code,
+figcaption code {
+  background-color: var(--inline-code-bg);
+  color: var(--ink);
+  padding: 0.1em 0.34em;
+  border-radius: 0.25em;
+  border: none;
+  font-size: 0.87em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+th code,
+td code.code-nowrap,
+.td-nowrap {
+  white-space: nowrap;
+}
+
+.code-block-wrapper {
+  position: relative;
+  margin: 1.15rem 0 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--code-bg);
+  overflow: hidden;
+}
+
+.copy-btn {
+  position: absolute;
+  inset-block-start: 0.45rem;
+  inset-inline-end: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  padding: 0.18rem 0.52rem;
+  color: var(--muted);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.82;
+}
+
+.copy-btn:hover,
+.copy-btn[data-copied="true"] {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.56;
+}
+
+.code-block-wrapper pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+/* Syntax Highlighting (Light & Dark Adaptive) */
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
+.highlight .nb, .highlight .bp { color: light-dark(#006b6b, #56d4dd); }
+.highlight .nf, .highlight .fm { color: light-dark(#6639ba, #d2a8ff); }
+.highlight .nc, .highlight .nn { color: light-dark(#0550ae, #79c0ff); font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd { color: light-dark(#0a3069, #a5d6ff); }
+.highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: light-dark(#953800, #ffa657); }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: light-dark(#6e7781, #8b949e); font-style: italic; }
+
+/* Tables (<= 5 Columns, Caption Above) */
+p.table-caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  margin: 1.4rem 0 0.45rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin: 0.45rem 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+}
+
+.table-wrapper table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  padding: 0.6rem 0.88rem;
+  border-block-end: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-wrapper th:last-child,
+.table-wrapper td:last-child {
+  border-inline-end: none;
+}
+
+.table-wrapper tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.table-wrapper th {
+  background-color: var(--table-th);
+  font-weight: 600;
+}
+
+.table-wrapper tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+}
+
+/* OpenType MathML Core & Textbook Equation Blocks */
+math {
+  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "TeX Gyre Pagella Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
+  line-height: 1.2;
+}
+
+math[display="inline"] {
+  display: math;
+  font-size: 1.02em;
+  padding: 0 0.08em;
+}
+
+.math-nowrap {
+  white-space: nowrap;
+}
+
+math[display="block"] {
+  display: block math;
+  math-style: normal;
+  font-size: 1.12em;
+}
+
+.math-display {
+  margin: 1.2rem 0 1.3rem;
+  padding: 0.85rem 1.25rem;
+  background-color: light-dark(#f8fbfb, #142123);
+  border: 1px solid light-dark(#d7e7e7, #243b3e);
+  border-inline-start: 3.5px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* ── 6. Web-Only Interactive Engineering Simulators (Ch 5, Ch 8, Ch 12) ─── */
+.web-only-simulator {
+  margin: 2.2rem 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  background-color: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.lab-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.15rem;
+  background-color: var(--accent-light);
+  border-block-end: 1px solid var(--border);
+}
+
+.lab-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.lab-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.14rem 0.48rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+.lab-seed-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.lab-body {
+  padding: 1.15rem 1.25rem;
+}
+
+.lab-desc {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0 0 1rem 0;
+  line-height: 1.65;
+}
+
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 1rem;
+}
+
+.lab-preset-btn {
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 0.34rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.lab-preset-btn:hover,
+.lab-preset-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.lab-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.9rem 1.2rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-block-end: 1rem;
+}
+
+.lab-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lab-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.lab-slider-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lab-slider-field input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.lab-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+}
+
+.lab-metric-card {
+  padding: 0.75rem 0.9rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.lab-metric-name {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-block-end: 0.25rem;
+}
+
+.lab-metric-num {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-metric-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-block-start: 0.2rem;
+}
+
+.verdict-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.verdict-pass {
+  background-color: var(--pass-bg);
+  color: var(--pass);
+  border: 1px solid var(--pass);
+}
+
+.verdict-fail {
+  background-color: var(--fail-bg);
+  color: var(--fail);
+  border: 1px solid var(--fail);
+}
+
+.verdict-warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn);
+}
+
+/* Interactive Heatmap Grid inside Web Simulator */
+.heatmap-grid-wrap {
+  overflow-x: auto;
+  margin-block-end: 1rem;
+}
+
+.heatmap-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.heatmap-table th,
+.heatmap-table td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.45rem;
+  text-align: center;
+}
+
+.heatmap-table th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.heatmap-table tbody th {
+  text-align: left;
+  padding-inline-start: 0.65rem;
+}
+
+.hm-cell-btn {
+  inline-size: 100%;
+  min-block-size: 2rem;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hm-cell-btn[aria-selected="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.trace-inspector {
+  padding: 0.95rem 1.05rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.trace-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-end: 0.6rem;
+  margin-block-end: 0.65rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.trace-step-grid {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+}
+
+.trace-kv {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.6rem;
+}
+
+.trace-k {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.book-footer {
+  margin-block-start: 4rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media print {
+  .topbar,
+  .toc-sidebar,
+  #reading-progress,
+  .web-only-simulator,
+  .copy-btn {
+    display: none !important;
+  }
+}
+
+    .hub-wrap {
+      max-inline-size: 64rem;
+      margin: 0 auto;
+      padding: calc(var(--topbar-h) + 2.4rem) 1.5rem 4rem;
+    }
+    .hub-hero {
+      text-align: center;
+      margin-block-end: 2.3rem;
+    }
+    .hub-emblem {
+      inline-size: 5rem;
+      block-size: 5rem;
+      margin: 0 auto 1.1rem;
+    }
+    .hub-emblem svg {
+      inline-size: 100%;
+      block-size: 100%;
+      display: block;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr));
+      gap: 1.5rem;
+      margin-block-end: 2rem;
+    }
+    .hub-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-block-start: 3.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.6rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+    .hub-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-block-end: 0.38rem;
+    }
+    .hub-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.46rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 0.38rem 0;
+      line-height: 1.3;
+    }
+    .hub-card-sub {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin: 0 0 0.8rem 0;
+      line-height: 1.55;
+    }
+    .hub-card-desc {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      line-height: 1.66;
+      margin: 0 0 0.85rem 0;
+    }
+    .hub-card-specs {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background-color: var(--bg-subtle);
+      border-radius: 5px;
+      padding: 0.42rem 0.65rem;
+    }
+    .hub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .hub-section {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem 1.55rem;
+      margin-block-end: 1.5rem;
+    }
+    .hub-section h2 {
+      font-size: 1.04rem;
+      margin: 0 0 0.9rem 0;
+      color: var(--ink);
+    }
+    .hub-labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 1rem;
+    }
+    .hub-lab-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .hub-lab-card strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.92rem;
+      margin-block-end: 0.25rem;
+    }
+    .hub-parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+      gap: 1rem;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+    .hub-parts-grid strong {
+      display: block;
+      color: var(--accent);
+      margin-block-end: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="topbar-brand" href="#hub-top">
+        <span class="topbar-badge">v1.0 · 2026.12</span>
+        <span class="topbar-title">AI Agent Evaluation Engineering · AI Agent 评估工程</span>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn-chrome btn-chrome-primary" href="en/index.html">English Reader</a>
+      <a class="btn-chrome btn-chrome-primary" href="zh/index.html">中文在线阅读</a>
+      <button type="button" class="btn-chrome" id="hub-theme-btn" aria-label="Toggle color theme">
+        <span id="hub-theme-lbl">Dark Mode · 深色</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="hub-wrap" id="hub-top">
+    <header class="hub-hero">
+      <div class="hub-emblem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Evaluation Engineering architectural mark">
+  <rect x="4" y="4" width="88" height="88" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="4" y="4" width="12" height="88" rx="6" fill="#0f3d4c"/>
+  <rect x="14" y="4" width="4" height="88" fill="#008b8b"/>
+  <!-- 3x3 micro matrix -->
+  <rect x="27" y="18" width="14" height="14" rx="2.5" fill="#d9f0f0"/>
+  <rect x="45" y="18" width="14" height="14" rx="2.5" fill="#008b8b"/>
+  <rect x="63" y="18" width="14" height="14" rx="2.5" fill="#eef6f7" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="27" y="36" width="14" height="14" rx="2.5" fill="#eef6f7" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="45" y="36" width="14" height="14" rx="2.5" fill="#0f3d4c"/>
+  <rect x="63" y="36" width="14" height="14" rx="2.5" fill="#fff5f0" stroke="#c2410c" stroke-width="1.5"/>
+  <!-- Confidence interval gate bar -->
+  <line x1="56" y1="60" x2="56" y2="82" stroke="#0f3d4c" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <line x1="29" y1="71" x2="77" y2="71" stroke="#008b8b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="71" r="4.5" fill="#0f3d4c"/>
+</svg></div>
+      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; INTERACTIVE LABS</div>
+      <h1 class="book-hero-title">AI Agent Evaluation Engineering</h1>
+      <p class="book-hero-subtitle">
+        From Error Analysis and Statistical Calibration to Production Improvement<br>
+        <span lang="zh-CN">AI Agent 评估工程：从误差分析、统计校准到生产级持续改进</span>
+      </p>
+      <div class="book-hero-meta">
+        By <strong>Yuting</strong> · v1.0 · December 2026 / 2026 年 12 月 · Inspired by <em>Evals for AI Engineers</em> (Shreya Shankar &amp; Hamel Husain)
+      </div>
+    </header>
+
+    <section class="hub-grid" aria-label="Language Editions">
+      <article class="hub-card" lang="en">
+        <div>
+          <div class="hub-card-kicker">ENGLISH EDITION · v1.0 · DECEMBER 2026</div>
+          <h2 class="hub-card-title">AI Agent Evaluation Engineering</h2>
+          <p class="hub-card-sub">From Error Analysis and Statistical Calibration to Production Improvement</p>
+          <p class="hub-card-desc">
+            Four parts and twelve chapters written in idiomatic engineering English: the Three Gulfs diagnostic framework, trace open &amp; axial coding, multi-annotator agreement, Rogan-Gladen calibrated judges, RAG &amp; multi-step tool heatmaps, sub-millisecond guardrails, and calibrated model cascades.
+          </p>
+          <div class="hub-card-specs">138 pp A4 PDF (1.3 MB) · EPUB 3.0 (306 KB) · 18 SVGs · 3 Live Simulators</div>
+        </div>
+        <div class="hub-actions">
+          <a class="btn-chrome btn-chrome-primary" href="en/index.html">Read Online (Interactive)</a>
+          <a class="btn-chrome" href="../dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf" target="_blank" rel="noopener">Print PDF</a>
+          <a class="btn-chrome" href="../dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub" download>EPUB 3.0</a>
+        </div>
+      </article>
+
+      <article class="hub-card" lang="zh-CN">
+        <div>
+          <div class="hub-card-kicker">简体中文版 · v1.0 · 2026 年 12 月</div>
+          <h2 class="hub-card-title">AI Agent 评估工程</h2>
+          <p class="hub-card-sub">从误差分析、统计校准到生产级持续改进</p>
+          <p class="hub-card-desc">
+            面向一线 AI Agent 开发者与架构师的四部分十二章完整方法论：涵盖三大鸿沟故障分诊、完整轨迹首错编码、评分准则拆分与一致性校准、Rogan-Gladen 置信区间门禁、RAG 与多步工具转移热力图、毫秒级护栏及离线校准模型级联。
+          </p>
+          <div class="hub-card-specs">122 页 A4 PDF (3.5 MB) · EPUB 3.0 (315 KB) · 18 幅矢量图 · 3 组交互实验台</div>
+        </div>
+        <div class="hub-actions">
+          <a class="btn-chrome btn-chrome-primary" href="zh/index.html">在线阅读（含交互实验台）</a>
+          <a class="btn-chrome" href="../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf" target="_blank" rel="noopener">下载印刷级 PDF</a>
+          <a class="btn-chrome" href="../dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub" download>下载 EPUB 3.0</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="hub-section" aria-label="Interactive Simulators">
+      <h2>Jump Straight Into the 3 Live Browser Simulators · 直达三组在线交互实验台</h2>
+      <div class="hub-labs-grid">
+        <div class="hub-lab-card">
+          <div>
+            <strong>Ch 5 · Rogan-Gladen 95% CI Launch Gate</strong>
+            Tune judge TPR/TNR and production sample size to inspect bias-corrected pass rates and launch-blocking lower bounds.<br>
+            <span lang="zh-CN">第 5 章：调节评委灵敏度/特异度与样本量，实时观察纠偏后的 95% 置信下界门禁。</span>
+          </div>
+          <div class="hub-actions">
+            <a class="btn-chrome" href="en/index.html#lab-widget-1">Open (EN)</a>
+            <a class="btn-chrome" href="zh/index.html#lab-widget-1">打开中文版</a>
+          </div>
+        </div>
+        <div class="hub-lab-card">
+          <div>
+            <strong>Ch 8 · 2D State-Transition Failure Heatmap</strong>
+            Compare OpsPilot v0.1 vs. v0.2 across all 6x6 agent transitions (76 failures → 21) and inspect hotspots interactively.<br>
+            <span lang="zh-CN">第 8 章：对比修复前后的 6×6 状态转移失败矩阵（76 次降至 21 次），交互定位故障热点。</span>
+          </div>
+          <div class="hub-actions">
+            <a class="btn-chrome" href="en/index.html#lab-widget-2">Open (EN)</a>
+            <a class="btn-chrome" href="zh/index.html#lab-widget-2">打开中文版</a>
+          </div>
+        </div>
+        <div class="hub-lab-card">
+          <div>
+            <strong>Ch 12 · Model Cascade Threshold Calibrator</strong>
+            Sweep confidence thresholds across proxy vs. frontier models to balance daily inference spend against oracle agreement.<br>
+            <span lang="zh-CN">第 12 章：滑动置信阈值，实时权衡每日推理成本降幅与端到端精度一致性。</span>
+          </div>
+          <div class="hub-actions">
+            <a class="btn-chrome" href="en/index.html#lab-widget-3">Open (EN)</a>
+            <a class="btn-chrome" href="zh/index.html#lab-widget-3">打开中文版</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section" aria-label="Four-Part Architecture">
+      <h2>Four-Part Monograph Architecture · 四部分十二章体系</h2>
+      <div class="hub-parts-grid">
+        <div>
+          <strong>Part I · Foundations (Ch 1–2)</strong>
+          Agent vs. application boundary, Three Gulfs compass, five agent components, and absolute vs. comparative evaluation.<br>
+          <span lang="zh-CN">第一部分 评估基础：系统边界、三大鸿沟与基础组件。</span>
+        </div>
+        <div>
+          <strong>Part II · Analyze (Ch 3–4)</strong>
+          Dimension-tuple synthesis, open &amp; axial trace coding, theoretical saturation, and multi-annotator criterion splitting.<br>
+          <span lang="zh-CN">第二部分 分析阶段：系统化误差分析与协同标注一致性。</span>
+        </div>
+        <div>
+          <strong>Part III · Measure (Ch 5–8)</strong>
+          Code assertions, Rogan-Gladen calibrated judges, multi-turn &amp; memory checks, decoupled RAG, and 2D tool failure heatmaps.<br>
+          <span lang="zh-CN">第三部分 度量阶段：自动评估器校准、多轮、RAG 与工具热力图。</span>
+        </div>
+        <div>
+          <strong>Part IV · Production (Ch 9–12)</strong>
+          CI golden sets, sub-millisecond guardrails, 30-second review UIs, trace EDA clustering, and calibrated model cascades.<br>
+          <span lang="zh-CN">第四部分 生产与持续改进：CI/CD 护栏、审阅界面、轨迹分析与级联降本。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const btn = document.getElementById("hub-theme-btn");
+    const lbl = document.getElementById("hub-theme-lbl");
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    function cur() {
+      const c = meta ? meta.content : "light dark";
+      return (c === "dark" || c === "light") ? c : (mql.matches ? "dark" : "light");
+    }
+    function sync() {
+      if (!lbl) return;
+      lbl.textContent = cur() === "dark" ? "Light Paper · 浅色" : "Dark Mode · 深色";
+    }
+    if (btn && meta) {
+      btn.addEventListener("click", function () {
+        const next = cur() === "dark" ? "light" : "dark";
+        meta.content = next;
+        try { localStorage.setItem("color-scheme", next); } catch (_) {}
+        sync();
+      });
+      mql.addEventListener("change", sync);
+      sync();
+    }
+  })();
+  </script>
+</body>
+</html>

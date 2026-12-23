@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 344" role="img">
+  <title>绝对评估与比较评估的两种基本结构</title>
+  <desc>左侧绝对评估对单条轨迹做独立 Pass/Fail 判定，右侧比较评估在成对输出间判相对优劣。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="344" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="20" y="18" width="378" height="308" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 20 58 L 20 24.0 Q 20 18 26.0 18 L 392.0 18 Q 398 18 398 24.0 L 398 58 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="209.0" y="43.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">绝对评估（逐条独立判定）</text>
+  <rect id="box_3" data-role="box" x="44" y="74" width="330" height="52" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="209.0" y="105.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">单条测试查询 + 完整运行轨迹</text>
+  <polyline data-role="connector" points="209,126 209,152" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_4" data-role="box" x="44" y="154" width="330" height="64" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="209.0" y="180.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">确定性代码检查 / 二元评委</text>
+  <text x="209.0" y="203.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_4">对照评分标准或参考答案独立判分</text>
+  <polyline data-role="connector" points="209,218 209,244" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_5" data-role="box" x="44" y="246" width="330" height="56" rx="6.0" fill="#E0F2F2" stroke="#008B8B" stroke-width="1.4" />
+  <text x="209.0" y="269.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.2" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">输出：Pass 或 Fail</text>
+  <text x="209.0" y="290.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">直接支撑 CI 回归门禁与线上通过率监控</text>
+  <rect id="box_6" data-role="box" x="422" y="18" width="378" height="308" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_7" data-role="box" d="M 422 58 L 422 24.0 Q 422 18 428.0 18 L 794.0 18 Q 800 18 800 24.0 L 800 58 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="611.0" y="43.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">比较评估（成对偏好选优）</text>
+  <rect id="box_8" data-role="box" x="446" y="74" width="154" height="52" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="523.0" y="105.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_8">候选系统 A 轨迹</text>
+  <rect id="box_9" data-role="box" x="622" y="74" width="154" height="52" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="699.0" y="105.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_9">候选系统 B 轨迹</text>
+  <polyline data-role="connector" points="523,126 523,152" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <polyline data-role="connector" points="699,126 699,152" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_10" data-role="box" x="446" y="154" width="330" height="64" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="611.0" y="180.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_10">成对偏好裁判（需交换左右防偏差）</text>
+  <text x="611.0" y="203.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_10">比较两条输出在开放表达上的相对好坏</text>
+  <polyline data-role="connector" points="611,218 611,244" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_11" data-role="box" x="446" y="246" width="330" height="56" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="611.0" y="269.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_11">输出：A 胜 / B 胜 / 平局</text>
+  <text x="611.0" y="290.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_11">适合模型选型排名，无法证明双方都已达标</text>
+</svg>

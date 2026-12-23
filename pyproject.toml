@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-evals-handbook"
+version = "1.0.0"
+description = "Bilingual AI Agent Evaluation Engineering Monograph & Runnable Deterministic Python Evaluation Suite (OpsPilot), inspired by Evals for AI Engineers (Shankar & Husain)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+authors = [
+    {name = "Yuting"},
+]
+keywords = [
+    "ai-agents",
+    "llm-evaluation",
+    "evals",
+    "llm-as-a-judge",
+    "rogan-gladen",
+    "rag-evaluation",
+    "mcp",
+    "model-cascades",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+live = [
+    "litellm>=1.40.0",
+]
+
+[project.urls]
+Homepage = "https://zhangyuting.github.io/ai-agent-evals-handbook/"
+Repository = "https://github.com/zhangyuting/ai-agent-evals-handbook"
+Documentation = "https://zhangyuting.github.io/ai-agent-evals-handbook/en/"
+Issues = "https://github.com/zhangyuting/ai-agent-evals-handbook/issues"
+
+[tool.setuptools.packages.find]
+include = ["examples*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "examples"]
+addopts = "-q"

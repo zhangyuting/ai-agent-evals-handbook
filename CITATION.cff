@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this monograph or the OpsPilot evaluation lab suite in your engineering work or research, please cite both this repository and Shreya Shankar & Hamel Husain's foundational book."
+title: "AI Agent Evaluation Engineering: From Error Analysis and Statistical Calibration to Production Improvement"
+type: software
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/zhangyuting/ai-agent-evals-handbook"
+url: "https://zhangyuting.github.io/ai-agent-evals-handbook/"
+authors:
+  - name: "Yuting"
+keywords:
+  - "AI Agents"
+  - "LLM Evaluation"
+  - "Error Analysis"
+  - "LLM-as-a-Judge"
+  - "Rogan-Gladen Bias Correction"
+  - "RAG Evaluation"
+  - "Model Context Protocol"
+  - "Model Cascades"
+abstract: >-
+  A bilingual (English and Simplified Chinese) engineering monograph and 100% deterministic,
+  offline-runnable Python evaluation lab suite built around OpsPilot, an enterprise cloud
+  incident and FinOps refund agent, applying and operationalizing the methodology of
+  Evals for AI Engineers.
+references:
+  - type: book
+    title: "Evals for AI Engineers"
+    authors:
+      - family-names: "Shankar"
+        given-names: "Shreya"
+      - family-names: "Husain"
+        given-names: "Hamel"
+    year: 2026

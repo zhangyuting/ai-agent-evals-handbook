@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 322" role="img">
+  <title>Exploratory Trace Data Analysis and Hypothesis Confirmation Workflow</title>
+  <desc>Hunt outliers via Tukey IQR, cluster validated behavioral features, read 20 traces to verify &gt;=70%-80% purity, then expand.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="322" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="18" y="22" width="180" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_2" data-role="box" d="M 18 60.0 L 18 28.0 Q 18 22 24.0 22 L 192.0 22 Q 198 22 198 28.0 L 198 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="108.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">1. Outliers &amp; IQR</text>
+  <text x="108.0" y="98.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">Plot latency &amp; turns</text>
+  <text x="108.0" y="124.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_1">Tukey IQR tail fence</text>
+  <text x="108.0" y="150.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">(&gt; 1821 ms: 26 traces)</text>
+  <polyline data-role="connector" points="198,100 220,100" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_3" data-role="box" x="222" y="22" width="180" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_4" data-role="box" d="M 222 60.0 L 222 28.0 Q 222 22 228.0 22 L 396.0 22 Q 402 22 402 28.0 L 402 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="312.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_3">2. Behavior Clusters</text>
+  <text x="312.0" y="98.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_3">Extract behavior tags</text>
+  <text x="312.0" y="124.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_3">(93.3% validated)</text>
+  <text x="312.0" y="150.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_3">Avoid raw topic clusters</text>
+  <polyline data-role="connector" points="402,100 424,100" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_5" data-role="box" x="426" y="22" width="178" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_6" data-role="box" d="M 426 60.0 L 426 28.0 Q 426 22 432.0 22 L 598.0 22 Q 604 22 604 28.0 L 604 60.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="515.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_5">3. 20-Trace Audit</text>
+  <text x="515.0" y="98.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">Read 20 traces/cluster</text>
+  <text x="515.0" y="124.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">Draft testable rule</text>
+  <text x="515.0" y="150.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.8" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">Purity ≥ 70%-80%</text>
+  <polyline data-role="connector" points="604,100 626,100" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <rect id="box_7" data-role="box" x="628" y="22" width="174" height="156" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_8" data-role="box" d="M 628 60.0 L 628 28.0 Q 628 22 634.0 22 L 796.0 22 Q 802 22 802 28.0 L 802 60.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="715.0" y="46.53" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="15.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_7">4. Confirm &amp; Scale</text>
+  <text x="715.0" y="98.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">Add to taxonomy</text>
+  <text x="715.0" y="124.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_7">Semantic search scope</text>
+  <text x="715.0" y="150.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_7">1-var causal check</text>
+  <polyline data-role="connector" points="515,178 515,224" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_9" data-role="box" x="160" y="226" width="508" height="74" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="414.0" y="257.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="14.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_9">Split Heterogeneous Clusters (Cluster 3 purity: 40.0% &lt; 70%)</text>
+  <text x="414.0" y="280.0" font-family='"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_9">Refine behavioral feature tags and re-cluster; do not trust raw IDs</text>
+  <polyline data-role="connector" points="312,226 312,180" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+</svg>

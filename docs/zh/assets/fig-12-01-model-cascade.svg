@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 352" role="img">
+  <title>模型级联的置信度阈值拦截与升级架构</title>
+  <desc>轻量 Proxy 模型先处理全部流量并计算置信度 c，高于 0.8818 的 65% 请求直接返回，其余 35% 升级至旗舰 Oracle 模型。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008B8B" />
+    </marker>
+  </defs>
+  <rect width="820" height="352" fill="#FFFFFF" />
+  <rect id="box_1" data-role="box" x="20" y="92" width="148" height="84" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <text x="94.0" y="128.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_1">线上请求流量</text>
+  <text x="94.0" y="151.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_1">10,000 条 / 天</text>
+  <polyline data-role="connector" points="168,134 198,134" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_2" data-role="box" x="200" y="72" width="206" height="124" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_3" data-role="box" d="M 200 110.0 L 200 78.0 Q 200 72 206.0 72 L 400.0 72 Q 406 72 406 78.0 L 406 110.0 Z" fill="#E0F2F2" stroke="#333333" stroke-width="1.4" />
+  <text x="303.0" y="96.95" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="17.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">轻量代理模型（Proxy）</text>
+  <text x="303.0" y="136.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_2">gpt-4o-mini (160 ms)</text>
+  <text x="303.0" y="158.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_2">生成候选结果并提取</text>
+  <text x="303.0" y="180.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_2">对数概率换算置信度 c</text>
+  <polyline data-role="connector" points="406,134 436,134" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_4" data-role="box" x="438" y="84" width="134" height="100" rx="6.0" fill="#F3F4F6" stroke="#008B8B" stroke-width="1.6" />
+  <text x="505.0" y="116.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="15.2" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_4">阈值判定</text>
+  <text x="505.0" y="139.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.8" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_4">t* = 0.8818</text>
+  <text x="505.0" y="162.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.5" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_4">(500 条留出校准)</text>
+  <polyline data-role="connector" points="505,84 505,58 596,58" fill="none" stroke="#008B8B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-cyan)" />
+  <rect id="box_5" data-role="box" x="598" y="16" width="202" height="88" rx="6.0" fill="#E0F2F2" stroke="#008B8B" stroke-width="1.4" />
+  <text x="699.0" y="43.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.2" font-weight="600" fill="#008B8B" text-anchor="middle" data-parent="box_5">c ≥ 0.8818（65.0% 流量）</text>
+  <text x="699.0" y="65.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_5">直接返回 Proxy 结果</text>
+  <text x="699.0" y="87.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_5">单跳延迟 160 ms</text>
+  <polyline data-role="connector" points="505,184 505,206 596,206" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" />
+  <rect id="box_6" data-role="box" x="598" y="150" width="202" height="108" rx="6.0" fill="#FFFFFF" stroke="#333333" stroke-width="1.4" />
+  <path id="hdr_7" data-role="box" d="M 598 188.0 L 598 156.0 Q 598 150 604.0 150 L 794.0 150 Q 800 150 800 156.0 L 800 188.0 Z" fill="#DEDEDE" stroke="#333333" stroke-width="1.4" />
+  <text x="699.0" y="174.775" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="16.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">升级旗舰模型（Oracle）</text>
+  <text x="699.0" y="207.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.0" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_6">c &lt; 0.8818（35.0% 流量）</text>
+  <text x="699.0" y="228.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.8" font-weight="400" fill="#24292F" text-anchor="middle" data-parent="box_6">gpt-4o 复核裁决</text>
+  <text x="699.0" y="249.0" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="13.6" font-weight="400" fill="#57606A" text-anchor="middle" data-parent="box_6">双跳延迟 1,960 ms</text>
+  <rect id="box_8" data-role="box" x="20" y="280" width="780" height="52" rx="6.0" fill="#F3F4F6" stroke="#333333" stroke-width="1.4" />
+  <text x="410.0" y="311.5" font-family='"Noto Sans CJK SC", "PingFang SC", "Source Han Sans SC", sans-serif' font-size="14.5" font-weight="600" fill="#24292F" text-anchor="middle" data-parent="box_8">实测收益：端到端一致率 96.8%  ·  日成本 $200 → $78（省 61.0%）  ·  平均延迟 1800 ms → 790 ms（降 56.1%）</text>
+</svg>

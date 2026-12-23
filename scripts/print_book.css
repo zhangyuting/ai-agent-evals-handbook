@@ -1,0 +1,849 @@
+/* ==========================================================================
+   AI Agent Evaluation Engineering — Dedicated Print Book PDF Stylesheet
+   Modeled on ElegantBook Cyan (#008B8B) & Classic Monograph Typography
+   Target: Chromium Paged Media (A4, pure white #FFFFFF, 10.5pt body)
+   ========================================================================== */
+
+:root {
+  --accent: #008b8b;
+  --accent-light: #e6f4f4;
+  --table-th: #e0f2f2;
+  --cover-navy: #16325c;
+  --ink: #1f2328;
+  --muted: #57606a;
+  --code-bg: #f6f8fa;
+  --inline-code-bg: #f3f4f6;
+  --border: #d0d7de;
+  --font-sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+
+/* ── 1. CSS Paged Media (@page) ─────────────────────────────────────────── */
+
+@page {
+  size: A4;
+  margin: 24mm 22mm 24mm 22mm;
+
+  @top-left {
+    content: "";
+    font-family: "Inter", "Noto Sans CJK SC", sans-serif;
+    font-size: 8.5pt;
+    color: #57606a;
+    border-bottom: 0.5pt solid #d0d7de;
+    padding-bottom: 2mm;
+    margin-bottom: 4mm;
+    vertical-align: bottom;
+  }
+
+  @top-center {
+    content: "";
+    border-bottom: 0.5pt solid #d0d7de;
+    padding-bottom: 2mm;
+    margin-bottom: 4mm;
+  }
+
+  @top-right {
+    content: "";
+    font-family: "Inter", "Noto Sans CJK SC", sans-serif;
+    font-size: 8.5pt;
+    color: #57606a;
+    border-bottom: 0.5pt solid #d0d7de;
+    padding-bottom: 2mm;
+    margin-bottom: 4mm;
+    vertical-align: bottom;
+  }
+
+  @bottom-center {
+    content: counter(page);
+    font-family: "JetBrains Mono", "Inter", "Noto Sans CJK SC", sans-serif;
+    font-size: 9pt;
+    color: #57606a;
+  }
+}
+
+/* Zero-margin full-bleed Cover: zero headers, zero footers */
+@page cover {
+  size: A4;
+  margin: 0;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* Title page & Part I–IV Dividers: preserve margins, suppress headers & page numbers */
+@page titlepage {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page frontmatter {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page part-divider {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* Per-chapter @page rules (@page preface, @page ch01 .. @page ch12) are appended dynamically */
+
+/* ── 2. Global Reset & Pure White Book Body ─────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  line-height: 1.78;
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Refined English Book Serif Typography (O'Reilly / Princeton Monograph Aesthetic) */
+html[lang="en"] body {
+  font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.62;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] .toc-page-heading,
+html[lang="en"] .toc-part-row,
+html[lang="en"] .toc-entry,
+html[lang="en"] .part-heading,
+html[lang="en"] .part-kicker,
+html[lang="en"] blockquote.callout-roadmap,
+html[lang="en"] p.table-caption,
+html[lang="en"] th,
+html[lang="en"] figcaption {
+  font-family: "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+
+p {
+  margin: 0 0 0.78em 0;
+  orphans: 3;
+  widows: 3;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ── 3. Page 1: Original Swiss Technical Monograph Cover ────────────────── */
+
+.book-cover {
+  page: cover;
+  width: 210mm;
+  height: 297mm;
+  background-color: #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  break-after: page;
+}
+
+.cover-spine {
+  width: 11.5mm;
+  height: 100%;
+  background-color: #0f3d4c;
+  border-right: 2.2mm solid #008b8b;
+  flex-shrink: 0;
+}
+
+.cover-canvas {
+  flex: 1;
+  height: 100%;
+  padding: 24mm 22mm 22mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  background-color: #ffffff;
+}
+
+.cover-top-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6mm;
+  padding-bottom: 4.5mm;
+  border-bottom: 0.9pt solid #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #007777;
+}
+
+.cover-kicker-tag {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.cover-title-group {
+  margin-top: 12mm;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cover-main-title {
+  font-family: var(--font-serif);
+  font-size: 33pt;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+  margin: 0 0 6mm 0;
+}
+
+html[lang="en"] .cover-main-title {
+  font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+  font-size: 31pt;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  max-width: 152mm;
+}
+
+.cover-subtitle {
+  font-family: var(--font-sans);
+  font-size: 13pt;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #475569;
+  letter-spacing: 0.03em;
+  margin: 0;
+  max-width: 146mm;
+}
+
+html[lang="en"] .cover-subtitle {
+  font-family: "Inter", "Liberation Sans", sans-serif;
+  font-size: 12.2pt;
+  line-height: 1.48;
+  letter-spacing: 0.005em;
+  max-width: 142mm;
+}
+
+.cover-artwork {
+  width: 100%;
+  margin: 10mm 0 8mm 0;
+  padding: 6mm 0;
+}
+
+.cover-artwork svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cover-footer {
+  border-top: 0.9pt solid #cbd5e1;
+  padding-top: 6.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 5.5mm;
+}
+
+.cover-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+}
+
+.cover-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+
+.cover-meta-col-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.cover-meta-label {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.cover-author-name {
+  font-family: var(--font-serif);
+  font-size: 15pt;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.cover-version-date {
+  font-family: var(--font-mono);
+  font-size: 11.5pt;
+  font-weight: 600;
+  color: #0f3d4c;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cover-attribution {
+  font-family: var(--font-sans);
+  font-size: 8.6pt;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0;
+}
+
+html[lang="en"] .cover-attribution {
+  font-family: "Inter", "Liberation Sans", sans-serif;
+}
+
+/* ── 4. Page 2: Clean Book Title Leaf ───────────────────────────────────── */
+
+.book-titlepage {
+  page: titlepage;
+  break-after: page;
+  padding-top: 46mm;
+  text-align: center;
+}
+
+.tp-title {
+  font-family: var(--font-serif);
+  font-size: 23pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4mm 0;
+  letter-spacing: 0.04em;
+}
+
+.tp-subtitle {
+  font-size: 11.5pt;
+  color: var(--muted);
+  margin: 0 0 26mm 0;
+  letter-spacing: 0.06em;
+}
+
+.tp-rule {
+  width: 36mm;
+  height: 1.5px;
+  background-color: var(--accent);
+  margin: 0 auto 26mm;
+}
+
+.tp-meta {
+  max-width: 118mm;
+  margin: 0 auto;
+  font-size: 9.4pt;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+/* ── 5. Formal Table of Contents with Dotted Leaders & Real Page Numbers ── */
+
+.book-toc {
+  page: frontmatter;
+  break-after: page;
+}
+
+.toc-page-heading {
+  font-family: var(--font-sans);
+  font-size: 19pt;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  margin: 2mm 0 8mm 0;
+  padding-bottom: 3.5mm;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: 0.14em;
+}
+
+.toc-part-row {
+  font-size: 10.2pt;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin: 5.5mm 0 2mm 0;
+  padding-top: 1.5mm;
+  break-after: avoid;
+}
+
+.toc-entry {
+  display: flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1.62;
+  break-inside: avoid;
+}
+
+.toc-entry-chapter {
+  font-size: 10.2pt;
+  font-weight: 600;
+  margin-top: 2.6mm;
+  margin-bottom: 0.8mm;
+  color: #111827;
+}
+
+.toc-entry-section {
+  font-size: 9.3pt;
+  font-weight: 400;
+  padding-left: 6mm;
+  color: #374151;
+  margin-bottom: 0.4mm;
+}
+
+.toc-entry-title {
+  flex-shrink: 0;
+  max-width: 84%;
+}
+
+.toc-entry-num {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 0.45em;
+}
+
+.toc-leader {
+  flex: 1;
+  border-bottom: 1px dotted #b8c2cc;
+  margin: 0 2.5mm 1.1mm 2.5mm;
+  min-width: 8mm;
+}
+
+.toc-page-num {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.toc-entry-chapter .toc-page-num {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ── 6. Four Part Divider Pages (Part I – Part IV) ──────────────────────── */
+
+.part-divider-page {
+  page: part-divider;
+  break-before: page;
+  break-after: page;
+  padding-top: 66mm;
+  text-align: center;
+}
+
+.part-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5pt;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+  margin: 0 0 4mm 0;
+}
+
+.part-heading {
+  font-family: var(--font-sans);
+  font-size: 21pt;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: 0.04em;
+  margin: 0 0 6mm 0;
+}
+
+.part-divider-rule {
+  width: 44mm;
+  height: 2px;
+  background-color: var(--accent);
+  margin: 0 auto 7mm;
+}
+
+.part-lead {
+  max-width: 122mm;
+  margin: 0 auto;
+  font-size: 10.2pt;
+  line-height: 1.82;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* ── 7. Chapters & Heading Hierarchy (ElegantBook Cyan) ─────────────────── */
+
+.book-chapter {
+  break-before: page;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.35;
+  font-weight: 600;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* H1 = Chapter Heading (centered, muted chapter number above, cyan title + rule) */
+h1.chapter-heading {
+  font-size: 19pt;
+  margin: 4mm 0 9mm 0;
+  padding-bottom: 3.8mm;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+h1.chapter-heading .section-header-number {
+  display: block;
+  font-size: 10pt;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.22em;
+  margin: 0 0 2.2mm 0;
+}
+
+/* H2 = X.Y Section Heading */
+h2 {
+  font-size: 14.2pt;
+  color: #111827;
+  margin: 1.75em 0 0.72em 0;
+  padding-bottom: 0.24em;
+  border-bottom: 1px solid var(--border);
+}
+
+/* H3 = X.Y.Z Subsection Heading */
+h3 {
+  font-size: 11.8pt;
+  color: var(--accent);
+  margin: 1.4em 0 0.55em 0;
+  padding-left: 0.35em;
+}
+
+h4 {
+  font-size: 10.6pt;
+  color: var(--muted);
+  margin: 1.15em 0 0.45em 0;
+}
+
+.section-header-number {
+  font-size: 0.76em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-right: 0.42em;
+  letter-spacing: 0.04em;
+}
+
+/* ── 8. Lists, Callouts (blockquote) & Practice Boxes ───────────────────── */
+
+ul,
+ol {
+  margin: 0.45em 0 0.85em 0;
+  padding-left: 1.55em;
+}
+
+li {
+  margin: 0.26em 0;
+  orphans: 2;
+  widows: 2;
+}
+
+blockquote {
+  margin: 1.18em 0;
+  padding: 0.82em 1.16em;
+  border-left: 3.5px solid var(--accent);
+  background-color: #edf7f7;
+  border-radius: 0 5px 5px 0;
+  font-style: normal;
+  break-inside: avoid;
+}
+
+/* Chapter-top Orientation / Roadmap Card */
+blockquote.callout-roadmap {
+  background-color: #f4fafa;
+  border: 1px solid #c5e0e0;
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.9em 1.2em;
+  margin: 1.1em 0 1.35em 0;
+  font-size: 9.9pt;
+  line-height: 1.7;
+}
+
+/* Architect's Field Notes */
+blockquote.callout-insight {
+  background-color: #f2f5f9;
+  border: 1px solid #dbe3ee;
+  border-left: 3.5px solid var(--cover-navy);
+  border-radius: 0 5px 5px 0;
+}
+
+/* Cross-Domain Patterns Box */
+blockquote.callout-practice {
+  background-color: #e7f4f4;
+  border: 1px solid #c2dfdf;
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  padding: 0.88em 1.18em;
+}
+
+/* Allow tall multi-paragraph callouts to flow across pages instead of stranding half-empty pages */
+blockquote.callout-breakable {
+  break-inside: auto;
+}
+
+blockquote p {
+  margin: 0.38em 0;
+}
+
+blockquote ul,
+blockquote ol {
+  margin: 0.32em 0 0.42em 0;
+  padding-left: 1.4em;
+}
+
+blockquote li {
+  margin: 0.18em 0;
+}
+
+blockquote p:first-child {
+  margin-top: 0;
+}
+
+blockquote p:last-child,
+blockquote ul:last-child,
+blockquote ol:last-child {
+  margin-bottom: 0;
+}
+
+blockquote p.callout-ref {
+  margin-top: 0.55em;
+  padding-top: 0.42em;
+  border-top: 1px dashed rgba(0, 139, 139, 0.28);
+  font-size: 8.9pt;
+  color: var(--muted);
+  font-style: normal;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.6em 0;
+}
+
+/* ── 9. Figures & Single-Concept Vector SVGs ────────────────────────────── */
+
+figure {
+  margin: 1.35em 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure img,
+figure svg {
+  display: block;
+  max-width: 100%;
+  max-height: 128mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 9.2pt;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 0.55em;
+}
+
+/* ── 10. Code & Syntax Highlighting (Unbordered Inline, Clean Book Pre) ─── */
+
+code {
+  font-family: var(--font-mono);
+}
+
+/* Unbordered soft inline code — ZERO pill border! */
+p code,
+li code,
+td code,
+th code,
+blockquote code,
+figcaption code {
+  background-color: var(--inline-code-bg);
+  color: var(--ink);
+  padding: 0.1em 0.32em;
+  border-radius: 0.25em;
+  border: none;
+  font-size: 0.88em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+th code,
+td code.code-nowrap,
+.td-nowrap {
+  white-space: nowrap;
+}
+
+pre {
+  background-color: var(--code-bg);
+  color: var(--ink);
+  padding: 0.85em 1.05em;
+  margin: 0.9em 0 1.2em 0;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 8.8pt;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+
+/* Tall (>16 line) code blocks paginate naturally instead of leaving 60% blank pages */
+pre.pre-breakable {
+  break-inside: auto;
+  orphans: 4;
+  widows: 4;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 1em;
+  white-space: pre-wrap;
+}
+
+/* Subtle book-grade Pygments syntax highlighting (light paper palette) */
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: #0550ae; font-weight: 600; }
+.highlight .ow, .highlight .o { color: #1f2328; }
+.highlight .nb, .highlight .bp { color: #006b6b; }
+.highlight .nf, .highlight .fm { color: #6639ba; }
+.highlight .nc, .highlight .nn { color: #0550ae; font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd { color: #0a3069; }
+.highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo { color: #953800; }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: #6e7781; font-style: italic; }
+.highlight .nd { color: #006b6b; }
+
+/* ── 11. Tables (<= 5 Columns, >= 9.3pt Font, Caption Above) ────────────── */
+
+p.table-caption {
+  font-size: 9.4pt;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  margin: 1.3em 0 0.45em 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.4pt;
+  line-height: 1.54;
+  margin: 0.42em 0 1.38em 0;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 6px 9.5px;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  background-color: var(--table-th);
+  font-weight: 600;
+  color: #111827;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* ── 12. OpenType MathML Core & Textbook Equation Blocks ────────────────── */
+
+math {
+  font-family: "TeX Gyre Termes Math", "TeX Gyre Schola Math", "TeX Gyre Pagella Math", "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans CJK SC", math;
+  line-height: 1.2;
+}
+
+math[display="inline"] {
+  display: math;
+  font-size: 1.02em;
+  padding: 0 0.08em;
+}
+
+.math-nowrap {
+  white-space: nowrap;
+}
+
+math[display="block"] {
+  display: block math;
+  math-style: normal;
+  font-size: 1.11em;
+}
+
+.math-display {
+  margin: 1.1em 0 1.2em 0;
+  padding: 0.78em 1.2em;
+  background-color: #f8fbfb;
+  border: 1px solid #d7e7e7;
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  text-align: center;
+  break-inside: avoid;
+}

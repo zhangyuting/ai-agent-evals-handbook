@@ -1,0 +1,60 @@
+name: Publish Bilingual Book Editions (GitHub Release)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify all four book binaries exist
+        run: |
+          for f in \
+            dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf \
+            dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub \
+            dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf \
+            dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub; do
+            test -s "$f"
+          done
+
+      - name: Create GitHub Release with bilingual PDF & EPUB 3.0 attachments
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          cat << 'EOF' > /tmp/release_notes.md
+          ## AI Agent Evaluation Engineering · AI Agent 评估工程
+
+          Bilingual open-source monograph (**English** & **Simplified Chinese**) by **Yuting**, covering the complete *Analyze → Measure → Improve* evaluation discipline for production AI agents, paired with a deterministic Python 3.12 OpsPilot evaluation suite.
+
+          ### Downloadable Editions Attached Below
+          - **English Print PDF** (`AI_Agent_Evaluation_Architect_Handbook_en.pdf`) — 138 pages A4, OpenType MathML equation cards, two-pass TOC, 18 English vector diagrams
+          - **English EPUB 3.0** (`AI_Agent_Evaluation_Architect_Handbook_en.epub`) — Apple Books, Kindle, Kobo, Calibre
+          - **中文印刷级 PDF** (`AI_Agent_Evaluation_Architect_Handbook_zh.pdf`) — 122 页 A4，独立公式卡、双遍渲染精确目录、18 幅中文矢量图
+          - **中文原生 EPUB 3.0** (`AI_Agent_Evaluation_Architect_Handbook_zh.epub`) — 适配 Apple Books、Kindle、Calibre 与微信读书
+
+          ### Interactive Online Reading
+          Read online with dark mode and three browser-native interactive simulators (Rogan-Gladen 95% CI Launch Gate, 2D State-Transition Failure Heatmap, Model Cascade Threshold Calibrator) via **GitHub Pages** or open `site/index.html` locally.
+          EOF
+
+          gh release create "$TAG_NAME" \
+            dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf \
+            dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub \
+            dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf \
+            dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub \
+            --title "AI Agent Evaluation Engineering ($TAG_NAME · Bilingual PDF & EPUB 3.0)" \
+            --notes-file /tmp/release_notes.md

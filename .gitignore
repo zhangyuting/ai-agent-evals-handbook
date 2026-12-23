@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments & packaging build scratch (note: dist/ holds published PDF/EPUB editions)
+.venv/
+venv/
+ENV/
+build/
+_pages/
+*.egg-info/
+
+# Local environment secrets (never commit API keys)
+.env
+.env.*
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+/tmp/
