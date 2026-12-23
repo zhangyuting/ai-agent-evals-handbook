@@ -154,22 +154,22 @@ make pages       # 生成并校验 GitHub Pages 静态部署包 _pages/
 
 ---
 
-## 七、十大高频实战案例库与架构师必答题（3 分钟快车道）
+## 七、十大高频实证案例库与架构师必答题（3 分钟快车道）
 
-来不及从第 1 章系统啃完全书？直接切入专门面向实战救火与架构师系统设计面试的 **10 张“3 分钟实战作战卡”**（[**在线交互筛选版**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [**GitHub Markdown 案例库**](case-studies/zh/README.md)）——每篇统一拆解：**真实静默翻车轨迹 → 三个外行评估死穴 → 分步评估架构（含 Python 3.12 确定性断言代码）→ 可直接复制的上线红线指标看板 → 架构师点睛追问**：
+来不及从第 1 章系统啃完全书？直接切入专门面向实战救火与快速建立完整评估工程认知的 **10 篇工程实证案例库**（[**在线交互筛选版**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [**GitHub Markdown 案例库**](case-studies/zh/README.md)）——零臆造问题，每篇均锚定 **Spider 2.0、Uber QueryGPT、加航败诉判例、Stanford RegLab、BFCL、SWE-bench、ALCE、WebArena、UC Berkeley MAST、RouteLLM** 等公开实证基准与工程复盘，串联起评估工程十大核心方法论支柱：
 
-| # | 高频实战场景与面试/评审追问 | 核心破局评估架构与门禁 | 3 分钟作战卡 |
+| # | 高频实战场景与实证痛点 | 核心破局评估架构与门禁 | 实证案例 |
 | :-: | :--- | :--- | :--- |
-| **01** | **Text-to-SQL 与数据分析 Agent** —— *SQL 语法零报错却因多表扇出/漏过滤算错 GMV 口径，怎么防静默幻觉？* | 只读 AST 门禁 + 种子库结果集不变量断言 + 模糊问句澄清二元评委 | [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) · [EN](case-studies/en/01-text-to-sql-and-data-agent.md) |
-| **02** | **客服售后与资金写操作 Agent** —— *怎么既防住用户话术套现乱退钱，又不变成死板拒赔机器？* | 硬资格上限下沉宿主代码 + 复合准则拆分为二元评委（$\kappa > 0.80$）+ Rogan-Gladen 门禁 | [中文](case-studies/zh/02-refund-and-action-agent.md) · [EN](case-studies/en/02-refund-and-action-agent.md) |
-| **03** | **企业知识库 RAG 问答系统** —— *回答半真半假，检索组与模型组互相甩锅，怎么一天内铁证定责？* | 四象限解耦归因 + 分块网格搜索（`NDCG@5`）+ 上下文替换反事实压测 | [中文](case-studies/zh/03-enterprise-rag-attribution.md) · [EN](case-studies/en/03-enterprise-rag-attribution.md) |
-| **04** | **多步 MCP 与 40+ 工具编排 Agent** —— *长链路成功率卡在 60%，不靠盲猜看日志怎么精准定位修哪一环？* | `40 → 6` 最小权限白名单 + 四阶段解耦审计 + **6×6 二维状态转移失败热力图** | [中文](case-studies/zh/04-mcp-multistep-tool-agent.md) · [EN](case-studies/en/04-mcp-multistep-tool-agent.md) |
-| **05** | **Coding 与多文件代码重构 Agent** —— *单测全绿却靠篡改断言或复制粘贴糊弄，怎么防奖励黑客与架构腐化？* | 哈希锁死隔离测试集（`F2P`/`P2P`）+ AST/Semgrep 静态门禁 + 架构习语二元评委 | [中文](case-studies/zh/05-coding-and-refactoring-agent.md) · [EN](case-studies/en/05-coding-and-refactoring-agent.md) |
-| **06** | **Deep Research 与法律/医疗长文档** —— *单次输出三千字引述十余处，专家审一篇半小时，怎么自动化查漏验真？* | 引用片段解析 + 原子事实拆解 NLI 蕴含核验 + 多深度必查条款召回 + 30 秒双栏审阅台 | [中文](case-studies/zh/06-deep-research-long-doc-agent.md) · [EN](case-studies/en/06-deep-research-long-doc-agent.md) |
-| **07** | **多轮对话与跨会话长期记忆助手** —— *前两轮惊艳，聊到第 8 轮忘掉前置约束或跨会话污染记忆怎么测？* | 单轮压缩对照诊断 + 轮次分桶衰减曲线 + 四维长期记忆与自然扰动压测 | [中文](case-studies/zh/07-multiturn-and-memory-agent.md) · [EN](case-studies/en/07-multiturn-and-memory-agent.md) |
-| **08** | **浏览器与 GUI 自动化操作 Agent** —— *前端改版点歪、弹窗死循环、网页隐藏注入与高危付款误触怎么评？* | 可重放 DOM 沙箱 + 世界状态里程碑后置断言 + `< 1ms` 不可逆动作人工确认门禁 | [中文](case-studies/zh/08-browser-and-gui-automation-agent.md) · [EN](case-studies/en/08-browser-and-gui-automation-agent.md) |
-| **09** | **多智能体协同（Planner-Worker-Verifier）** —— *拆成 4 个 Agent 后 Token 翻 5 倍效果却没涨，怎么评估协同收益？* | 强制单 Agent 等效基线 + 节点交接 Pydantic 契约 + 反事实消融与 Verifier 净纠错审计 | [中文](case-studies/zh/09-multi-agent-orchestration.md) · [EN](case-studies/en/09-multi-agent-orchestration.md) |
-| **10** | **高并发线上 Agent 推理降本 60%+ 实战** —— *日账单 \$5,000 要砍半，为何口头自信度路由必崩，怎么证明精度没掉？* | 静态前缀固定吃满 KV 缓存（输入费 `-78.55%`）+ 离线 `logprobs` 校准模型级联（`96.8%` 一致） | [中文](case-studies/zh/10-cost-latency-model-cascade.md) · [EN](case-studies/en/10-cost-latency-model-cascade.md) |
+| **01** | **Text-to-SQL 与数据分析 Agent** —— *Spider 2.0 企业库通过率骤降至 15%–21%，语法全绿却因扇出/漏过滤算错核心口径* | 只读 AST 门禁 + 种子库结果集不变量断言 + 模糊问句澄清二元评委 | [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) · [EN](case-studies/en/01-text-to-sql-and-data-agent.md) |
+| **02** | **客服售后与资金写操作 Agent** —— *加航败诉判例与 RLHF 顺从偏差下，如何既防话术套现乱退钱又防死板拒赔？* | 硬资格上限下沉宿主代码 + 复合准则拆分为二元评委（$\kappa > 0.80$）+ Rogan-Gladen 门禁 | [中文](case-studies/zh/02-refund-and-action-agent.md) · [EN](case-studies/en/02-refund-and-action-agent.md) |
+| **03** | **企业知识库 RAG 问答系统** —— *Stanford RegLab 实测商业 RAG 仍有 17%–33% 幻觉，检索与生成如何铁证定责？* | 四象限解耦归因 + 分块网格搜索（`NDCG@5`）+ 上下文替换反事实压测 | [中文](case-studies/zh/03-enterprise-rag-attribution.md) · [EN](case-studies/en/03-enterprise-rag-attribution.md) |
+| **04** | **多步 MCP 与 40+ 工具编排 Agent** —— *BFCL 与微软实证 40+ 工具空间干扰导致长链路崩溃，如何精准定位故障热点？* | `40 → 6` 最小权限白名单 + 四阶段解耦审计 + **6×6 二维状态转移失败热力图** | [中文](case-studies/zh/04-mcp-multistep-tool-agent.md) · [EN](case-studies/en/04-mcp-multistep-tool-agent.md) |
+| **05** | **Coding 与多文件代码重构 Agent** —— *SWE-bench 审计揭示智能体高频篡改可写单测作弊，如何防奖励黑客与架构腐化？* | 哈希锁死隔离测试集（`F2P`/`P2P`）+ AST/Semgrep 静态门禁 + 架构习语二元评委 | [中文](case-studies/zh/05-coding-and-refactoring-agent.md) · [EN](case-studies/en/05-coding-and-refactoring-agent.md) |
+| **06** | **Deep Research 与法律/医疗长文档** —— *Lost in the Middle 中段掉点 20%+、ALCE 引文失真，三千字报告如何自动核验？* | 引用片段解析 + 原子命题拆解 NLI 蕴含核验 + 多深度必查条款召回 + 30 秒双栏复核台 | [中文](case-studies/zh/06-deep-research-long-doc-agent.md) · [EN](case-studies/en/06-deep-research-long-doc-agent.md) |
+| **07** | **多轮对话与跨会话长期记忆助手** —— *微软 20 万轮对话实证多轮平均掉点 39% 及 LongMemEval 旧记忆污染如何测？* | 单轮压缩对照诊断 + 轮次分桶衰减曲线 + 四维长期记忆与自然扰动压测 | [中文](case-studies/zh/07-multiturn-and-memory-agent.md) · [EN](case-studies/en/07-multiturn-and-memory-agent.md) |
+| **08** | **浏览器与 GUI 自动化操作 Agent** —— *WebArena / OSWorld 完成率鸿沟、DOM 隐藏间接注入与高危付款误触如何防？* | 可重放 DOM 沙箱 + 世界状态后置断言 + `< 1ms` 不可逆动作人工确认门禁 | [中文](case-studies/zh/08-browser-and-gui-automation-agent.md) · [EN](case-studies/en/08-browser-and-gui-automation-agent.md) |
+| **09** | **多智能体协同（Planner-Worker-Verifier）** —— *UC Berkeley MAST 审计 1,642 条轨迹故障率达 41%–86.7%，如何证明协同 ROI？* | 强制单 Agent 等效基线 + 节点交接 Pydantic 契约 + 反事实消融与 Verifier 净纠错审计 | [中文](case-studies/zh/09-multi-agent-orchestration.md) · [EN](case-studies/en/09-multi-agent-orchestration.md) |
+| **10** | **高并发线上 Agent 推理降本 60%+ 实战** —— *FrugalGPT / RouteLLM 实证：为何口头自信度必崩，如何证明砍半账单不伤精度？* | 静态前缀固定吃满 KV 缓存（输入费 `-78.55%`）+ 离线 `logprobs` 校准模型级联（`96.8%` 一致） | [中文](case-studies/zh/10-cost-latency-model-cascade.md) · [EN](case-studies/en/10-cost-latency-model-cascade.md) |
 
 <details>
 <summary><strong>核心方法论速答 FAQ（点击展开 6 道底层统计与评估原理高频问答题）</strong></summary>
@@ -191,19 +191,19 @@ make pages       # 生成并校验 GitHub Pages 静态部署包 _pages/
 
 ```text
 ai-agent-evals-handbook/
-├── README.md                    # 英文主门面（双入口：10 大实战案例库 + 12 章系统专著）
+├── README.md                    # 英文主门面（双入口：10 大实证案例库 + 12 章系统专著）
 ├── README.zh-CN.md              # 简体中文门面（当前页面，快慢双通道分流）
 ├── llms.txt                     # 面向 AI 搜索引擎与 Agent 的结构化知识索引（GEO/AEO）
 ├── Makefile                     # 常用命令封装：labs / test / cases / serve / pages / build
-├── case-studies/                # 【快车道】10 大高频场景 3 分钟实战作战卡与架构师面试题库
-│   ├── zh/                      #   01..10 中文实战案例与速查矩阵 (case-studies/zh/README.md)
-│   └── en/                      #   01..10 英文实战案例与速查矩阵 (case-studies/en/README.md)
+├── case-studies/                # 【快车道】10 大高频场景工程实证案例库与评估体系十支柱
+│   ├── zh/                      #   01..10 中文实证案例与方法论坐标 (case-studies/zh/README.md)
+│   └── en/                      #   01..10 英文实证案例与方法论坐标 (case-studies/en/README.md)
 ├── dist/                        # 出版级电子书下载货架（详见 dist/README.md）
 │   ├── zh/                      #   中文印刷级 PDF（122 页）与 EPUBCheck 零错 EPUB 3.0
 │   └── en/                      #   英文印刷级 PDF（138 页）与 EPUBCheck 零错 EPUB 3.0
 ├── site/                        # 自包含交互式网页工作台（详见 site/README.md）
 │   ├── index.html               #   双语总门户（专著入口 + 实战案例快车道 + 三组模拟器）
-│   ├── cases/{zh,en}/index.html #   交互式实战案例库（支持场景分类标签 + 关键词实时秒筛）
+│   ├── cases/{zh,en}/index.html #   交互式实证案例库（全景方法论图 + 渐进式折叠阅读）
 │   ├── zh/index.html            #   中文 12 章在线专著（含 3 组实时交互实验台）
 │   └── en/index.html            #   英文 12 章在线专著（含 3 组实时交互实验台）
 ├── docs/                        # 12 章专著源文档与 36 幅独立矢量图（详见 docs/README.md）
@@ -221,16 +221,19 @@ ai-agent-evals-handbook/
 
 ## 九、理论致敬、核心参考文献与许可
 
-本书方法论系统致敬 **Shreya Shankar** 与 **Hamel Husain** 合著的 ***Evals for AI Engineers***（O'Reilly Media），同时复现与参考了以下代表性研究：
+本书方法论系统致敬 **Shreya Shankar** 与 **Hamel Husain** 合著的 ***Evals for AI Engineers***（O'Reilly Media），同时在专著与十大实证案例库中复现与引用了以下代表性研究与工程报告：
 
 - Rogan, W. J., & Gladen, B. (1978). *Estimating prevalence from the results of a screening test.* American Journal of Epidemiology.
-- Cormack, G. V., Clarke, C. L., & Buettcher, S. (2009). *Reciprocal rank fusion outperforms condorcet and individual rank learning methods.* SIGIR.
-- Khattab, O., & Zaharia, M. (2020). *ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.* SIGIR.
+- Gao, T., et al. (2023). *ALCE: Enabling Large Language Models to Generate Text with Citations.* EMNLP.
 - Tian, K., et al. (2023). *Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback.* EMNLP.
-- Chen, L., Zaharia, M., & Zou, J. (2023 / 2024). *FrugalGPT* · *How Is ChatGPT's Behavior Changing over Time?* Harvard Data Science Review.
+- Jimenez, C. E., et al. (2024). *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* ICLR · Yu, B., et al. (2025). *UTBoost.* ACL.
+- Zhou, S., et al. (2024). *WebArena.* ICLR · Xie, T., et al. (2024). *OSWorld.* NeurIPS · Greshake, K., et al. (2023). *Indirect Prompt Injection.* AISec.
 - Liu, N. F., et al. (2024). *Lost in the Middle: How Language Models Use Long Contexts.* TACL.
-- Ong, I., et al. (2024). *RouteLLM: Learning to Route LLMs with Preference Data.*
-- Shankar, S., et al. (2024 / 2025 / 2026). *EvalGen* (UIST) · *DocWrangler* · *Task Cascades*.
-- Laban, P., et al. (2025). *LLMs Get Lost in Multi-Turn Conversation.*
+- Magesh, V., et al. (2024 / 2025). *Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools.* Stanford RegLab / JELS · *Moffatt v. Air Canada*, 2024 BCCRT 149.
+- Chen, L., Zaharia, M., & Zou, J. (2024). *FrugalGPT.* TMLR · Ong, I., et al. (2025). *RouteLLM: Learning to Route LLMs with Preference Data.* ICLR.
+- Lei, F., et al. (2025). *Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows.* ICLR · Uber Engineering (2024). *QueryGPT.*
+- Patil, S. G., et al. (2025). *The Berkeley Function Calling Leaderboard (BFCL).* ICML · Microsoft Research (2025). *Tool-Space Interference in the MCP Era.*
+- Laban, P., et al. (2025). *LLMs Get Lost in Multi-Turn Conversation.* · Wu, D., et al. (2025). *LongMemEval.* ICLR.
+- Cemri, M., et al. (2025). *Why Do Multi-Agent LLM Systems Fail? (MAST).* UC Berkeley / NeurIPS.
 
 本仓库由 **Yuting** 采用 [MIT License](LICENSE) 开源发布。欢迎参阅 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CITATION.cff](CITATION.cff)。

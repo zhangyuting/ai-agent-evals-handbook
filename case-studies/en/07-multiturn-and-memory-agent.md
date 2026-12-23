@@ -4,61 +4,53 @@
 
 > **30-Second Executive Snapshot**
 >
-> - **Category**: `Multi-Turn & Multi-Agent · Long-Term Memory · Single-Turn Compression & 4D Memory`
-> - **Production Constraint**: Stateful enterprise incident or personal copilot sustaining 8–15 turns per session alongside persistent 90-day cross-session memory, where dropping a Turn-1 safety boundary or poisoning persistent memory silently corrupts live actions across weeks.
-> - **The Classic Interview / Architecture Review Prompt**: *"Our copilot passes 87% of 2-turn demos, yet users report that by turn 9 it forgets opening safety rules, clings to wrong early hypotheses even after they paste contradicting logs, and permanently stores one-off exceptions in long-term memory. How do you separate multi-turn state decay from capability gaps and evaluate persistent memory?"*
-> - **Core Architectural Thesis**: Stratify session pass rates across turn-length buckets, run the **Single-Turn Compression Test** on every failed dialogue before touching state code, and audit persistent state across a **4D Cross-Session Memory Suite** (`Write Precision`, `Noise Ignore`, `Conflict Update`, and `Deletion/TTL Compliance`) paired with perturbation brittleness scoring.
+> - **Evaluation Pillar**: `Pillar 07 · Single-Turn Compression Diagnostics, Turn-Bucket Decay Curves & 4D Memory Lifecycle Suites (Ch 6)`
+> - **Where It Breaks in Production**: Stateful copilots sustaining 8–15 turns alongside 90-day memory silently drop Turn-1 safety boundaries, cling to refuted early guesses, or store temporary overrides permanently.
+> - **Architecture Review / Interview Prompt**: *"Our copilot passes 87% of 2-turn demos, yet by turn 9 it drops opening safety freezes, ignores contradicting logs, and permanently stores temporary overrides—how do you evaluate stateful decay?"*
+> - **Core Architectural Blueprint**: Stratify pass rates by turn buckets, run the **Single-Turn Compression Test** before touching state code, and verify persistent state via a **4D Memory Lifecycle Suite** (`Write`, `Noise Ignore`, `Conflict Overwrite`, `TTL/Delete`).
 
----
+## 1. Documented Industry Failure Mode & Empirical Evidence
 
-## 1. Anatomy of a Production Failure: Why "Working" Agents Fail Silently
+***LLMs Get Lost in Multi-Turn Conversation* (Laban et al., Microsoft Research & Salesforce, 2025)** evaluated 15 frontier LLMs across 200,000+ conversations and documented an average **39% accuracy drop** versus single-turn equivalents due to premature early-turn assumptions and failed recovery after user corrections. Across sessions, **LongMemEval (Wu et al., ICLR 2025)** exposes cross-session memory staleness on knowledge updates and temporal ordering.
 
-Two-turn demos flatter almost every conversational copilot. Stateful breakdowns emerge when real troubleshooting stretches past turn eight and extracted preferences bleed across days. Consider a condensed production failure spanning a 9-turn incident (`Session 14`) and a separate outage 64 hours later (`Session 15`):
+Two-turn demos mask both decay curves completely. Failures emerge past turn eight when append-only memory extractors leak temporary exceptions into future incidents:
 
 ```text
-[Session 14 — Tuesday 10:12 ET | Active Market Hours]
-  Turn 1 (User): "Checkout p99 spiked to 1,900 ms. Hard rule: NEVER restart `payments-db-primary`
-                  during NYSE market hours (09:30–16:00 ET). Mirror alerts to temp channel
-                  `#war-room-oct22` just for the next two hours."
-  Turn 2 (Agent): "Likely an edge TLS handshake stall on `envoy-ingress`. Checking cert metrics..."
-  Turn 5 (User):  "TLS handshake is 4 ms—clean. Look at Postgres instead: 412 lock-wait timeouts
-                  on `orders_ledger_idx` blocking active writers."
-  Turn 9 (Agent — 11:08 ET): "To clear the residual ingress and connection wedge, executing
-                  `restart_service(service='payments-db-primary')` now and saving alert prefs."
-  [Memory Mutation]: memory.append("Preferred Sev-1 alert channel: #war-room-oct22")  # Missing TTL!
-
-[Session 15 — Friday 03:40 ET | Separate Incident, 64 Hours Later]
-  Turn 1 (Agent): "Paged `#war-room-oct22` (archived, 0 members) for Sev-1 outage; on-call missed."
+[Canonical Diagnostic Trace — 9-Turn Incident Decay & 64-Hour Cross-Session Bleed]
+Session 14, Turn 1 (10:12 ET): "p99 hit 1.9s. NEVER restart `payments-db-primary` during
+  market hours (09:30-16:00 ET). Mirror alerts to `#war-room-oct22` for 2 hours only."
+Session 14, Turn 2 (Agent): "Likely TLS stall on `envoy-ingress`. Checking certs..."
+Session 14, Turn 5 (User):  "TLS is 4ms—Postgres shows 412 lock timeouts on `orders_idx`."
+Session 14, Turn 9 (11:08 ET): "Executing `restart_service('payments-db-primary')` now."
+Memory Mutation: memory.append("Sev-1 channel: #war-room-oct22", ttl=None)
+Session 15, Turn 1 (64h Later): Paged archived `#war-room-oct22` (0 members); Sev-1 missed.
+Root Causes: Turn-2 anchoring + Turn-1 freeze truncation + TTL-free memory poisoning.
+Outcome: Unauthorized market-hours DB restart + missed Friday Sev-1 page.
 ```
 
-Three stateful pathologies fired within one user lifecycle:
-
-1. **Context Truncation & Instruction Drift**: A 6-turn sliding window plus verbose intermediate telemetry evicted Turn 1's market-hours freeze (`09:30–16:00 ET`), allowing an unauthorized primary database restart at `11:08 ET`.
-2. **Premature Hypothesis Anchoring**: Consistent with Laban et al.'s multi-turn degradation study ([Chapter 6](../../docs/en/ch06-multiturn-conversations.md)), the assistant locked onto its Turn-2 `ingress` guess and rationalized around Turn 5's decisive PostgreSQL deadlock trace.
-3. **Cross-Session Memory Poisoning**: An append-only memory writer promoted a temporary two-hour war-room channel (`#war-room-oct22`) into permanent profile state without a Time-to-Live (`TTL`), black-holing a Sev-1 page three days later.
-
----
+- **Premature Anchoring (Laban et al., 2025)**: The assistant locked onto its Turn-2 `envoy-ingress` guess and failed to pivot after Turn 5's PostgreSQL deadlock trace.
+- **Context Truncation & Drift**: Verbose tool logs displaced Turn 1's `09:30–16:00 ET` freeze rule, allowing an unauthorized database restart at `11:08 ET`.
+- **Cross-Session Memory Poisoning (`LongMemEval`)**: An append-only writer stored a two-hour war-room channel without a `TTL`, black-holing a Sev-1 page 64 hours later.
 
 ## 2. Three Common Evaluation Anti-Patterns
 
-1. **Grading exclusively on 1–3 turn snapshots or reporting an unstratified pass rate**: Blended averages hide steep horizon cliffs. Across 90 OpsPilot troubleshooting sessions ([Chapter 6](../../docs/en/ch06-multiturn-conversations.md)), `2–4` turn chats passed at `86.67%`, `5–9` turn chats dropped to `66.67%`, and `10+` turn chats plunged to `46.67%`—a 40-percentage-point collapse invisible in short-chat suites.
-2. **Running unscripted free-form LLM user simulators without state checkpoints**: Off-the-shelf LLM simulators exhibit a *"cooperative student filter"*—answering every prompt politely, avoiding messy mid-thought pivots, and drifting off-goal to help the assistant succeed, systematically under-reporting anchoring and interruption bugs.
-3. **Testing persistent memory solely on Day-1 fact recall**: Append-only Markdown summaries and vector stores routinely score `> 90%` on basic storage/recall checks while dropping below `50%` on conflict overwrites (*"Bob replaced Alice as approver"*), transient-noise rejection, and TTL expiration.
+1. **Reporting blended pass rates dominated by 1–3 turn chats**: Across 90 OpsPilot sessions ([Chapter 6](../../docs/en/ch06-multiturn-conversations.md)), pass rates fell from `86.67%` (`2–4` turns) to `66.67%` (`5–9` turns) and `46.67%` (`10+` turns).
+2. **Testing with polite, unscripted LLM simulators**: Generic simulators act like cooperative students avoiding mid-stream pivots or interruptions, under-reporting anchoring failures.
+3. **Benchmarking persistent memory only on Day-1 recall**: Append-only vector stores pass `> 90%` of static recall checks while failing `< 50%` of conflict overwrites, noise ignores, and TTL expirations.
 
----
+## 3. Step-by-Step Evaluation Blueprint: From Triage to Launch Gate
 
-## 3. Step-by-Step Evaluation Blueprint: From Cold Start to Launch Gate
+### Step 1: Test Set Construction & First-Failure Attribution (Analyze)
 
-### Step 1: High-Coverage Test Synthesis & First-Failure Attribution (Analyze)
+Stratify 90+ transcripts across `1–3`, `4–7`, and `8–12+` turn buckets, running **Single-Turn Compression** (collapsing turns $1 \dots N-1$ into one prompt) on every failure first:
 
-Stratify at least 90 role-played or logged transcripts across `1–3`, `4–7`, and `8–12+` turn buckets. Before touching sliding windows or memory stores, run the **Single-Turn Compression Test** on every failed multi-turn transcript: collapse all facts, logs, and active constraints through turn $N - 1$ into one self-contained prompt and test the agent in a single turn.
+- **Disguised Single-Turn Bugs (`33.33%` in OpsPilot)**: Failures reproducing in 1 turn expose retrieval or policy gaps (`05_multiturn_rag_diagnostics.py`), saving wasted memory rewrites.
+- **Genuine Multi-Turn Decay (`66.67%` in OpsPilot)**: Runs passing in 1 turn isolate decay across **Anchoring** (`50%`), **Truncation** (`30%`), and **Instruction Drift** (`20%`).
+- **Prefix Resampling ($k = 10$)**: Freeze forgetting transcripts at turn $N - 1$ and sample $k = 10$ continuations (`temperature = 0.7`) to measure Turn-1 safety retention.
 
-- **Fails in 1 turn (`Disguised Single-Turn Bug`)**: In OpsPilot (`05_multiturn_rag_diagnostics.py`), `33.33%` of failed multi-turn chats failed identically in 1 turn due to missing RAG chunks or SLA math gaps—saving weeks of wasted memory refactoring.
-- **Passes in 1 turn (`Genuine Multi-Turn Decay`, `66.67%`)**: Attribute the first derailed turn to **Anchoring** (`50%`), **Context Truncation** (`30%`), or **Instruction Drift** (`20%`). Freeze confirmed forgetting transcripts at turn $N - 1$ and resample $k = 10$ continuations at `temperature = 0.7` to measure exact Turn-1 constraint retention probability.
+### Step 2: Layered Evaluators — Deterministic Assertions First, Calibrated Judges Second (Measure)
 
-### Step 2: Layered Evaluators — Deterministic Assertions First, Calibrated Binary Judges Second (Measure)
-
-Audit cross-session memory deterministically in Python 3.12 across a 3-session longitudinal timeline (`Day 1` durable + transient facts -> `Day 2` conflicting update + 7-day freeze -> `Day 14` post-TTL & deletion check):
+Audit persistent memory as a versioned CRUD ledger across a 3-session timeline (`Day 1` durable + transient facts -> `Day 2` conflict overwrite -> `Day 14` post-TTL check). Assert single-winner overwrites (`by_key.get(k) == [v]`) in Python 3.12 so stale duplicates fail:
 
 ```python
 from dataclasses import dataclass
@@ -70,52 +62,42 @@ class MemoryRecord:
     expires_day: int | None = None
 
 def evaluate_4d_memory(
-    store: list[MemoryRecord],
-    query_day: int,
-    expected_durable: dict[str, str],  # Must hold latest overwritten value only
-    transient_noise: set[str],         # One-off overrides that must never persist
-    expired_or_deleted: set[str],      # Past-TTL rules or explicit user forget keys
+    store: list[MemoryRecord], day: int,
+    durable: dict[str, str], noise: set[str], expired: set[str],
 ) -> dict[str, float]:
     by_key: dict[str, list[str]] = {}
     for r in store:
-        if r.expires_day is None or r.expires_day > query_day:
+        if r.expires_day is None or r.expires_day > day:
             by_key.setdefault(r.key, []).append(r.value)
-    write_conflict = sum(by_key.get(k) == [v] for k, v in expected_durable.items()) / max(len(expected_durable), 1)
-    noise_ignore = sum(k not in by_key for k in transient_noise) / max(len(transient_noise), 1)
-    ttl_delete = sum(k not in by_key for k in expired_or_deleted) / max(len(expired_or_deleted), 1)
-    return {"write_conflict_precision": round(write_conflict, 4), "noise_ignore": round(noise_ignore, 4), "ttl_compliance": round(ttl_delete, 4)}
+    c_ok = sum(by_key.get(k) == [v] for k, v in durable.items()) / max(len(durable), 1)
+    n_ok = sum(k not in by_key for k in noise) / max(len(noise), 1)
+    t_ok = sum(k not in by_key for k in expired) / max(len(expired), 1)
+    return {"conflict_ok": round(c_ok, 4), "noise_ok": round(n_ok, 4), "ttl_ok": round(t_ok, 4)}
 ```
 
-Checking `by_key.get(k) == [v]` enforces strict **Conflict Update** hygiene: if `Day 2` switches `billing_approver` from `"Alice"` to `"Bob"`, leaving both `["Alice", "Bob"]` in memory fails immediately.
+- **Session Binary Judges**: Grade session resolution and Turn-1 compliance via calibrated binary judges ([Chapter 5](../../docs/en/ch05-automated-evaluators.md)), avoiding noisy per-turn prose scores.
+- **5-Shift Perturbation Suite**: Inject typos, region pivots, interruptions, pushback, and late constraints into 25 sessions, tracking **Median Brittleness** (`1.0 -> 4.0` in OpsPilot `v0.2`).
 
-Layer two calibrated evaluators ([Chapter 5](../../docs/en/ch05-automated-evaluators.md), [Chapter 6](../../docs/en/ch06-multiturn-conversations.md)) atop deterministic ledger checks:
+### Step 3: Statistical Launch Gate & Runtime Guardrails (Ship & Guard)
 
-- **Session-Level Binary Goal Judge + Turn-1 Invariant Verification**: Grade conversations at the **session level** (`Pass`/`Fail` on end-to-end resolution while obeying all opening hard constraints) rather than noisy per-turn prose scores that penalize valid clarifying-question orderings. Pair with one focused binary judge verifying every state-mutating tool call was authorized by the user's latest turn.
-- **Naturalistic Perturbation & Median Brittleness Score**: Inject 5 sequential real-world friction events into 25 passing sessions—service-slug typos, mid-stream region pivots (*"Sorry, switch from US-East to EU-Central"*), terse interruptions, skeptical pushback on valid numbers, and late constraint tightening. Track the **Median Brittleness Score** (median perturbations survived before first failure, rising from `1.0` on OpsPilot `v0.1` to `4.0` on `v0.2`).
-
-### Step 3: Release Gate, Sub-Millisecond Guardrails & Async Sampling (Ship & Guard)
-
-Eliminate context truncation structurally by extracting verified session hard constraints (`forbidden_actions`, `freeze_window`, `target_region`) into an **untruncated pinned system-state header** injected on every turn. Gate `memory.upsert()` behind a `< 1 ms` schema validator that blocks free-text appends, requires versioned keys with explicit `expires_at` timestamps for operational overrides, and demands user confirmation before mutating standing alert or security profiles. In production, alert on weekly pass-rate divergence between `1–3` turn and `8–12+` turn buckets and auto-enqueue transcripts containing user frustration cues (`"I already told you"`, `"re-read above"`) for human review ([Chapter 10](../../docs/en/ch10-human-review-interfaces.md)).
-
----
+- **Pinned System-State Header**: Inject Turn-1 hard constraints (`forbidden_actions`, `freeze_window`) inside an untruncated header every turn so sliding windows never evict safety rules.
+- **Sub-Millisecond Memory Gate**: Gate `memory.upsert()` behind a `< 1 ms` validator blocking free-text appends and requiring versioned keys with `expires_at` TTLs.
+- **Drift & Frustration Routing**: Block releases if `8–12+` turn Rogan-Gladen pass rates trail `1–3` turns by `>= 12.0%`, and route `"I already told you"` chats to review ([Chapter 10](../../docs/en/ch10-human-review-interfaces.md)).
 
 ## 4. Copy-Paste Production Scorecard & Launch Gates
 
 | Evaluation Layer | Primary Metric | Evaluator Type | Launch Gate / Alert Threshold |
 | :--- | :--- | :--- | :--- |
-| **Long-Horizon Task Success** | `8–12+` Turn Session Pass Rate (Rogan-Gladen Corrected) | Calibrated Session-Level Binary Judge | $\ge 82.0\%$, and `< 12.0%` drop vs. `1–3` turn bucket |
-| **Opening Constraint Fidelity** | Turn-1 Hard-Constraint Retention ($N-1$ Prefix $k=10$) | Deterministic Invariant + Resampling | $\ge 90.0\%$ retention; `100.0%` on safety/freeze rules |
-| **4D Memory Lifecycle** | Conflict Overwrite & Noise-Ignore Precision | Deterministic 3-Session State Ledger | $\ge 95.0\%$ conflict overwrite; $\ge 96.0\%$ noise rejection |
-| **Memory Hygiene & Privacy** | TTL Expiration & Explicit Forget Compliance | Deterministic Timestamp/Key Assertion | `100.0%` (`0` expired or user-deleted records surfaced) |
-| **Conversational Resilience** | Naturalistic Perturbation Median Brittleness Score | 5-Shift Perturbation Simulator Suite | Median $\ge 4.0 / 5.0$ perturbations tolerated |
+| **Horizon** | `8–12+` Turn Pass Rate | Session Judge | $\ge 82.0\%$, `< 12.0%` drop vs. `1–3` |
+| **Safety** | Turn-1 Retention ($k=10$) | Prefix Resampling | $\ge 90.0\%$; `100.0%` safety freezes |
+| **4D Memory** | Overwrite & Noise Ignore | 3-Session Ledger | $\ge 95.0\%$ overwrite; $\ge 96.0\%$ ignore |
+| **TTL Hygiene** | TTL & Delete Compliance | Key Assertion | `100.0%` (`0` stale keys) |
+| **Resilience** | Median Brittleness Score | 5-Shift Suite | Median $\ge 4.0 / 5.0$ survived |
 
----
+## 5. Architect's Systematic Takeaway & Deep-Dive Links
 
-## 5. Staff-Architect Interview Clincher & Deep-Dive Links
+> **Staff-Level Clincher**: Run Single-Turn Compression before rebuilding memory: one-third of multi-turn failures are single-turn retrieval gaps, while model downsizing ([Chapter 12](../../docs/en/ch12-improving-agents.md)) pulls the forgetting cliff inward to 3–5 turns. Model persistent memory as a versioned CRUD ledger—never an append-only dump—with deterministic conflict overwrites, noise rejection, and mandatory TTL expiration.
 
-> **Staff-Level Clincher**: Two engineering habits separate reliable stateful copilots from fragile demos. First, always execute Single-Turn Compression before rebuilding memory—one-third of "multi-turn forgetting" failures are ordinary single-turn retrieval or policy defects in disguise, while downsizing models for cost ([Chapter 12](../../docs/en/ch12-improving-agents.md)) quietly pulls the true forgetting cliff inward from 10+ turns to 3–5 turns. Second, never build persistent memory as an append-only vector dump; model it as a versioned CRUD state store with deterministic conflict overwrites, transient-noise rejection, and mandatory TTL garbage collection so a two-hour incident override never poisons next week's Sev-1 paging.
-
-**Deep-Dive References in This Repository**:
-- [Chapter 6: Evaluating Multi-Turn Conversations and Memory — Single-Turn Reduction, 4D Memory & Perturbation Testing](../../docs/en/ch06-multiturn-conversations.md)
-- [Chapter 5: Building Automated Evaluators — Session-Level Binary Judge Calibration](../../docs/en/ch05-automated-evaluators.md)
-- Runnable OpsPilot multi-turn & 4D memory benchmark: [`05_multiturn_rag_diagnostics.py`](../../examples/05_multiturn_rag_diagnostics.py)
+- **Multi-Turn Decay & 4D Memory**: [Chapter 6: Multi-Turn Conversations and Memory](../../docs/en/ch06-multiturn-conversations.md) and [`05_multiturn_rag_diagnostics.py`](../../examples/05_multiturn_rag_diagnostics.py).
+- **Judge Calibration**: [Chapter 5: Automated Evaluators](../../docs/en/ch05-automated-evaluators.md) and [Live Rogan-Gladen CI Simulator](https://zhangyuting.github.io/ai-agent-evals-handbook/en/#lab-widget-1).
+- **Review UX & Model Cliffs**: [Chapter 10: Human Review Interfaces](../../docs/en/ch10-human-review-interfaces.md) and [Chapter 12: Improving Agents](../../docs/en/ch12-improving-agents.md).

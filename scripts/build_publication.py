@@ -1490,18 +1490,18 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
   <style>
 {web_css}
     .hub-wrap {{
-      max-inline-size: 64rem;
+      max-inline-size: 62rem;
       margin: 0 auto;
-      padding: calc(var(--topbar-h) + 2.4rem) 1.5rem 4rem;
+      padding: calc(var(--topbar-h) + 3.1rem) clamp(1.5rem, 4vw, 2.5rem) 5.5rem;
     }}
     .hub-hero {{
       text-align: center;
-      margin-block-end: 2.3rem;
+      margin-block-end: 3.1rem;
     }}
     .hub-emblem {{
-      inline-size: 5rem;
-      block-size: 5rem;
-      margin: 0 auto 1.1rem;
+      inline-size: 5.25rem;
+      block-size: 5.25rem;
+      margin: 0 auto 1.25rem;
     }}
     .hub-emblem svg {{
       inline-size: 100%;
@@ -1510,20 +1510,20 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
     }}
     .hub-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr));
-      gap: 1.5rem;
-      margin-block-end: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr));
+      gap: 1.85rem;
+      margin-block-end: 2.5rem;
     }}
     .hub-card {{
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       border-block-start: 3.5px solid var(--accent);
-      border-radius: 8px;
-      padding: 1.6rem 1.55rem;
+      border-radius: 12px;
+      padding: 2rem 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: 1.45rem;
     }}
     .hub-card-kicker {{
       font-family: var(--font-mono);
@@ -1531,89 +1531,89 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
       font-weight: 600;
       letter-spacing: 0.12em;
       color: var(--accent);
-      margin-block-end: 0.38rem;
+      margin-block-end: 0.5rem;
     }}
     .hub-card-title {{
       font-family: var(--font-serif);
-      font-size: 1.46rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--ink);
-      margin: 0 0 0.38rem 0;
-      line-height: 1.3;
+      margin: 0 0 0.5rem 0;
+      line-height: 1.34;
     }}
     .hub-card-sub {{
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin: 0 0 0.8rem 0;
-      line-height: 1.55;
+      margin: 0 0 0.95rem 0;
+      line-height: 1.62;
     }}
     .hub-card-desc {{
-      font-size: 0.89rem;
+      font-size: 0.91rem;
       color: var(--ink-secondary);
-      line-height: 1.66;
-      margin: 0 0 0.85rem 0;
+      line-height: 1.76;
+      margin: 0 0 1.1rem 0;
     }}
     .hub-card-specs {{
       font-family: var(--font-mono);
       font-size: 0.76rem;
       color: var(--muted);
       background-color: var(--bg-subtle);
-      border-radius: 5px;
-      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
     }}
     .hub-actions {{
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.65rem;
     }}
     .hub-section {{
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.4rem 1.55rem;
-      margin-block-end: 1.5rem;
+      border-radius: 12px;
+      padding: 1.85rem 2rem;
+      margin-block-end: 2.2rem;
     }}
     .hub-section h2 {{
-      font-size: 1.04rem;
-      margin: 0 0 0.9rem 0;
+      font-size: 1.08rem;
+      margin: 0 0 1.15rem 0;
       color: var(--ink);
     }}
     .hub-labs-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+      gap: 1.25rem;
     }}
     .hub-lab-card {{
       background-color: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.95rem 1rem;
+      border-radius: 8px;
+      padding: 1.2rem 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.7rem;
-      font-size: 0.85rem;
-      line-height: 1.55;
+      gap: 0.95rem;
+      font-size: 0.86rem;
+      line-height: 1.68;
       color: var(--ink-secondary);
     }}
     .hub-lab-card strong {{
       display: block;
       color: var(--ink);
-      font-size: 0.92rem;
-      margin-block-end: 0.25rem;
+      font-size: 0.94rem;
+      margin-block-end: 0.35rem;
     }}
     .hub-parts-grid {{
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-      gap: 1rem;
-      font-size: 0.86rem;
-      line-height: 1.6;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.72;
       color: var(--ink-secondary);
     }}
     .hub-parts-grid strong {{
       display: block;
       color: var(--accent);
-      margin-block-end: 0.2rem;
+      margin-block-end: 0.3rem;
     }}
   </style>
 </head>
@@ -1638,7 +1638,7 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
   <main class="hub-wrap" id="hub-top">
     <header class="hub-hero">
       <div class="hub-emblem">{emblem}</div>
-      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; 10 PRODUCTION CASE PLAYBOOKS</div>
+      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; 10 EMPIRICAL CASE PLAYBOOKS</div>
       <h1 class="book-hero-title">AI Agent Evaluation Engineering</h1>
       <p class="book-hero-subtitle">
         From Error Analysis and Statistical Calibration to Production Improvement<br>
@@ -1650,13 +1650,13 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
     </header>
 
     <section class="hub-section" style="border-block-start:3.5px solid #d97706;" aria-label="Fast Track Field Case Playbooks">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
         <div style="flex:1 1 26rem;">
-          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.12em;color:var(--warn);margin-bottom:0.3rem;">FAST TRACK · 3-MINUTE BATTLE CARDS &amp; ARCHITECT INTERVIEW SCENARIOS</div>
-          <h2 style="font-size:1.18rem;margin:0 0 0.35rem 0;">In a Hurry? Jump Straight Into 10 Production Case Playbooks · 急用查方案？直达十大高频实战案例库</h2>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-secondary);margin:0;">
-            Filterable 3-minute blueprints with failure traces, anti-patterns, Python 3.12 assertions, and launch gates: <strong>Text-to-SQL · Refund Write-Actions · RAG Blame Attribution · 40-Tool MCP · Coding · Deep Research · Multi-Turn Memory · Browser GUI · Multi-Agent · 60% Cost Cascades</strong>.<br>
-            <span lang="zh-CN">不想从头啃整本书？直接按痛点筛选 10 张“3 分钟实战作战卡”，一键复制 Python 确定性断言、上线红线指标看板与架构师面试点睛回答。</span>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;color:var(--warn);margin-bottom:0.45rem;">FAST TRACK · 10 EMPIRICAL PRODUCTION CASE PLAYBOOKS</div>
+          <h2 style="font-size:1.22rem;margin:0 0 0.5rem 0;line-height:1.4;">10 High-Frequency Agent Evaluation Blueprints · 十大高频实战案例库</h2>
+          <p style="font-size:0.91rem;line-height:1.72;color:var(--ink-secondary);margin:0;">
+            Grounded in peer-reviewed benchmarks and production postmortems—master the complete Evaluation Engineering system through 10 self-contained playbooks with Python 3.12 assertions and launch scorecards.<br>
+            <span lang="zh-CN">基于行业公开实证基准与工程复盘：用 10 个高频实战切口快速建立完整评估工程体系，一键复用 Python 确定性断言与上线红线看板。</span>
           </p>
         </div>
         <div class="hub-actions">

@@ -84,9 +84,9 @@
   --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
 
-  --topbar-h: 3.35rem;
+  --topbar-h: 3.45rem;
   --sidebar-w: 19.5rem;
-  --measure: 50rem;
+  --measure: 46rem;
 }
 
 *,
@@ -97,8 +97,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
-  font-size: 16px;
+  scroll-padding-top: calc(var(--topbar-h) + 2rem);
+  font-size: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,16 +112,19 @@ body {
   background-color: var(--bg-page);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.78;
-  text-align: left;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+  text-align: start;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Refined English Monograph Prose Typography */
 html[lang="en"] .chapter-section {
   font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-size: 1.04rem;
-  line-height: 1.72;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  letter-spacing: 0;
 }
 
 html[lang="en"] .chapter-section h1,
@@ -166,12 +169,12 @@ html[lang="en"] .chapter-section .web-only-simulator {
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
-  block-size: var(--topbar-h);
+  min-block-size: var(--topbar-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-inline: 1.25rem;
+  padding: 0.4rem 1.25rem;
   background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--border);
@@ -226,6 +229,8 @@ html[lang="en"] .chapter-section .web-only-simulator {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--ink-secondary);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -423,16 +428,49 @@ dialog.Drawer::backdrop {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .topbar {
+    padding-inline: 0.75rem;
+    gap: 0.5rem;
+  }
   .topbar-badge {
     display: none;
+  }
+  .topbar-left:has(#mobile-toc-open) {
+    flex-shrink: 0;
+  }
+  .topbar-left:has(#mobile-toc-open) .topbar-brand {
+    display: none;
+  }
+  .topbar-actions {
+    flex: 0 1 auto;
+    flex-shrink: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    min-inline-size: 0;
+  }
+  .topbar-actions::-webkit-scrollbar {
+    display: none;
+  }
+  .topbar-actions a[target="_blank"],
+  .topbar-actions a[download],
+  .topbar-actions a[href$="../index.html"] {
+    display: none;
+  }
+  .btn-chrome {
+    padding: 0.3rem 0.52rem;
+    font-size: 0.75rem;
+  }
+  .monograph-main {
+    padding: 2rem 1.15rem 4.5rem;
   }
 }
 
 /* ── 5. Main Book Reading Column ────────────────────────────────────────── */
 .monograph-main {
   min-inline-size: 0;
-  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+  padding: 3.25rem clamp(1.5rem, 5vw, 4.5rem) 6.5rem;
 }
 
 .monograph-container {
@@ -443,8 +481,8 @@ dialog.Drawer::backdrop {
 /* Book Hero Header */
 .book-hero {
   text-align: center;
-  padding: 1.5rem 0 2.4rem;
-  margin-block-end: 2.6rem;
+  padding: 2rem 0 2.85rem;
+  margin-block-end: 3.25rem;
   border-block-end: 2px solid var(--accent);
 }
 
@@ -453,44 +491,48 @@ dialog.Drawer::backdrop {
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent);
-  margin-block-end: 0.65rem;
+  margin-block-end: 0.85rem;
 }
 
 .book-hero-title {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 3.8vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.28;
   color: var(--ink);
-  margin: 0 0 0.65rem 0;
+  margin: 0 0 0.85rem 0;
+  text-wrap: balance;
 }
 
 .book-hero-subtitle {
   font-size: 1.08rem;
+  line-height: 1.72;
   color: var(--muted);
-  margin: 0 auto 1.4rem;
-  max-inline-size: 38rem;
+  margin: 0 auto 1.65rem;
+  max-inline-size: 39rem;
+  text-wrap: balance;
 }
 
 .book-hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
-  margin-block-end: 1.4rem;
+  gap: 0.75rem;
+  margin-block-end: 1.55rem;
 }
 
 .book-hero-meta {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
   color: var(--muted);
 }
 
 /* Part Divider Banner in Web Stream */
 .web-part-divider {
-  margin: 3.6rem 0 2.2rem;
-  padding: 1.6rem 1.5rem;
+  margin: 4.2rem 0 2.6rem;
+  padding: 1.85rem 1.75rem;
   background-color: var(--accent-light);
-  border-radius: 8px;
+  border-radius: 10px;
   text-align: center;
 }
 
@@ -500,44 +542,46 @@ dialog.Drawer::backdrop {
   font-weight: 600;
   letter-spacing: 0.2em;
   color: var(--accent);
-  margin-block-end: 0.35rem;
+  margin-block-end: 0.45rem;
 }
 
 .web-part-title {
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   font-weight: 600;
   color: var(--ink);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.6rem 0;
+  text-wrap: balance;
 }
 
 .web-part-lead {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--ink-secondary);
   max-inline-size: 40rem;
   margin: 0 auto;
-  line-height: 1.7;
+  line-height: 1.76;
 }
 
 /* Chapter Section & ElegantBook Headings */
 .chapter-section {
-  margin-block-end: 4.2rem;
-  padding-block-start: 1.2rem;
+  margin-block-end: 4.8rem;
+  padding-block-start: 1.4rem;
 }
 
 .chapter-section + .chapter-section {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 2.8rem;
+  padding-block-start: 3.6rem;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.35;
+  line-height: 1.38;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 h1.chapter-heading {
-  font-size: clamp(1.65rem, 2.6vw, 2.05rem);
-  margin: 0.4rem 0 1.6rem 0;
-  padding-block-end: 0.55rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  margin: 0.5rem 0 1.85rem 0;
+  padding-block-end: 0.7rem;
   border-block-end: 2px solid var(--accent);
   color: var(--accent);
   text-align: center;
@@ -546,32 +590,32 @@ h1.chapter-heading {
 
 h1.chapter-heading .section-header-number {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 400;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--muted);
-  letter-spacing: 0.2em;
-  margin-block-end: 0.35rem;
+  letter-spacing: 0.18em;
+  margin-block-end: 0.42rem;
 }
 
 .chapter-section h2 {
   font-size: 1.38rem;
   color: var(--ink);
-  margin: 2.1rem 0 0.85rem;
-  padding-block-end: 0.3rem;
+  margin: 2.85rem 0 1.15rem;
+  padding-block-end: 0.42rem;
   border-block-end: 1px solid var(--border);
 }
 
 .chapter-section h3 {
   font-size: 1.15rem;
   color: var(--accent);
-  margin: 1.6rem 0 0.6rem;
-  padding-inline-start: 0.45rem;
+  margin: 2.15rem 0 0.85rem;
+  padding-inline-start: 0;
 }
 
 .chapter-section h4 {
   font-size: 1.02rem;
   color: var(--muted);
-  margin: 1.25rem 0 0.45rem;
+  margin: 1.5rem 0 0.6rem;
 }
 
 .section-header-number {
@@ -582,32 +626,35 @@ h1.chapter-heading .section-header-number {
 }
 
 .chapter-section p {
-  margin: 0 0 0.95rem 0;
+  margin: 0 0 1.35rem 0;
+  text-wrap: pretty;
 }
 
 .chapter-section a {
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 .chapter-section ul,
 .chapter-section ol {
-  margin: 0.5rem 0 1rem;
+  margin: 0.85rem 0 1.55rem;
   padding-inline-start: 1.55rem;
 }
 
 .chapter-section li {
-  margin-block-end: 0.32rem;
+  margin-block-end: 0.72rem;
+  line-height: 1.84;
+  text-wrap: pretty;
 }
 
 /* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
 blockquote {
-  margin: 1.35rem 0;
-  padding: 0.9rem 1.25rem;
+  margin: 1.8rem 0;
+  padding: 1.25rem 1.55rem;
   border-inline-start: 3.5px solid var(--accent);
   background-color: var(--accent-light);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
   font-style: normal;
 }
 
@@ -615,32 +662,44 @@ blockquote.callout-roadmap {
   background-color: light-dark(#f4fafa, #132224);
   border: 1px solid light-dark(#c5e0e0, #234245);
   border-block-start: 3px solid var(--accent);
-  border-radius: 6px;
-  padding: 1rem 1.3rem;
+  border-radius: 10px;
+  padding: 1.35rem 1.65rem;
+  margin: 1.65rem 0 2.1rem;
   font-size: 0.94rem;
+  line-height: 1.78;
 }
 
 blockquote.callout-insight {
   background-color: light-dark(#f2f5f9, #151d28);
   border: 1px solid light-dark(#dbe3ee, #28364a);
   border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
 }
 
 blockquote.callout-practice {
   background-color: light-dark(#e7f4f4, #142828);
   border: 1px solid light-dark(#c2dfdf, #234245);
   border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
 }
 
 blockquote p {
-  margin: 0.4rem 0;
+  margin: 0.55rem 0;
+  text-wrap: pretty;
 }
 
 blockquote ul,
 blockquote ol {
-  margin: 0.35rem 0 0.45rem;
+  margin: 0.6rem 0 0.55rem;
+}
+
+blockquote li {
+  margin-block-end: 0.55rem;
+  line-height: 1.76;
+}
+
+blockquote li:last-child {
+  margin-block-end: 0;
 }
 
 blockquote p:first-child { margin-block-start: 0; }
@@ -649,8 +708,8 @@ blockquote ul:last-child,
 blockquote ol:last-child { margin-block-end: 0; }
 
 blockquote p.callout-ref {
-  margin-block-start: 0.6rem;
-  padding-block-start: 0.45rem;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.55rem;
   border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
   font-size: 0.84rem;
   color: var(--muted);
@@ -659,11 +718,11 @@ blockquote p.callout-ref {
 
 /* Figures & Single-Concept Vector SVGs */
 figure {
-  margin: 1.75rem 0;
-  padding: 1rem;
+  margin: 2.2rem 0;
+  padding: 1.35rem;
   background-color: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   text-align: center;
 }
 
@@ -679,7 +738,7 @@ figcaption {
   color: var(--muted);
   font-size: 0.86rem;
   text-align: center;
-  margin-block-start: 0.65rem;
+  margin-block-start: 0.8rem;
 }
 
 /* Unbordered Soft Inline Code & Clean Code Blocks */
@@ -695,8 +754,8 @@ blockquote code,
 figcaption code {
   background-color: var(--inline-code-bg);
   color: var(--ink);
-  padding: 0.1em 0.34em;
-  border-radius: 0.25em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.28em;
   border: none;
   font-size: 0.87em;
   word-break: normal;
@@ -711,26 +770,26 @@ td code.code-nowrap,
 
 .code-block-wrapper {
   position: relative;
-  margin: 1.15rem 0 1.35rem;
+  margin: 1.6rem 0 1.95rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--code-bg);
   overflow: hidden;
 }
 
 .copy-btn {
   position: absolute;
-  inset-block-start: 0.45rem;
-  inset-inline-end: 0.5rem;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  padding: 0.18rem 0.52rem;
+  font-size: 0.74rem;
+  padding: 0.22rem 0.58rem;
   color: var(--muted);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
-  opacity: 0.82;
+  opacity: 0.86;
 }
 
 .copy-btn:hover,
@@ -742,11 +801,11 @@ td code.code-nowrap,
 
 .code-block-wrapper pre {
   margin: 0;
-  padding: 0.95rem 1.1rem;
+  padding: 1.2rem 1.35rem;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.84rem;
-  line-height: 1.56;
+  line-height: 1.66;
 }
 
 .code-block-wrapper pre code {
@@ -771,14 +830,14 @@ p.table-caption {
   font-weight: 600;
   color: var(--ink);
   text-align: center;
-  margin: 1.4rem 0 0.45rem;
+  margin: 1.75rem 0 0.55rem;
 }
 
 .table-wrapper {
   overflow-x: auto;
-  margin: 0.45rem 0 1.5rem;
+  margin: 0.65rem 0 2.1rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--bg-elevated);
 }
 
@@ -786,15 +845,15 @@ p.table-caption {
   inline-size: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
-  line-height: 1.56;
+  line-height: 1.66;
 }
 
 .table-wrapper th,
 .table-wrapper td {
-  padding: 0.6rem 0.88rem;
+  padding: 0.78rem 1.05rem;
   border-block-end: 1px solid var(--border);
   border-inline-end: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -1131,18 +1190,18 @@ math[display="block"] {
 }
 
     .hub-wrap {
-      max-inline-size: 64rem;
+      max-inline-size: 62rem;
       margin: 0 auto;
-      padding: calc(var(--topbar-h) + 2.4rem) 1.5rem 4rem;
+      padding: calc(var(--topbar-h) + 3.1rem) clamp(1.5rem, 4vw, 2.5rem) 5.5rem;
     }
     .hub-hero {
       text-align: center;
-      margin-block-end: 2.3rem;
+      margin-block-end: 3.1rem;
     }
     .hub-emblem {
-      inline-size: 5rem;
-      block-size: 5rem;
-      margin: 0 auto 1.1rem;
+      inline-size: 5.25rem;
+      block-size: 5.25rem;
+      margin: 0 auto 1.25rem;
     }
     .hub-emblem svg {
       inline-size: 100%;
@@ -1151,20 +1210,20 @@ math[display="block"] {
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr));
-      gap: 1.5rem;
-      margin-block-end: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr));
+      gap: 1.85rem;
+      margin-block-end: 2.5rem;
     }
     .hub-card {
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       border-block-start: 3.5px solid var(--accent);
-      border-radius: 8px;
-      padding: 1.6rem 1.55rem;
+      border-radius: 12px;
+      padding: 2rem 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: 1.45rem;
     }
     .hub-card-kicker {
       font-family: var(--font-mono);
@@ -1172,89 +1231,89 @@ math[display="block"] {
       font-weight: 600;
       letter-spacing: 0.12em;
       color: var(--accent);
-      margin-block-end: 0.38rem;
+      margin-block-end: 0.5rem;
     }
     .hub-card-title {
       font-family: var(--font-serif);
-      font-size: 1.46rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--ink);
-      margin: 0 0 0.38rem 0;
-      line-height: 1.3;
+      margin: 0 0 0.5rem 0;
+      line-height: 1.34;
     }
     .hub-card-sub {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin: 0 0 0.8rem 0;
-      line-height: 1.55;
+      margin: 0 0 0.95rem 0;
+      line-height: 1.62;
     }
     .hub-card-desc {
-      font-size: 0.89rem;
+      font-size: 0.91rem;
       color: var(--ink-secondary);
-      line-height: 1.66;
-      margin: 0 0 0.85rem 0;
+      line-height: 1.76;
+      margin: 0 0 1.1rem 0;
     }
     .hub-card-specs {
       font-family: var(--font-mono);
       font-size: 0.76rem;
       color: var(--muted);
       background-color: var(--bg-subtle);
-      border-radius: 5px;
-      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
     }
     .hub-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
     .hub-section {
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.4rem 1.55rem;
-      margin-block-end: 1.5rem;
+      border-radius: 12px;
+      padding: 1.85rem 2rem;
+      margin-block-end: 2.2rem;
     }
     .hub-section h2 {
-      font-size: 1.04rem;
-      margin: 0 0 0.9rem 0;
+      font-size: 1.08rem;
+      margin: 0 0 1.15rem 0;
       color: var(--ink);
     }
     .hub-labs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+      gap: 1.25rem;
     }
     .hub-lab-card {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.95rem 1rem;
+      border-radius: 8px;
+      padding: 1.2rem 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.7rem;
-      font-size: 0.85rem;
-      line-height: 1.55;
+      gap: 0.95rem;
+      font-size: 0.86rem;
+      line-height: 1.68;
       color: var(--ink-secondary);
     }
     .hub-lab-card strong {
       display: block;
       color: var(--ink);
-      font-size: 0.92rem;
-      margin-block-end: 0.25rem;
+      font-size: 0.94rem;
+      margin-block-end: 0.35rem;
     }
     .hub-parts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-      gap: 1rem;
-      font-size: 0.86rem;
-      line-height: 1.6;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.72;
       color: var(--ink-secondary);
     }
     .hub-parts-grid strong {
       display: block;
       color: var(--accent);
-      margin-block-end: 0.2rem;
+      margin-block-end: 0.3rem;
     }
   </style>
 </head>
@@ -1294,7 +1353,7 @@ math[display="block"] {
   <line x1="18" y1="76" x2="78" y2="76" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
   <circle cx="64" cy="76" r="5.5" fill="#ffffff" stroke="#071822" stroke-width="2"/>
 </svg></div>
-      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; 10 PRODUCTION CASE PLAYBOOKS</div>
+      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; 10 EMPIRICAL CASE PLAYBOOKS</div>
       <h1 class="book-hero-title">AI Agent Evaluation Engineering</h1>
       <p class="book-hero-subtitle">
         From Error Analysis and Statistical Calibration to Production Improvement<br>
@@ -1306,13 +1365,13 @@ math[display="block"] {
     </header>
 
     <section class="hub-section" style="border-block-start:3.5px solid #d97706;" aria-label="Fast Track Field Case Playbooks">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
         <div style="flex:1 1 26rem;">
-          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.12em;color:var(--warn);margin-bottom:0.3rem;">FAST TRACK · 3-MINUTE BATTLE CARDS &amp; ARCHITECT INTERVIEW SCENARIOS</div>
-          <h2 style="font-size:1.18rem;margin:0 0 0.35rem 0;">In a Hurry? Jump Straight Into 10 Production Case Playbooks · 急用查方案？直达十大高频实战案例库</h2>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-secondary);margin:0;">
-            Filterable 3-minute blueprints with failure traces, anti-patterns, Python 3.12 assertions, and launch gates: <strong>Text-to-SQL · Refund Write-Actions · RAG Blame Attribution · 40-Tool MCP · Coding · Deep Research · Multi-Turn Memory · Browser GUI · Multi-Agent · 60% Cost Cascades</strong>.<br>
-            <span lang="zh-CN">不想从头啃整本书？直接按痛点筛选 10 张“3 分钟实战作战卡”，一键复制 Python 确定性断言、上线红线指标看板与架构师面试点睛回答。</span>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;color:var(--warn);margin-bottom:0.45rem;">FAST TRACK · 10 EMPIRICAL PRODUCTION CASE PLAYBOOKS</div>
+          <h2 style="font-size:1.22rem;margin:0 0 0.5rem 0;line-height:1.4;">10 High-Frequency Agent Evaluation Blueprints · 十大高频实战案例库</h2>
+          <p style="font-size:0.91rem;line-height:1.72;color:var(--ink-secondary);margin:0;">
+            Grounded in peer-reviewed benchmarks and production postmortems—master the complete Evaluation Engineering system through 10 self-contained playbooks with Python 3.12 assertions and launch scorecards.<br>
+            <span lang="zh-CN">基于行业公开实证基准与工程复盘：用 10 个高频实战切口快速建立完整评估工程体系，一键复用 Python 确定性断言与上线红线看板。</span>
           </p>
         </div>
         <div class="hub-actions">

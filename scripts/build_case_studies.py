@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile Bilingual Field Case Playbooks (`case-studies/{zh,en}/01..10.md`) into Interactive Web Pages.
+"""Compile Bilingual Field Case Playbooks (`case-studies/{zh,en}/01..10.md`) into Spacious Interactive Web Pages.
 
 Outputs:
 - `site/cases/zh/index.html` (Chinese Interactive Case Playbooks & Architect Scenarios Workbench)
@@ -46,6 +46,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "代码与数据",
         "short_en": "Text-to-SQL & Data Analyst Agents",
         "short_zh": "Text-to-SQL 与数据分析 Agent",
+        "pillar_en": "Result-Set Invariants",
+        "pillar_zh": "沙箱结果集不变量",
+        "evidence_en": "Spider 2.0 · Uber QueryGPT",
+        "evidence_zh": "实证：Spider 2.0 · Uber QueryGPT",
+        "phase": "analyze",
     },
     {
         "num": "02",
@@ -55,6 +60,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "写操作与风控",
         "short_en": "Customer Refund & State-Mutating Agents",
         "short_zh": "客服售后与资金写操作 Agent",
+        "pillar_en": "Split Rubrics & Rogan-Gladen CI",
+        "pillar_zh": "正交二元评委 + 置信下界",
+        "evidence_en": "Air Canada Ruling · RLHF Sycophancy",
+        "evidence_zh": "实证：加航败诉判例 · RLHF 顺从偏差",
+        "phase": "analyze",
     },
     {
         "num": "03",
@@ -64,6 +74,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "RAG 与长文档",
         "short_en": "Enterprise RAG Blame Attribution",
         "short_zh": "企业知识库 RAG 四象限定责",
+        "pillar_en": "4-Quadrant Attribution & NDCG@k",
+        "pillar_zh": "四象限解耦定责 + NDCG@k",
+        "evidence_en": "Stanford RegLab · LegalBench-RAG",
+        "evidence_zh": "实证：Stanford RegLab · LegalBench-RAG",
+        "phase": "measure",
     },
     {
         "num": "04",
@@ -73,6 +88,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "多步工具与 GUI",
         "short_en": "Multi-Step MCP & 40+ Tool Workflows",
         "short_zh": "多步 MCP 与 40+ 工具编排 Agent",
+        "pillar_en": "6×6 State-Transition Heatmap",
+        "pillar_zh": "四阶审计 + 6×6 转移热力图",
+        "evidence_en": "Berkeley BFCL · MSFT MCP Study",
+        "evidence_zh": "实证：BFCL 榜单 · 微软 MCP 干扰研究",
+        "phase": "measure",
     },
     {
         "num": "05",
@@ -82,6 +102,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "代码与数据",
         "short_en": "Coding & Multi-File Refactoring Agents",
         "short_zh": "Coding 与多文件代码重构 Agent",
+        "pillar_en": "Immutable Held-Out F2P/P2P",
+        "pillar_zh": "防篡改隔离测试集 (F2P/P2P)",
+        "evidence_en": "SWE-bench Audits · UTBoost",
+        "evidence_zh": "实证：SWE-bench 作弊审计 · UTBoost",
+        "phase": "measure",
     },
     {
         "num": "06",
@@ -91,6 +116,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "RAG 与长文档",
         "short_en": "Deep Research & Legal/Clinical Long Docs",
         "short_zh": "Deep Research 与法律/医疗长文档",
+        "pillar_en": "Atomic-Claim NLI & 30s Review UI",
+        "pillar_zh": "原子命题 NLI + 30 秒双栏复核",
+        "evidence_en": "Lost in the Middle · Princeton ALCE",
+        "evidence_zh": "实证：Lost in the Middle · ALCE",
+        "phase": "measure",
     },
     {
         "num": "07",
@@ -100,6 +130,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "多轮与多智能体",
         "short_en": "Multi-Turn Copilots & Long-Term Memory",
         "short_zh": "多轮对话与跨会话长期记忆",
+        "pillar_en": "Single-Turn Compression & 4D Memory",
+        "pillar_zh": "单轮压缩归因 + 记忆四维测试",
+        "evidence_en": "MSFT/Salesforce 200k Study · LongMemEval",
+        "evidence_zh": "实证：微软 20 万轮对话研究 · LongMemEval",
+        "phase": "analyze",
     },
     {
         "num": "08",
@@ -109,6 +144,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "多步工具与 GUI",
         "short_en": "Browser & GUI Computer-Use Agents",
         "short_zh": "浏览器与 GUI 自动化操作 Agent",
+        "pillar_en": "World-State Postconditions",
+        "pillar_zh": "世界状态后置断言 + 高危拦截",
+        "evidence_en": "WebArena · OSWorld · Indirect Injection",
+        "evidence_zh": "实证：WebArena · OSWorld · 间接注入",
+        "phase": "improve",
     },
     {
         "num": "09",
@@ -118,6 +158,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "多轮与多智能体",
         "short_en": "Multi-Agent Orchestrators (Planner–Worker)",
         "short_zh": "多智能体协同（Planner-Worker-Verifier）",
+        "pillar_en": "Single-Agent ROI & Handoff Schema",
+        "pillar_zh": "单智能体基线 + 强类型移交契约",
+        "evidence_en": "UC Berkeley MAST (1,642 Traces)",
+        "evidence_zh": "实证：UC Berkeley MAST (1,642 轨迹)",
+        "phase": "improve",
     },
     {
         "num": "10",
@@ -127,6 +172,11 @@ CASE_SPECS: list[dict[str, Any]] = [
         "cat_zh": "降本与级联",
         "short_en": "Slashing Agent Inference Spend by 60%+",
         "short_zh": "高并发 Agent 推理降本 60%+ 实战",
+        "pillar_en": "KV Cache Audit & logprobs Cascade",
+        "pillar_zh": "静态前缀缓存 + logprobs 级联",
+        "evidence_en": "Stanford FrugalGPT · LMSYS RouteLLM",
+        "evidence_zh": "实证：Stanford FrugalGPT · RouteLLM",
+        "phase": "improve",
     },
 ]
 
@@ -141,22 +191,119 @@ CATEGORY_FILTERS: list[dict[str, str]] = [
 ]
 
 CASE_EXTRA_CSS = """
-/* ── Case Playbooks Interactive Explorer Extensions ─────────────────────── */
-.book-hero-title,
-.book-hero-subtitle {
-  text-wrap: balance;
+/* ── Spacious Editorial Case Playbooks Layout & Progressive Disclosure ──── */
+.monograph-container.cases-container {
+  max-inline-size: 54rem;
 }
 
+/* 1. Evaluation Engineering System Map (3-Phase Overview Strip) */
+.eval-system-map {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.55rem 1.75rem;
+  margin-block-end: 2.35rem;
+}
+
+.eval-system-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-end: 1.15rem;
+}
+
+.eval-system-map-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.eval-system-map-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.eval-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.15rem;
+}
+
+.eval-phase-col {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eval-phase-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.eval-phase-desc {
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--muted);
+  margin: 0;
+}
+
+.eval-phase-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.sys-map-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.36rem 0.62rem;
+  text-decoration: none;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.sys-map-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.sys-map-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* 2. Filter Bar */
 .cases-filter-bar {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   border-block-start: 3px solid var(--accent);
-  border-radius: 8px;
-  padding: 1.1rem 1.25rem;
-  margin-block-end: 1.6rem;
+  border-radius: 12px;
+  padding: 1.35rem 1.55rem;
+  margin-block-end: 1.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .cases-search-row {
@@ -164,18 +311,18 @@ CASE_EXTRA_CSS = """
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.9rem;
 }
 
 .cases-search-input {
-  flex: 1 1 16rem;
+  flex: 1 1 18rem;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink);
   background-color: var(--bg-page);
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  padding: 0.48rem 0.8rem;
+  border-radius: 8px;
+  padding: 0.6rem 0.95rem;
   min-inline-size: 0;
 }
 
@@ -186,7 +333,7 @@ CASE_EXTRA_CSS = """
 
 .cases-match-status {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -194,18 +341,18 @@ CASE_EXTRA_CSS = """
 .cases-pill-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 .case-filter-pill {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-secondary);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.3rem 0.78rem;
+  padding: 0.36rem 0.88rem;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -227,86 +374,243 @@ CASE_EXTRA_CSS = """
   }
 }
 
+/* 3. Spacious 2-Column Scenario Summary Grid */
 .cases-matrix-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr));
-  gap: 0.95rem;
-  margin-block-end: 2.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.5rem), 1fr));
+  gap: 1.3rem;
+  margin-block-end: 3.5rem;
 }
 
 .case-summary-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.9rem;
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   border-inline-start: 3.5px solid var(--accent);
-  border-radius: 7px;
-  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
   text-decoration: none;
   color: var(--ink);
-  transition: border-color 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
 }
 
 .case-summary-card:hover {
   border-color: var(--accent);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.05);
   text-decoration: none;
 }
 
 .case-summary-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  margin-block-end: 0.55rem;
 }
 
 .case-num-tag {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--accent);
 }
 
+.case-pillar-badge {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+}
+
 .case-cat-badge {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--muted);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  padding: 0.1rem 0.48rem;
-  border-radius: 4px;
+  padding: 0.14rem 0.55rem;
+  border-radius: 5px;
 }
 
 .case-summary-title {
-  font-size: 0.98rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.44;
   color: var(--ink);
-  margin: 0;
+  margin: 0 0 0.5rem 0;
 }
 
 .case-summary-prompt {
-  font-size: 0.83rem;
-  line-height: 1.52;
+  font-size: 0.88rem;
+  line-height: 1.66;
   color: var(--muted);
   margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.case-summary-thesis {
-  font-size: 0.8rem;
-  line-height: 1.48;
-  color: var(--ink-secondary);
-  border-block-start: 1px dashed var(--border);
-  padding-block-start: 0.48rem;
+.case-summary-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.case-evidence-label {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.case-read-cta {
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* 4. Progressive Disclosure Section Header & Editorial Case Cards */
+.cases-stream-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-block-end: 1.35rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.cases-stream-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
   margin: 0;
+}
+
+.cases-stream-hint {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0.2rem 0 0;
+}
+
+article.case-playbook-article {
+  margin-block-end: 1.35rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--bg-elevated);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+article.case-playbook-article + article.case-playbook-article {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0;
+}
+
+article.case-playbook-article:has(> details[open]) {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.045);
+  margin-block-end: 2.25rem;
+}
+
+details.case-card-details > summary.case-card-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.45rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: background-color 0.14s ease;
+}
+
+details.case-card-details > summary.case-card-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.case-card-details:not([open]) > summary.case-card-summary:hover {
+  background-color: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+}
+
+.case-card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.case-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.case-toggle-indicator {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+details.case-card-details[open] .case-toggle-open-lbl {
+  display: none;
+}
+
+details.case-card-details:not([open]) .case-toggle-close-lbl {
+  display: none;
+}
+
+.case-card-title-main {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.46rem);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 0.15rem 0 0;
+}
+
+.case-card-collapsed-preview {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--muted);
+  margin: 0.15rem 0 0;
+}
+
+details.case-card-details[open] .case-card-collapsed-preview {
+  display: none;
+}
+
+.case-card-body {
+  border-block-start: 1px solid var(--border);
+  padding: 1.5rem clamp(1.4rem, 4.5vw, 3.25rem) 2.75rem;
+}
+
+.case-prose-column {
+  max-inline-size: 44rem;
+  margin-inline: auto;
 }
 
 .case-article-header-bar {
@@ -314,19 +618,31 @@ CASE_EXTRA_CSS = """
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-block-end: 0.5rem;
+  gap: 0.65rem;
+  margin-block-end: 1.35rem;
+}
+
+.case-article-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-start: 2.25rem;
+  padding-block-start: 1.15rem;
+  border-block-start: 1px dashed var(--border);
+  font-size: 0.84rem;
 }
 
 .case-empty-state {
   display: none;
   text-align: center;
-  padding: 2rem 1rem;
+  padding: 2.5rem 1.5rem;
   background-color: var(--bg-subtle);
   border: 1px dashed var(--border-strong);
-  border-radius: 8px;
+  border-radius: 12px;
   color: var(--muted);
-  margin-block-end: 2rem;
+  margin-block-end: 2.5rem;
 }
 
 .case-hidden {
@@ -341,7 +657,6 @@ def _rewrite_case_href(href: str, lang: str) -> str:
     if not h:
         return h
 
-    # Live simulator absolute GitHub Pages URLs -> local/Pages relative reader anchors
     m_sim = re.match(
         r"^https://zhangyuting\.github\.io/ai-agent-evals-handbook/(en|zh)/?(#[A-Za-z0-9_-]+)?$",
         h,
@@ -351,7 +666,6 @@ def _rewrite_case_href(href: str, lang: str) -> str:
         frag = m_sim.group(2) or ""
         return f"../../{t_lang}/index.html{frag}"
 
-    # Monograph chapters `../../docs/{lang}/ch05-automated-evaluators.md` -> `../../{lang}/index.html#ch05-top`
     m_ch = re.match(r"^(?:\.\./)+docs/(en|zh)/([A-Za-z0-9_-]+)\.md(?:#.*)?$", h)
     if m_ch:
         t_lang, fname = m_ch.group(1), m_ch.group(2)
@@ -362,17 +676,14 @@ def _rewrite_case_href(href: str, lang: str) -> str:
             return f"../../{t_lang}/index.html#{m_num.group(1)}-top"
         return f"../../{t_lang}/index.html"
 
-    # Python lab scripts `../../examples/04_agent_tool_heatmap.py` -> GitHub blob link
     m_ex = re.match(r"^(?:\.\./)+examples/([A-Za-z0-9_.-]+)$", h)
     if m_ex:
         return f"{GITHUB_BLOB_BASE}/examples/{m_ex.group(1)}"
 
-    # Sibling case study `04-mcp-multistep-tool-agent.md` -> `#case-04`
     m_sib = re.match(r"^(?:\./)?(\d{2})-[A-Za-z0-9_-]+\.md$", h)
     if m_sib:
         return f"#case-{m_sib.group(1)}"
 
-    # Counterpart language case `../en/01-text-to-sql-and-data-agent.md` -> `../en/index.html#case-01`
     m_other = re.match(r"^\.\./(en|zh)/(\d{2})-[A-Za-z0-9_-]+\.md$", h)
     if m_other:
         return f"../{m_other.group(1)}/index.html#case-{m_other.group(2)}"
@@ -387,14 +698,14 @@ def _rewrite_case_href(href: str, lang: str) -> str:
 
 
 def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[str, Any]:
-    """Compile one Case Playbook Markdown file into rich HTML + extracted metadata for cards & JSON-LD."""
+    """Compile one Case Playbook Markdown file into spacious HTML + extracted metadata for cards & JSON-LD."""
     case_id = f"case-{spec['num']}"
-    copy_lbl = "Copy" if lang == "en" else "复制"
-    copy_aria = "Copy code" if lang == "en" else "复制代码"
-    other_lang = "zh" if lang == "en" else "en"
-    other_lbl = "中文版此案例" if lang == "en" else "Read in English"
-    if lang == "en":
-        other_lbl = "Read Case in Chinese"
+    is_en = lang == "en"
+    copy_lbl = "Copy" if is_en else "复制"
+    copy_aria = "Copy code" if is_en else "复制代码"
+    other_lang = "zh" if is_en else "en"
+    other_lbl = "Read Case in Chinese" if is_en else "Read in English"
+    back_matrix_lbl = "↑ Back to 10-Scenario Matrix" if is_en else "↑ 返回十大场景矩阵"
 
     code_store: dict[str, str] = {}
     inline_code_store: dict[str, str] = {}
@@ -481,9 +792,9 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
 
     soup = BeautifulSoup(base_html, "html.parser")
     alert_map = ALERT_LABELS.get(lang, ALERT_LABELS["zh"])
-    colon = ": " if lang == "en" else "："
+    colon = ": " if is_en else "："
 
-    # Remove top back-to-README navigation line in web edition (replaced by cleaner card header bar)
+    # Remove top back-to-README navigation line and <hr> dividers (card structure handles visual rhythm)
     for p_el in list(soup.find_all("p"))[:3]:
         ptxt = p_el.get_text(" ", strip=True)
         if ("README.md" in str(p_el)) and (
@@ -491,6 +802,8 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
         ):
             p_el.decompose()
             break
+    for hr_el in list(soup.find_all("hr")):
+        hr_el.decompose()
 
     # Style blockquotes & extract executive snapshot fields
     interview_prompt = ""
@@ -507,7 +820,6 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
                 rest = p_inner[m_al.end():].strip()
                 new_p = BeautifulSoup(f"<p><strong>{lbl}{colon}</strong>{rest}</p>", "html.parser")
                 first_p.replace_with(new_p)
-                first_p = bq.find("p")
 
         bq_text = bq.get_text(" ", strip=True)
         if any(k in bq_text for k in ("30 秒场景速览", "30-Second Executive Snapshot")):
@@ -517,17 +829,17 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
                 li_txt = re.sub(r"([（(])\s+", r"\1", li_txt)
                 if any(
                     k in li_txt
-                    for k in ("高频追问", "面试", "Interview", "Architecture Review Prompt")
+                    for k in ("高频追问", "面试", "Interview", "Architecture Review")
                 ):
                     parts = re.split(r"[：:]\s*", li_txt, maxsplit=1)
                     interview_prompt = parts[1].strip(" “”\"'") if len(parts) > 1 else li_txt
                 elif any(
                     k in li_txt
-                    for k in ("破局路线", "一句话", "Core Architectural Thesis", "Core Strategy")
+                    for k in ("破局路线", "一句话", "Core Architectural", "Core Strategy")
                 ):
                     parts = re.split(r"[：:]\s*", li_txt, maxsplit=1)
                     core_thesis = parts[1].strip() if len(parts) > 1 else li_txt
-        elif any(k in bq_text for k in ("点睛回答", "Staff-Level Clincher", "架构师面试")):
+        elif any(k in bq_text for k in ("点睛回答", "Staff-Level Clincher", "架构师点睛", "架构师面试")):
             bq["class"] = list(bq.get("class") or []) + ["callout-insight"]
             parts = re.split(r"[：:]\s*", bq_text, maxsplit=1)
             clincher_text = parts[1].strip() if len(parts) > 1 else bq_text
@@ -542,22 +854,15 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
                 a_el["target"] = "_blank"
                 a_el["rel"] = "noopener"
 
-    # Format H1 + H2/H3 IDs
-    full_title = spec["short_en"] if lang == "en" else spec["short_zh"]
+    # Extract H1 title (rendered in the <summary> card header, so decompose inside body to prevent duplicate title)
+    full_title = spec["short_en"] if is_en else spec["short_zh"]
     clean_title = full_title
     h1_tag = soup.find("h1")
     if h1_tag:
         full_title = h1_tag.get_text(" ", strip=True)
         m_split = re.match(r"^(?:案例\s*\d+\s*[｜|]|Case\s*\d+\s*[|｜:])\s*(.+)$", full_title, flags=re.I)
         clean_title = m_split.group(1).strip() if m_split else full_title
-        h1_tag["class"] = ["chapter-heading"]
-        h1_tag["id"] = f"{case_id}-heading"
-        h1_tag["tabindex"] = "-1"
-        h1_tag.clear()
-        sp = soup.new_tag("span", attrs={"class": "section-header-number"})
-        sp.string = f"CASE {spec['num']}" if lang == "en" else f"实战案例 {spec['num']}"
-        h1_tag.append(sp)
-        h1_tag.append(clean_title)
+        h1_tag.decompose()
 
     sections: list[dict[str, str]] = []
     sec_idx = 0
@@ -592,11 +897,20 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
         tbl.replace_with(tw)
         tw.append(tbl)
 
-    cat_label = spec["cat_en"] if lang == "en" else spec["cat_zh"]
+    cat_label = spec["cat_en"] if is_en else spec["cat_zh"]
+    pillar_label = spec["pillar_en"] if is_en else spec["pillar_zh"]
+    evidence_label = spec["evidence_en"] if is_en else spec["evidence_zh"]
+
     header_bar = (
         f'<div class="case-article-header-bar">'
-        f'<span class="case-cat-badge">{html.escape(cat_label)}</span>'
+        f'<span class="case-cat-badge">{html.escape(cat_label)} · {html.escape(evidence_label)}</span>'
         f'<a class="btn-chrome" href="../{other_lang}/index.html#{case_id}">{html.escape(other_lbl)}</a>'
+        f"</div>"
+    )
+    footer_bar = (
+        f'<div class="case-article-footer-bar">'
+        f'<a href="#cases-matrix">{html.escape(back_matrix_lbl)}</a>'
+        f'<a href="../{other_lang}/index.html#{case_id}">{html.escape(other_lbl)} →</a>'
         f"</div>"
     )
 
@@ -610,34 +924,112 @@ def compile_single_case(md_text: str, spec: dict[str, Any], lang: str) -> dict[s
         "case_id": case_id,
         "cat": spec["cat"],
         "cat_label": cat_label,
-        "short_title": spec["short_en"] if lang == "en" else spec["short_zh"],
+        "pillar_label": pillar_label,
+        "evidence_label": evidence_label,
+        "phase": spec["phase"],
+        "short_title": spec["short_en"] if is_en else spec["short_zh"],
         "clean_title": clean_title,
         "full_title": full_title,
         "interview_prompt": interview_prompt or clean_title,
         "core_thesis": core_thesis or clincher_text[:180],
         "clincher_text": clincher_text or core_thesis,
         "sections": sections,
-        "web_html": header_bar + "\n" + str(soup),
+        "web_html": f'<div class="case-prose-column">{header_bar}\n{soup}\n{footer_bar}</div>',
         "cjk_chars": cjk_chars,
         "en_words": en_words,
     }
 
 
+def _build_eval_system_map_html(cases: list[dict[str, Any]], lang: str) -> str:
+    """Build the 3-Phase Evaluation Engineering System Map connecting the 10 cases into one methodology."""
+    is_en = lang == "en"
+    map_title = (
+        "10 Production Playbooks → Complete Evaluation Engineering System"
+        if is_en
+        else "从 10 个实战切口掌握完整评估工程体系（Analyze → Measure → Improve）"
+    )
+    map_sub = (
+        "Click any pillar below to jump directly to its empirical case blueprint"
+        if is_en
+        else "每篇案例对应评估工程的一块核心方法论拼图，点击任一节点直达完整方案"
+    )
+
+    phases = [
+        {
+            "key": "analyze",
+            "kicker": "PHASE I · ANALYZE" if is_en else "第一阶段 · ANALYZE（误差定界与准则校准）",
+            "desc": (
+                "Replace vague intuition with Dimension × Tuple test synthesis, split binary rubrics, and turn-decay baselines."
+                if is_en
+                else "告别拍脑袋调提示词：用维度元组造数、正交二元准则拆分与单轮压缩对照锚定真实故障。"
+            ),
+        },
+        {
+            "key": "measure",
+            "kicker": "PHASE II · MEASURE" if is_en else "第二阶段 · MEASURE（分层量化与精准归因）",
+            "desc": (
+                "Isolate root causes across retrieval vs. generation, 40-tool transitions, held-out test sandboxes, and NLI citations."
+                if is_en
+                else "终结跨团队甩锅：覆盖 RAG 四象限定责、MCP 6×6 状态转移热力图、防篡改沙箱与原子命题 NLI。"
+            ),
+        },
+        {
+            "key": "improve",
+            "kicker": "PHASE III · IMPROVE & GUARD" if is_en else "第三阶段 · IMPROVE（生产护栏与架构 ROI）",
+            "desc": (
+                "Enforce sub-ms runtime interlocks, prove multi-agent ROI over single-agent baselines, and slash cost via cascades."
+                if is_en
+                else "守住线上安全与利润：世界状态后置断言、多智能体移交契约 ROI 审计与离线校准模型级联降本。"
+            ),
+        },
+    ]
+
+    cols_html = []
+    for ph in phases:
+        ph_cases = [c for c in cases if c["phase"] == ph["key"]]
+        chips = []
+        for c in ph_cases:
+            chips.append(
+                f'<a class="sys-map-chip" href="#{c["case_id"]}">'
+                f'<span class="sys-map-num">#{c["num"]}</span>'
+                f'<span><strong>{html.escape(c["pillar_label"])}</strong> · {html.escape(c["short_title"])}</span>'
+                f"</a>"
+            )
+        cols_html.append(
+            f'<div class="eval-phase-col">'
+            f'<div class="eval-phase-kicker">{html.escape(ph["kicker"])}</div>'
+            f'<p class="eval-phase-desc">{html.escape(ph["desc"])}</p>'
+            f'<div class="eval-phase-chips">{"".join(chips)}</div>'
+            f"</div>"
+        )
+
+    return (
+        f'<section class="eval-system-map" aria-label="{html.escape(map_title)}">'
+        f'<div class="eval-system-map-head">'
+        f'<h2 class="eval-system-map-title">{html.escape(map_title)}</h2>'
+        f'<p class="eval-system-map-sub">{html.escape(map_sub)}</p>'
+        f"</div>"
+        f'<div class="eval-phases-grid">{"".join(cols_html)}</div>'
+        f"</section>"
+    )
+
+
 def _build_cases_toc_html(cases: list[dict[str, Any]], lang: str) -> str:
-    aria = "Case Playbooks Navigation" if lang == "en" else "实战案例目录导航"
-    lbl_top = "10-Scenario Quick Matrix" if lang == "en" else "十大高频场景速查表"
-    lbl_cases = "Field Case Playbooks (10)" if lang == "en" else "十大高频实战作战卡"
-    lbl_sims = "Interactive Statistical Simulators" if lang == "en" else "配套在线交互模拟器（专著）"
+    is_en = lang == "en"
+    aria = "Case Playbooks Navigation" if is_en else "实战案例目录导航"
+    lbl_top = "System Map & 10-Case Matrix" if is_en else "评估体系全景图与场景矩阵"
+    lbl_cases = "Field Case Playbooks (10)" if is_en else "十大高频实战案例（10）"
+    lbl_sims = "Interactive Simulators (Book)" if is_en else "配套在线交互实验台（专著）"
 
     blocks = [
         f'<nav class="toc-nav" aria-label="{aria}">',
         '<div class="toc-part-group">',
         f'<div class="toc-part-label">{lbl_cases}</div>',
-        f'<ul class="toc-sec-list" style="margin-bottom:0.6rem;"><li><a href="#cases-matrix">{lbl_top}</a></li></ul>',
+        f'<ul class="toc-sec-list" style="margin-bottom:0.75rem;"><li><a href="#cases-matrix">{lbl_top}</a></li></ul>',
     ]
     for idx, c in enumerate(cases):
-        open_attr = " open" if idx < 2 else ""
-        sec_lis = [f'<li><a href="#{c["case_id"]}">{"Overview" if lang == "en" else "30 秒速览"}</a></li>']
+        open_attr = " open" if idx == 0 else ""
+        sec_lis = [f'<li><a href="#{c["case_id"]}">{"30s Snapshot" if is_en else "30 秒场景速览"}</a></li>']
         for s in c["sections"]:
             sec_lis.append(f'<li><a href="#{html.escape(s["id"])}">{html.escape(s["title"])}</a></li>')
         blocks.append(
@@ -648,8 +1040,7 @@ def _build_cases_toc_html(cases: list[dict[str, Any]], lang: str) -> str:
         )
     blocks.append("</div>")
 
-    # Direct bridge to the 3 live simulators in the Monograph reader
-    if lang == "en":
+    if is_en:
         sim_links = [
             ('<li><a href="../../en/index.html#lab-widget-1">Ch 5 · Rogan-Gladen 95% CI Gate</a></li>'),
             ('<li><a href="../../en/index.html#lab-widget-2">Ch 8 · 2D Tool Transition Heatmap</a></li>'),
@@ -679,6 +1070,8 @@ def _get_cases_interactive_js(lang: str) -> str:
     show_toc = "Show Index" if is_en else "展开目录"
     showing_all = "Showing all 10 scenarios" if is_en else "当前显示全部 10 个实战场景"
     showing_fmt = "Matched {n} / 10 scenarios" if is_en else "已筛选出 {n} / 10 个实战场景"
+    expand_all_lbl = "Expand All 10 Playbooks" if is_en else "展开全部 10 篇全文"
+    collapse_all_lbl = "Collapse to Compact List" if is_en else "收起为清爽卡片列表"
 
     return f"""
 (function () {{
@@ -746,6 +1139,72 @@ def _get_cases_interactive_js(lang: str) -> str:
     }});
   }});
 
+  // Progressive disclosure: Expand All / Collapse All + Smart Auto-Open on Anchor Click
+  const toggleAllBtn = document.getElementById("toggle-all-cases-btn");
+  const caseDetailsList = Array.from(document.querySelectorAll("details.case-card-details"));
+
+  function syncToggleAllLabel() {{
+    if (!toggleAllBtn) return;
+    const visibleDetails = caseDetailsList.filter(function (d) {{
+      const art = d.closest("article.case-playbook-article");
+      return art && !art.classList.contains("case-hidden");
+    }});
+    const allOpen = visibleDetails.length > 0 && visibleDetails.every(function (d) {{ return d.open; }});
+    toggleAllBtn.textContent = allOpen ? {json.dumps(collapse_all_lbl)} : {json.dumps(expand_all_lbl)};
+    toggleAllBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
+  }}
+
+  if (toggleAllBtn) {{
+    toggleAllBtn.addEventListener("click", function () {{
+      const visibleDetails = caseDetailsList.filter(function (d) {{
+        const art = d.closest("article.case-playbook-article");
+        return art && !art.classList.contains("case-hidden");
+      }});
+      const shouldOpen = !visibleDetails.every(function (d) {{ return d.open; }});
+      visibleDetails.forEach(function (d) {{ d.open = shouldOpen; }});
+      syncToggleAllLabel();
+    }});
+  }}
+
+  caseDetailsList.forEach(function (d) {{
+    d.addEventListener("toggle", syncToggleAllLabel);
+  }});
+
+  function openCaseByTargetId(rawHash) {{
+    if (!rawHash || rawHash.indexOf("#case-") !== 0) return false;
+    const id = rawHash.slice(1);
+    const targetEl = document.getElementById(id);
+    if (!targetEl) return false;
+    const parentArticle = targetEl.closest("article.case-playbook-article");
+    if (parentArticle) {{
+      const det = parentArticle.querySelector("details.case-card-details");
+      if (det && !det.open) {{
+        det.open = true;
+      }}
+    }}
+    return true;
+  }}
+
+  document.querySelectorAll('a[href^="#case-"]').forEach(function (link) {{
+    link.addEventListener("click", function () {{
+      const href = link.getAttribute("href") || "";
+      if (openCaseByTargetId(href)) {{
+        syncToggleAllLabel();
+      }}
+    }});
+  }});
+
+  window.addEventListener("hashchange", function () {{
+    if (openCaseByTargetId(window.location.hash)) {{
+      syncToggleAllLabel();
+    }}
+  }});
+
+  if (window.location.hash && openCaseByTargetId(window.location.hash)) {{
+    const el = document.getElementById(window.location.hash.slice(1));
+    if (el) setTimeout(function () {{ el.scrollIntoView({{ block: "start" }}); }}, 40);
+  }}
+
   // Category filter pills + keyword search
   let activeCat = "all";
   const searchInput = document.getElementById("cases-search-input");
@@ -761,7 +1220,7 @@ def _get_cases_interactive_js(lang: str) -> str:
     let visibleCount = 0;
     const visibleIds = new Set();
 
-    articles.forEach(function (art) {{
+    articles.forEach(function (art, idx) {{
       const cat = art.getAttribute("data-cat") || "";
       const catOk = (activeCat === "all" || cat === activeCat);
       const txtOk = (!q || art.textContent.toLowerCase().indexOf(q) !== -1);
@@ -770,6 +1229,14 @@ def _get_cases_interactive_js(lang: str) -> str:
       if (show) {{
         visibleCount += 1;
         visibleIds.add(art.id);
+      }}
+      const det = art.querySelector("details.case-card-details");
+      if (det) {{
+        if (show && (activeCat !== "all" || q.length > 0)) {{
+          det.open = true;
+        }} else if (activeCat === "all" && !q) {{
+          det.open = (idx === 0);
+        }}
       }}
     }});
 
@@ -789,6 +1256,7 @@ def _get_cases_interactive_js(lang: str) -> str:
         ? {json.dumps(showing_all)}
         : {json.dumps(showing_fmt)}.replace("{{n}}", String(visibleCount));
     }}
+    syncToggleAllLabel();
   }}
 
   pills.forEach(function (pill) {{
@@ -804,6 +1272,7 @@ def _get_cases_interactive_js(lang: str) -> str:
   if (searchInput) {{
     searchInput.addEventListener("input", applyFilters);
   }}
+  syncToggleAllLabel();
 }})();
 """
 
@@ -815,22 +1284,21 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
     og_locale = "en_US" if is_en else "zh_CN"
 
     page_title = (
-        "AI Agent Evaluation Case Playbooks: 10 Production Blueprints & Architect Interview Scenarios"
+        "AI Agent Evaluation Case Playbooks: 10 Empirical Production Blueprints & System Map"
         if is_en
-        else "AI Agent 评估工程实战案例库：十大高频生产场景与架构师系统设计方案"
+        else "AI Agent 评估工程实战案例库：十大高频生产场景实证与系统设计方案"
     )
     meta_desc = (
-        "10 end-to-end production evaluation blueprints and Staff AI Agent Architect interview case studies by Yuting: Text-to-SQL, Refund Write-Actions, RAG Attribution, 40-Tool MCP Agents, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and 60% Cost Cascades."
+        "10 empirical production evaluation blueprints by Yuting—grounded in Spider 2.0, Uber QueryGPT, Stanford RegLab, BFCL, SWE-bench, Lost in the Middle, WebArena, UC Berkeley MAST, and RouteLLM."
         if is_en
-        else "面向一线开发者与 AI Agent 架构师的 10 大高频评估实战作战卡（Yuting）：涵盖 Text-to-SQL、客服退款写操作、企业 RAG 定责、多步 MCP 工具、代码重构、长文档 Deep Research、多轮记忆、浏览器 GUI、多智能体协同与模型级联降本。"
+        else "面向 AI Agent 开发者与架构师的 10 大高频评估实战案例库（Yuting）：基于 Spider 2.0、Uber QueryGPT、Stanford RegLab、BFCL、SWE-bench、MAST 等权威实证，提供可复用 Python 断言与上线门禁。"
     )
     keywords = (
-        "AI Agent Evaluation Case Studies, LLM Eval Interview Questions, Text-to-SQL Evaluation, RAG Attribution, MCP Tool Calling Eval, Coding Agent Eval, Multi-Agent Evaluation, Model Cascade Cost Optimization"
+        "AI Agent Evaluation Case Studies, LLM Eval Benchmarks, Text-to-SQL Evaluation, RAG Attribution, MCP Tool Calling Eval, Coding Agent Eval, Multi-Agent MAST Evaluation, Model Cascade Cost Optimization"
         if is_en
-        else "AI Agent 评估案例, 大模型评估面试题, Text-to-SQL 评估, RAG 幻觉定责, MCP 工具调用评估, Coding Agent 评估, 多智能体评估, 模型级联降本"
+        else "AI Agent 评估案例, 大模型评估实战, Text-to-SQL 评估, RAG 幻觉定责, MCP 工具调用评估, Coding Agent 评估, 多智能体评估, 模型级联降本"
     )
 
-    # Rich JSON-LD: FAQPage (all 10 scenarios!) + ItemList
     faq_entities = []
     item_list_elements = []
     for idx, c in enumerate(cases, start=1):
@@ -881,10 +1349,10 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
         ensure_ascii=False,
     )
 
+    system_map_html = _build_eval_system_map_html(cases, lang=lang)
     toc_html = _build_cases_toc_html(cases, lang=lang)
     js_code = _get_cases_interactive_js(lang=lang)
 
-    # Filter pills HTML
     pill_btns = []
     for idx_f, f_spec in enumerate(CATEGORY_FILTERS):
         pressed = "true" if idx_f == 0 else "false"
@@ -894,26 +1362,52 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
             f"{html.escape(lbl)}</button>"
         )
 
-    # 10 Quick-Jump Cards HTML
     summary_cards = []
     article_blocks = []
-    for c in cases:
+    read_cta = "Open Blueprint →" if is_en else "阅读方案 →"
+    open_lbl = "Expand Blueprint ▾" if is_en else "展开完整方案 ▾"
+    close_lbl = "Collapse ▴" if is_en else "收起全文 ▴"
+
+    for idx_c, c in enumerate(cases):
+        open_attr = " open" if idx_c == 0 else ""
+        case_badge_lbl = f"CASE {c['num']}" if is_en else f"实战案例 {c['num']}"
         summary_cards.append(
             f'<a class="case-summary-card" href="#{c["case_id"]}" data-card-cat="{c["cat"]}">'
             f'<div>'
             f'<div class="case-summary-top">'
-            f'<span class="case-num-tag">CASE {c["num"]}</span>'
-            f'<span class="case-cat-badge">{html.escape(c["cat_label"])}</span>'
+            f'<span class="case-num-tag">{case_badge_lbl}</span>'
+            f'<span class="case-pillar-badge">{html.escape(c["pillar_label"])}</span>'
             f"</div>"
             f'<h3 class="case-summary-title">{html.escape(c["short_title"])}</h3>'
             f'<p class="case-summary-prompt">“{html.escape(c["interview_prompt"])}”</p>'
             f"</div>"
-            f'<p class="case-summary-thesis"><strong>{"Blueprint:" if is_en else "破局："}</strong> {html.escape(c["core_thesis"])}</p>'
+            f'<div class="case-summary-foot">'
+            f'<span class="case-evidence-label">{html.escape(c["evidence_label"])}</span>'
+            f'<span class="case-read-cta">{html.escape(read_cta)}</span>'
+            f"</div>"
             f"</a>"
         )
         article_blocks.append(
             f'<article class="chapter-section case-playbook-article" id="{c["case_id"]}" data-cat="{c["cat"]}" tabindex="-1">\n'
+            f'  <details class="case-card-details"{open_attr}>\n'
+            f'    <summary class="case-card-summary">\n'
+            f'      <div class="case-card-meta-row">\n'
+            f'        <div class="case-card-badges">\n'
+            f'          <span class="case-num-tag">{case_badge_lbl}</span>\n'
+            f'          <span class="case-pillar-badge">{html.escape(c["pillar_label"])}</span>\n'
+            f"        </div>\n"
+            f'        <span class="case-toggle-indicator">'
+            f'<span class="case-toggle-open-lbl">{html.escape(open_lbl)}</span>'
+            f'<span class="case-toggle-close-lbl">{html.escape(close_lbl)}</span>'
+            f"</span>\n"
+            f"      </div>\n"
+            f'      <div class="case-card-title-main" id="{c["case_id"]}-heading">{html.escape(c["clean_title"])}</div>\n'
+            f'      <p class="case-card-collapsed-preview">{html.escape(c["core_thesis"])}</p>\n'
+            f"    </summary>\n"
+            f'    <div class="case-card-body">\n'
             f'{c["web_html"]}\n'
+            f"    </div>\n"
+            f"  </details>\n"
             f"</article>"
         )
 
@@ -925,9 +1419,9 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
 
     mobile_open_lbl = "☰ Playbooks" if is_en else "☰ 案例目录"
     topbar_title = (
-        "Field Case Playbooks · 10 Production Eval Blueprints"
+        "Field Case Playbooks · 10 Empirical Eval Blueprints"
         if is_en
-        else "AI Agent 评估实战案例库 · 十大高频场景作战卡"
+        else "AI Agent 评估实战案例库 · 十大高频工程实证方案"
     )
     hub_lbl = "Editions" if is_en else "双语总门户"
     book_lbl = "12-Ch Monograph" if is_en else "阅读 12 章完整专著"
@@ -936,9 +1430,9 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
     theme_init_lbl = "Dark Mode" if is_en else "深色模式"
 
     hero_kicker = (
-        "FAST TRACK · 3-MINUTE PRODUCTION BLUEPRINTS & ARCHITECT INTERVIEW PLAYBOOK"
+        "EMPIRICAL PRODUCTION PLAYBOOKS · FAST-TRACK EVALUATION ENGINEERING"
         if is_en
-        else "实战快车道 · 3 分钟生产级评估方案与架构师系统设计必答题"
+        else "工程实证实战库 · 从十大高频场景快速掌握 AI Agent 评估工程体系"
     )
     hero_h1 = (
         "10 AI Agent Evaluation Case Playbooks"
@@ -946,19 +1440,19 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
         else "十大高频 AI Agent 评估实战案例库"
     )
     hero_sub = (
-        "Concrete failure traces, fatal anti-patterns, runnable Python assertions, and copy-paste launch gates across the 10 highest-pain production agent architectures."
+        "Grounded in published benchmarks and production postmortems—master the complete Analyze → Measure → Improve discipline through 10 actionable blueprints, runnable Python assertions, and launch scorecards."
         if is_en
-        else "不绕弯子、不讲空话：从真实线上静默翻车轨迹出发，逐一拆解 10 类主流 Agent 的评估死穴、Python 确定性断言、统计门禁看板与架构师面试点睛回答。"
+        else "拒绝凭空臆造：每篇案例均锚定公开学术基准与一线大厂故障复盘，串联起“误差定界 → 分层量化 → 生产护栏”完整方法论，提供可直接复用的 Python 断言与上线红线看板。"
     )
     hero_meta = (
-        f"By <strong>Yuting</strong> · v1.0 (December 2026) · Companion to the 12-Chapter Monograph (<em>AI Agent Evaluation Engineering</em>)"
+        "By <strong>Yuting</strong> · v1.0 (December 2026) · Companion to the 12-Chapter Monograph (<em>AI Agent Evaluation Engineering</em>)"
         if is_en
-        else f"作者：<strong>Yuting</strong> · v1.0（2026 年 12 月） · 《AI Agent 评估工程》十二章专著配套实战作战卡"
+        else "作者：<strong>Yuting</strong> · v1.0（2026 年 12 月） · 《AI Agent 评估工程》十二章专著配套实证案例集"
     )
     search_ph = (
-        "Filter by keyword (e.g., Text-to-SQL, Rogan-Gladen, MCP, RAG, refund, cascade, interview)..."
+        "Filter by keyword (e.g., Text-to-SQL, Rogan-Gladen, MCP, RAG, MAST, cascade)..."
         if is_en
-        else "输入关键词实时筛选（如：SQL、退款、RAG、MCP 热力图、多智能体、降本、面试）..."
+        else "输入关键词实时筛选（如：SQL、退款、RAG、MCP 热力图、MAST 多智能体、降本）..."
     )
     status_init = "Showing all 10 scenarios" if is_en else "当前显示全部 10 个实战场景"
     empty_msg = (
@@ -966,6 +1460,17 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
         if is_en
         else "未找到匹配当前筛选条件的实战案例，请点击“全部场景 (10)”或清空搜索词。"
     )
+    stream_heading = (
+        "10 Deep-Dive Evaluation Blueprints"
+        if is_en
+        else "十大场景深度评估方案"
+    )
+    stream_hint = (
+        "Case 01 is expanded by default for calm reading. Click any card below—or 'Expand All'—to view full playbooks."
+        if is_en
+        else "为保持版面清爽，默认展开案例 01；点击任意卡片标题或右侧按钮即可展开阅读全文。"
+    )
+    expand_btn_init = "Expand All 10 Playbooks" if is_en else "展开全部 10 篇全文"
 
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
@@ -1043,7 +1548,7 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
     </aside>
 
     <main class="monograph-main" id="top-masthead">
-      <div class="monograph-container">
+      <div class="monograph-container cases-container">
         <header class="book-hero">
           <div class="book-hero-kicker">{html.escape(hero_kicker)}</div>
           <h1 class="book-hero-title">{html.escape(hero_h1)}</h1>
@@ -1055,6 +1560,8 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
           </div>
           <div class="book-hero-meta">{hero_meta}</div>
         </header>
+
+        {system_map_html}
 
         <section id="cases-matrix" aria-label="Scenario Filter and Quick Matrix">
           <div class="cases-filter-bar">
@@ -1074,6 +1581,14 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
           </div>
         </section>
 
+        <div class="cases-stream-toolbar">
+          <div>
+            <h2 class="cases-stream-heading">{html.escape(stream_heading)}</h2>
+            <p class="cases-stream-hint">{html.escape(stream_hint)}</p>
+          </div>
+          <button type="button" class="btn-chrome" id="toggle-all-cases-btn" aria-pressed="false">{html.escape(expand_btn_init)}</button>
+        </div>
+
         {''.join(article_blocks)}
 
         <footer class="book-footer">
@@ -1082,7 +1597,7 @@ def assemble_cases_lang_html(web_css: str, cases: list[dict[str, Any]], lang: st
             {"Need full mathematical derivations and browser simulators? " if is_en else "想要系统掌握全书 12 组统计推导与三组实时交互模拟器？"}
             <a href="{book_href}">{"Open the 12-Chapter Interactive Monograph →" if is_en else "点此进入 12 章完整在线专著 →"}</a>
           </div>
-          <div>10 Case Playbooks · MIT License</div>
+          <div>10 Empirical Case Playbooks · MIT License</div>
         </footer>
       </div>
     </main>
@@ -1106,7 +1621,8 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
             f'<td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#{en_c["num"]}</td>'
             f'<td><strong><a href="en/index.html#{en_c["case_id"]}">{html.escape(en_c["short_title"])}</a></strong><br>'
             f'<span lang="zh-CN"><a href="zh/index.html#{zh_c["case_id"]}">{html.escape(zh_c["short_title"])}</a></span></td>'
-            f'<td style="font-size:0.84rem;color:var(--ink-secondary);">{html.escape(en_c["core_thesis"])}</td>'
+            f'<td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">{html.escape(en_c["pillar_label"])}</span><br>'
+            f'<span style="font-size:0.82rem;color:var(--muted);">{html.escape(en_c["evidence_label"])}</span></td>'
             f'<td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#{en_c["case_id"]}">EN</a> '
             f'<a class="btn-chrome" href="zh/index.html#{zh_c["case_id"]}">中文</a></td>'
             f"</tr>"
@@ -1120,7 +1636,7 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
             "author": {"@type": "Person", "name": "Yuting"},
             "inLanguage": ["en", "zh-CN"],
             "datePublished": "2026-12-23",
-            "description": "10 bilingual production evaluation blueprints and Staff AI Agent Architect interview case playbooks.",
+            "description": "10 empirical bilingual production evaluation blueprints and Staff AI Agent Architect case playbooks.",
         },
         ensure_ascii=False,
     )
@@ -1137,8 +1653,8 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
         localStorage.getItem("color-scheme") ?? "light dark";
     }} catch (_) {{}}
   </script>
-  <title>Field Case Playbooks · AI Agent 评估实战案例库 (10 Production Scenarios)</title>
-  <meta name="description" content="10 bilingual production evaluation blueprints and Staff AI Agent Architect interview playbooks by Yuting: Text-to-SQL, Refund Write-Actions, RAG Attribution, 40-Tool MCP Agents, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and Cost Cascades.">
+  <title>Field Case Playbooks · AI Agent 评估实战案例库 (10 Empirical Scenarios)</title>
+  <meta name="description" content="10 empirical bilingual production evaluation blueprints by Yuting: Text-to-SQL, Refund Write-Actions, RAG Attribution, 40-Tool MCP Agents, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and Cost Cascades.">
   <meta name="author" content="Yuting">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="alternate" hreflang="en" href="en/index.html">
@@ -1146,20 +1662,21 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
   <link rel="alternate" hreflang="x-default" href="index.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Field Case Playbooks · AI Agent 评估实战案例库">
-  <meta property="og:description" content="3-minute production AI agent evaluation blueprints & Staff Architect interview playbooks (English & 简体中文).">
+  <meta property="og:description" content="10 empirical production AI agent evaluation blueprints (English & 简体中文).">
   <meta property="og:image" content="../assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
   <script type="application/ld+json">{hub_jsonld}</script>
   <style>
 {web_css}
-    .hub-wrap {{ max-inline-size: 64rem; margin: 0 auto; padding: calc(var(--topbar-h) + 2.2rem) 1.5rem 4rem; }}
-    .hub-hero {{ text-align: center; margin-block-end: 2.1rem; }}
-    .hub-emblem {{ inline-size: 4.6rem; block-size: 4.6rem; margin: 0 auto 1rem; }}
+{CASE_EXTRA_CSS}
+    .hub-wrap {{ max-inline-size: 62rem; margin: 0 auto; padding: calc(var(--topbar-h) + 3rem) clamp(1.5rem, 4vw, 2.5rem) 5rem; }}
+    .hub-hero {{ text-align: center; margin-block-end: 2.8rem; }}
+    .hub-emblem {{ inline-size: 5rem; block-size: 5rem; margin: 0 auto 1.2rem; }}
     .hub-emblem svg {{ inline-size: 100%; block-size: 100%; display: block; }}
-    .hub-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr)); gap: 1.4rem; margin-block-end: 2rem; }}
-    .hub-card {{ background-color: var(--bg-elevated); border: 1px solid var(--border); border-block-start: 3.5px solid var(--accent); border-radius: 8px; padding: 1.45rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }}
-    .hub-actions {{ display: flex; flex-wrap: wrap; gap: 0.55rem; }}
+    .hub-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr)); gap: 1.75rem; margin-block-end: 2.5rem; }}
+    .hub-card {{ background-color: var(--bg-elevated); border: 1px solid var(--border); border-block-start: 3.5px solid var(--accent); border-radius: 12px; padding: 1.85rem 1.95rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.35rem; }}
+    .hub-actions {{ display: flex; flex-wrap: wrap; gap: 0.65rem; }}
   </style>
 </head>
 <body>
@@ -1183,11 +1700,11 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
   <main class="hub-wrap">
     <header class="hub-hero">
       <div class="hub-emblem">{emblem}</div>
-      <div class="book-hero-kicker">FAST TRACK · 10 PRODUCTION SCENARIOS &amp; ARCHITECT INTERVIEW PLAYBOOKS</div>
+      <div class="book-hero-kicker">EMPIRICAL PRODUCTION SCENARIOS · COMPLETE EVALUATION SYSTEM MAP</div>
       <h1 class="book-hero-title">AI Agent Evaluation Case Playbooks</h1>
       <p class="book-hero-subtitle">
-        3-Minute End-to-End Production Evaluation Blueprints &amp; Copy-Paste Scorecards<br>
-        <span lang="zh-CN">AI Agent 评估工程十大高频实战案例库：3 分钟抄作业与架构师面试必答题</span>
+        10 Benchmark-Grounded Production Evaluation Blueprints &amp; Launch Scorecards<br>
+        <span lang="zh-CN">AI Agent 评估工程十大高频实证案例库：从真实工程痛点快速掌握完整评估体系</span>
       </p>
       <div class="book-hero-meta">By <strong>Yuting</strong> · v1.0 · December 2026 / 2026 年 12 月</div>
     </header>
@@ -1195,10 +1712,10 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
     <section class="hub-grid" aria-label="Case Playbook Editions">
       <article class="hub-card" lang="en">
         <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.35rem;">ENGLISH PLAYBOOKS · 10 SCENARIOS</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.38rem;margin:0 0 0.45rem 0;">Interactive Case Explorer (English)</h2>
-          <p style="font-size:0.9rem;color:var(--ink-secondary);line-height:1.6;margin:0;">
-            Filter by architecture (SQL/Coding, Refund Write-Actions, RAG Attribution, 40-Tool MCP, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, Cost Cascades), copy Python 3.12 assertions, and grab production launch gates.
+          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.45rem;">ENGLISH PLAYBOOKS · 10 SCENARIOS</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin:0 0 0.55rem 0;">Interactive Case Explorer (English)</h2>
+          <p style="font-size:0.91rem;color:var(--ink-secondary);line-height:1.74;margin:0;">
+            Grounded in Spider 2.0, Uber QueryGPT, Stanford RegLab, BFCL, SWE-bench, ALCE, WebArena, UC Berkeley MAST, and RouteLLM—complete with Python 3.12 assertions and launch gates.
           </p>
         </div>
         <div class="hub-actions">
@@ -1209,10 +1726,10 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
 
       <article class="hub-card" lang="zh-CN">
         <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.35rem;">简体中文实战案例库 · 10 大高频场景</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.38rem;margin:0 0 0.45rem 0;">中文交互式案例库与面试作战卡</h2>
-          <p style="font-size:0.9rem;color:var(--ink-secondary);line-height:1.6;margin:0;">
-            支持按标签与关键词秒筛 10 类主流 Agent 评估痛点：看清静默翻车轨迹、避开三个外行评估死穴、直接复用 Python 确定性断言与上线红线指标看板。
+          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.45rem;">简体中文实战案例库 · 10 大高频场景</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin:0 0 0.55rem 0;">中文交互式实证案例库</h2>
+          <p style="font-size:0.91rem;color:var(--ink-secondary);line-height:1.74;margin:0;">
+            锚定公开学术基准与一线大厂故障复盘：既能按当前项目痛点一键复用 Python 确定性断言与上线红线看板，也能通过 10 个核心支柱快速建立系统化评估认知。
           </p>
         </div>
         <div class="hub-actions">
@@ -1228,7 +1745,7 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
           <tr>
             <th>#</th>
             <th>Scenario · 实战场景</th>
-            <th>Core Evaluation Architecture</th>
+            <th>Eval Pillar &amp; Empirical Anchor</th>
             <th>Open</th>
           </tr>
         </thead>
@@ -1270,7 +1787,7 @@ def assemble_cases_hub_html(web_css: str, zh_cases: list[dict[str, Any]], en_cas
 
 
 def verify_case_pages_in_chrome(paths: list[Path]) -> None:
-    """Verify compiled case playbook HTML pages in headless Google Chrome (0 JS/page errors, working filter)."""
+    """Verify compiled case playbook HTML pages in headless Google Chrome (0 JS/page errors, filters & disclosures)."""
     with sync_playwright() as p:
         browser = p.chromium.launch(
             executable_path="/usr/bin/google-chrome",
@@ -1286,6 +1803,18 @@ def verify_case_pages_in_chrome(paths: list[Path]) -> None:
             page.wait_for_timeout(120)
 
             if page.locator('[data-filter-cat="rag-research"]').count() > 0:
+                # Verify default progressive disclosure: Case 01 open, Case 04 closed
+                if not page.locator("#case-01 details.case-card-details").evaluate("el => el.open"):
+                    raise RuntimeError(f"Expected Case 01 open by default in {html_path}")
+                if page.locator("#case-04 details.case-card-details").evaluate("el => el.open"):
+                    raise RuntimeError(f"Expected Case 04 collapsed by default in {html_path}")
+
+                # Verify clicking a summary card auto-opens its disclosure
+                page.locator('a.case-summary-card[href="#case-04"]').click()
+                if not page.locator("#case-04 details.case-card-details").evaluate("el => el.open"):
+                    raise RuntimeError(f"Expected Case 04 to auto-open on card click in {html_path}")
+
+                # Verify category filter & reset
                 page.locator('[data-filter-cat="rag-research"]').click()
                 visible = page.locator("article.case-playbook-article:not(.case-hidden)").count()
                 if visible != 2:
@@ -1294,6 +1823,12 @@ def verify_case_pages_in_chrome(paths: list[Path]) -> None:
                 all_vis = page.locator("article.case-playbook-article:not(.case-hidden)").count()
                 if all_vis != 10:
                     raise RuntimeError(f"Expected 10 visible cases after reset in {html_path}, got {all_vis}")
+
+                # Verify Expand All button opens all 10 cases
+                page.locator("#toggle-all-cases-btn").click()
+                open_cnt = page.locator("details.case-card-details[open]").count()
+                if open_cnt != 10:
+                    raise RuntimeError(f"Expected 10 open cases after Expand All in {html_path}, got {open_cnt}")
 
             page.close()
             if console_errors or page_errors:

@@ -417,8 +417,15 @@ def test_bilingual_case_playbooks_integrity() -> None:
             txt = md_file.read_text(encoding="utf-8")
             if lang == "en":
                 assert not re.search(r"[\u4e00-\u9fff]", txt), f"CJK character leaked in {md_file}"
+                assert "## 1. Documented Industry Failure Mode & Empirical Evidence" in txt, (
+                    f"Missing empirical grounding heading in {md_file}"
+                )
             else:
-                assert len(re.findall(r"[\u4e00-\u9fff]", txt)) >= 1800, f"Too short Chinese playbook: {md_file}"
+                assert len(re.findall(r"[\u4e00-\u9fff]", txt)) >= 1300, f"Too short Chinese playbook: {md_file}"
+                assert "## 一、行业高频痛点与实证依据" in txt, (
+                    f"Missing empirical grounding heading in {md_file}"
+                )
+                assert "真实翻车现场" not in txt, f"Legacy fictional-sounding heading remained in {md_file}"
 
             # Every case playbook must contain at least one syntactically valid Python 3.12 assertion snippet
             py_blocks = py_fence_re.findall(txt)

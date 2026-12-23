@@ -10,8 +10,8 @@
         localStorage.getItem("color-scheme") ?? "light dark";
     } catch (_) {}
   </script>
-  <title>Field Case Playbooks · AI Agent 评估实战案例库 (10 Production Scenarios)</title>
-  <meta name="description" content="10 bilingual production evaluation blueprints and Staff AI Agent Architect interview playbooks by Yuting: Text-to-SQL, Refund Write-Actions, RAG Attribution, 40-Tool MCP Agents, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and Cost Cascades.">
+  <title>Field Case Playbooks · AI Agent 评估实战案例库 (10 Empirical Scenarios)</title>
+  <meta name="description" content="10 empirical bilingual production evaluation blueprints by Yuting: Text-to-SQL, Refund Write-Actions, RAG Attribution, 40-Tool MCP Agents, Coding, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, and Cost Cascades.">
   <meta name="author" content="Yuting">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="alternate" hreflang="en" href="en/index.html">
@@ -19,11 +19,11 @@
   <link rel="alternate" hreflang="x-default" href="index.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Field Case Playbooks · AI Agent 评估实战案例库">
-  <meta property="og:description" content="3-minute production AI agent evaluation blueprints & Staff Architect interview playbooks (English & 简体中文).">
+  <meta property="og:description" content="10 empirical production AI agent evaluation blueprints (English & 简体中文).">
   <meta property="og:image" content="../assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23071822'/%3E%3Crect x='0' y='0' width='44' height='6' fill='%2314b8a6'/%3E%3Crect x='44' y='0' width='20' height='6' fill='%23f59e0b'/%3E%3Crect x='11' y='15' width='13' height='13' rx='2.5' fill='%2314b8a6'/%3E%3Crect x='27' y='15' width='13' height='13' rx='2.5' fill='%232dd4bf'/%3E%3Crect x='43' y='15' width='10' height='13' rx='2.5' fill='%2312374a'/%3E%3Crect x='11' y='31' width='29' height='10' rx='2.5' fill='%2312374a'/%3E%3Crect x='43' y='31' width='10' height='10' rx='2.5' fill='%23f59e0b'/%3E%3Cline x1='11' y1='51' x2='53' y2='51' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='51' r='5' fill='%232dd4bf' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Agent Evaluation Field Case Playbooks · AI Agent 评估实战案例库", "author": {"@type": "Person", "name": "Yuting"}, "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-23", "description": "10 bilingual production evaluation blueprints and Staff AI Agent Architect interview case playbooks."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Agent Evaluation Field Case Playbooks · AI Agent 评估实战案例库", "author": {"@type": "Person", "name": "Yuting"}, "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-23", "description": "10 empirical bilingual production evaluation blueprints and Staff AI Agent Architect case playbooks."}</script>
   <style>
 /* ==========================================================================
    AI Agent Evaluation Engineering — Online Reader & Interactive Workbench CSS
@@ -79,9 +79,9 @@
   --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
 
-  --topbar-h: 3.35rem;
+  --topbar-h: 3.45rem;
   --sidebar-w: 19.5rem;
-  --measure: 50rem;
+  --measure: 46rem;
 }
 
 *,
@@ -92,8 +92,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
-  font-size: 16px;
+  scroll-padding-top: calc(var(--topbar-h) + 2rem);
+  font-size: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -107,16 +107,19 @@ body {
   background-color: var(--bg-page);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.78;
-  text-align: left;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+  text-align: start;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Refined English Monograph Prose Typography */
 html[lang="en"] .chapter-section {
   font-family: "Iowan Old Style", "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-size: 1.04rem;
-  line-height: 1.72;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  letter-spacing: 0;
 }
 
 html[lang="en"] .chapter-section h1,
@@ -161,12 +164,12 @@ html[lang="en"] .chapter-section .web-only-simulator {
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
-  block-size: var(--topbar-h);
+  min-block-size: var(--topbar-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-inline: 1.25rem;
+  padding: 0.4rem 1.25rem;
   background-color: color-mix(in srgb, var(--bg-page) 93%, transparent);
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--border);
@@ -221,6 +224,8 @@ html[lang="en"] .chapter-section .web-only-simulator {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--ink-secondary);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -418,16 +423,49 @@ dialog.Drawer::backdrop {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .topbar {
+    padding-inline: 0.75rem;
+    gap: 0.5rem;
+  }
   .topbar-badge {
     display: none;
+  }
+  .topbar-left:has(#mobile-toc-open) {
+    flex-shrink: 0;
+  }
+  .topbar-left:has(#mobile-toc-open) .topbar-brand {
+    display: none;
+  }
+  .topbar-actions {
+    flex: 0 1 auto;
+    flex-shrink: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    min-inline-size: 0;
+  }
+  .topbar-actions::-webkit-scrollbar {
+    display: none;
+  }
+  .topbar-actions a[target="_blank"],
+  .topbar-actions a[download],
+  .topbar-actions a[href$="../index.html"] {
+    display: none;
+  }
+  .btn-chrome {
+    padding: 0.3rem 0.52rem;
+    font-size: 0.75rem;
+  }
+  .monograph-main {
+    padding: 2rem 1.15rem 4.5rem;
   }
 }
 
 /* ── 5. Main Book Reading Column ────────────────────────────────────────── */
 .monograph-main {
   min-inline-size: 0;
-  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+  padding: 3.25rem clamp(1.5rem, 5vw, 4.5rem) 6.5rem;
 }
 
 .monograph-container {
@@ -438,8 +476,8 @@ dialog.Drawer::backdrop {
 /* Book Hero Header */
 .book-hero {
   text-align: center;
-  padding: 1.5rem 0 2.4rem;
-  margin-block-end: 2.6rem;
+  padding: 2rem 0 2.85rem;
+  margin-block-end: 3.25rem;
   border-block-end: 2px solid var(--accent);
 }
 
@@ -448,44 +486,48 @@ dialog.Drawer::backdrop {
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent);
-  margin-block-end: 0.65rem;
+  margin-block-end: 0.85rem;
 }
 
 .book-hero-title {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 3.8vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.28;
   color: var(--ink);
-  margin: 0 0 0.65rem 0;
+  margin: 0 0 0.85rem 0;
+  text-wrap: balance;
 }
 
 .book-hero-subtitle {
   font-size: 1.08rem;
+  line-height: 1.72;
   color: var(--muted);
-  margin: 0 auto 1.4rem;
-  max-inline-size: 38rem;
+  margin: 0 auto 1.65rem;
+  max-inline-size: 39rem;
+  text-wrap: balance;
 }
 
 .book-hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
-  margin-block-end: 1.4rem;
+  gap: 0.75rem;
+  margin-block-end: 1.55rem;
 }
 
 .book-hero-meta {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
   color: var(--muted);
 }
 
 /* Part Divider Banner in Web Stream */
 .web-part-divider {
-  margin: 3.6rem 0 2.2rem;
-  padding: 1.6rem 1.5rem;
+  margin: 4.2rem 0 2.6rem;
+  padding: 1.85rem 1.75rem;
   background-color: var(--accent-light);
-  border-radius: 8px;
+  border-radius: 10px;
   text-align: center;
 }
 
@@ -495,44 +537,46 @@ dialog.Drawer::backdrop {
   font-weight: 600;
   letter-spacing: 0.2em;
   color: var(--accent);
-  margin-block-end: 0.35rem;
+  margin-block-end: 0.45rem;
 }
 
 .web-part-title {
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   font-weight: 600;
   color: var(--ink);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.6rem 0;
+  text-wrap: balance;
 }
 
 .web-part-lead {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--ink-secondary);
   max-inline-size: 40rem;
   margin: 0 auto;
-  line-height: 1.7;
+  line-height: 1.76;
 }
 
 /* Chapter Section & ElegantBook Headings */
 .chapter-section {
-  margin-block-end: 4.2rem;
-  padding-block-start: 1.2rem;
+  margin-block-end: 4.8rem;
+  padding-block-start: 1.4rem;
 }
 
 .chapter-section + .chapter-section {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 2.8rem;
+  padding-block-start: 3.6rem;
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.35;
+  line-height: 1.38;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 h1.chapter-heading {
-  font-size: clamp(1.65rem, 2.6vw, 2.05rem);
-  margin: 0.4rem 0 1.6rem 0;
-  padding-block-end: 0.55rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  margin: 0.5rem 0 1.85rem 0;
+  padding-block-end: 0.7rem;
   border-block-end: 2px solid var(--accent);
   color: var(--accent);
   text-align: center;
@@ -541,32 +585,32 @@ h1.chapter-heading {
 
 h1.chapter-heading .section-header-number {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 400;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--muted);
-  letter-spacing: 0.2em;
-  margin-block-end: 0.35rem;
+  letter-spacing: 0.18em;
+  margin-block-end: 0.42rem;
 }
 
 .chapter-section h2 {
   font-size: 1.38rem;
   color: var(--ink);
-  margin: 2.1rem 0 0.85rem;
-  padding-block-end: 0.3rem;
+  margin: 2.85rem 0 1.15rem;
+  padding-block-end: 0.42rem;
   border-block-end: 1px solid var(--border);
 }
 
 .chapter-section h3 {
   font-size: 1.15rem;
   color: var(--accent);
-  margin: 1.6rem 0 0.6rem;
-  padding-inline-start: 0.45rem;
+  margin: 2.15rem 0 0.85rem;
+  padding-inline-start: 0;
 }
 
 .chapter-section h4 {
   font-size: 1.02rem;
   color: var(--muted);
-  margin: 1.25rem 0 0.45rem;
+  margin: 1.5rem 0 0.6rem;
 }
 
 .section-header-number {
@@ -577,32 +621,35 @@ h1.chapter-heading .section-header-number {
 }
 
 .chapter-section p {
-  margin: 0 0 0.95rem 0;
+  margin: 0 0 1.35rem 0;
+  text-wrap: pretty;
 }
 
 .chapter-section a {
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 .chapter-section ul,
 .chapter-section ol {
-  margin: 0.5rem 0 1rem;
+  margin: 0.85rem 0 1.55rem;
   padding-inline-start: 1.55rem;
 }
 
 .chapter-section li {
-  margin-block-end: 0.32rem;
+  margin-block-end: 0.72rem;
+  line-height: 1.84;
+  text-wrap: pretty;
 }
 
 /* ElegantBook Callouts, Chapter Roadmaps, Architect Insights & Practice Boxes */
 blockquote {
-  margin: 1.35rem 0;
-  padding: 0.9rem 1.25rem;
+  margin: 1.8rem 0;
+  padding: 1.25rem 1.55rem;
   border-inline-start: 3.5px solid var(--accent);
   background-color: var(--accent-light);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
   font-style: normal;
 }
 
@@ -610,32 +657,44 @@ blockquote.callout-roadmap {
   background-color: light-dark(#f4fafa, #132224);
   border: 1px solid light-dark(#c5e0e0, #234245);
   border-block-start: 3px solid var(--accent);
-  border-radius: 6px;
-  padding: 1rem 1.3rem;
+  border-radius: 10px;
+  padding: 1.35rem 1.65rem;
+  margin: 1.65rem 0 2.1rem;
   font-size: 0.94rem;
+  line-height: 1.78;
 }
 
 blockquote.callout-insight {
   background-color: light-dark(#f2f5f9, #151d28);
   border: 1px solid light-dark(#dbe3ee, #28364a);
   border-inline-start: 3.5px solid light-dark(#16325c, #60a5fa);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
 }
 
 blockquote.callout-practice {
   background-color: light-dark(#e7f4f4, #142828);
   border: 1px solid light-dark(#c2dfdf, #234245);
   border-inline-start: 3.5px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
 }
 
 blockquote p {
-  margin: 0.4rem 0;
+  margin: 0.55rem 0;
+  text-wrap: pretty;
 }
 
 blockquote ul,
 blockquote ol {
-  margin: 0.35rem 0 0.45rem;
+  margin: 0.6rem 0 0.55rem;
+}
+
+blockquote li {
+  margin-block-end: 0.55rem;
+  line-height: 1.76;
+}
+
+blockquote li:last-child {
+  margin-block-end: 0;
 }
 
 blockquote p:first-child { margin-block-start: 0; }
@@ -644,8 +703,8 @@ blockquote ul:last-child,
 blockquote ol:last-child { margin-block-end: 0; }
 
 blockquote p.callout-ref {
-  margin-block-start: 0.6rem;
-  padding-block-start: 0.45rem;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.55rem;
   border-block-start: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
   font-size: 0.84rem;
   color: var(--muted);
@@ -654,11 +713,11 @@ blockquote p.callout-ref {
 
 /* Figures & Single-Concept Vector SVGs */
 figure {
-  margin: 1.75rem 0;
-  padding: 1rem;
+  margin: 2.2rem 0;
+  padding: 1.35rem;
   background-color: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   text-align: center;
 }
 
@@ -674,7 +733,7 @@ figcaption {
   color: var(--muted);
   font-size: 0.86rem;
   text-align: center;
-  margin-block-start: 0.65rem;
+  margin-block-start: 0.8rem;
 }
 
 /* Unbordered Soft Inline Code & Clean Code Blocks */
@@ -690,8 +749,8 @@ blockquote code,
 figcaption code {
   background-color: var(--inline-code-bg);
   color: var(--ink);
-  padding: 0.1em 0.34em;
-  border-radius: 0.25em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.28em;
   border: none;
   font-size: 0.87em;
   word-break: normal;
@@ -706,26 +765,26 @@ td code.code-nowrap,
 
 .code-block-wrapper {
   position: relative;
-  margin: 1.15rem 0 1.35rem;
+  margin: 1.6rem 0 1.95rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--code-bg);
   overflow: hidden;
 }
 
 .copy-btn {
   position: absolute;
-  inset-block-start: 0.45rem;
-  inset-inline-end: 0.5rem;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  padding: 0.18rem 0.52rem;
+  font-size: 0.74rem;
+  padding: 0.22rem 0.58rem;
   color: var(--muted);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
-  opacity: 0.82;
+  opacity: 0.86;
 }
 
 .copy-btn:hover,
@@ -737,11 +796,11 @@ td code.code-nowrap,
 
 .code-block-wrapper pre {
   margin: 0;
-  padding: 0.95rem 1.1rem;
+  padding: 1.2rem 1.35rem;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.84rem;
-  line-height: 1.56;
+  line-height: 1.66;
 }
 
 .code-block-wrapper pre code {
@@ -766,14 +825,14 @@ p.table-caption {
   font-weight: 600;
   color: var(--ink);
   text-align: center;
-  margin: 1.4rem 0 0.45rem;
+  margin: 1.75rem 0 0.55rem;
 }
 
 .table-wrapper {
   overflow-x: auto;
-  margin: 0.45rem 0 1.5rem;
+  margin: 0.65rem 0 2.1rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--bg-elevated);
 }
 
@@ -781,15 +840,15 @@ p.table-caption {
   inline-size: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
-  line-height: 1.56;
+  line-height: 1.66;
 }
 
 .table-wrapper th,
 .table-wrapper td {
-  padding: 0.6rem 0.88rem;
+  padding: 0.78rem 1.05rem;
   border-block-end: 1px solid var(--border);
   border-inline-end: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -1125,13 +1184,472 @@ math[display="block"] {
   }
 }
 
-    .hub-wrap { max-inline-size: 64rem; margin: 0 auto; padding: calc(var(--topbar-h) + 2.2rem) 1.5rem 4rem; }
-    .hub-hero { text-align: center; margin-block-end: 2.1rem; }
-    .hub-emblem { inline-size: 4.6rem; block-size: 4.6rem; margin: 0 auto 1rem; }
+
+/* ── Spacious Editorial Case Playbooks Layout & Progressive Disclosure ──── */
+.monograph-container.cases-container {
+  max-inline-size: 54rem;
+}
+
+/* 1. Evaluation Engineering System Map (3-Phase Overview Strip) */
+.eval-system-map {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.55rem 1.75rem;
+  margin-block-end: 2.35rem;
+}
+
+.eval-system-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-end: 1.15rem;
+}
+
+.eval-system-map-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.eval-system-map-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.eval-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.15rem;
+}
+
+.eval-phase-col {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eval-phase-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.eval-phase-desc {
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--muted);
+  margin: 0;
+}
+
+.eval-phase-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.sys-map-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.36rem 0.62rem;
+  text-decoration: none;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.sys-map-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.sys-map-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* 2. Filter Bar */
+.cases-filter-bar {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.35rem 1.55rem;
+  margin-block-end: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cases-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.cases-search-input {
+  flex: 1 1 18rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--ink);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.6rem 0.95rem;
+  min-inline-size: 0;
+}
+
+.cases-search-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.cases-match-status {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cases-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.case-filter-pill {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.36rem 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.case-filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.case-filter-pill[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .case-filter-pill[aria-pressed="true"] {
+    color: #071822;
+  }
+}
+
+/* 3. Spacious 2-Column Scenario Summary Grid */
+.cases-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.5rem), 1fr));
+  gap: 1.3rem;
+  margin-block-end: 3.5rem;
+}
+
+.case-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-inline-start: 3.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+.case-summary-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.05);
+  text-decoration: none;
+}
+
+.case-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.55rem;
+}
+
+.case-num-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.case-pillar-badge {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+}
+
+.case-cat-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.55rem;
+  border-radius: 5px;
+}
+
+.case-summary-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--ink);
+  margin: 0 0 0.5rem 0;
+}
+
+.case-summary-prompt {
+  font-size: 0.88rem;
+  line-height: 1.66;
+  color: var(--muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.case-summary-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.case-evidence-label {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.case-read-cta {
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* 4. Progressive Disclosure Section Header & Editorial Case Cards */
+.cases-stream-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-block-end: 1.35rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.cases-stream-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.cases-stream-hint {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0.2rem 0 0;
+}
+
+article.case-playbook-article {
+  margin-block-end: 1.35rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--bg-elevated);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+article.case-playbook-article + article.case-playbook-article {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0;
+}
+
+article.case-playbook-article:has(> details[open]) {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.045);
+  margin-block-end: 2.25rem;
+}
+
+details.case-card-details > summary.case-card-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.45rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: background-color 0.14s ease;
+}
+
+details.case-card-details > summary.case-card-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.case-card-details:not([open]) > summary.case-card-summary:hover {
+  background-color: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+}
+
+.case-card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.case-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.case-toggle-indicator {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-light);
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+details.case-card-details[open] .case-toggle-open-lbl {
+  display: none;
+}
+
+details.case-card-details:not([open]) .case-toggle-close-lbl {
+  display: none;
+}
+
+.case-card-title-main {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.46rem);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 0.15rem 0 0;
+}
+
+.case-card-collapsed-preview {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--muted);
+  margin: 0.15rem 0 0;
+}
+
+details.case-card-details[open] .case-card-collapsed-preview {
+  display: none;
+}
+
+.case-card-body {
+  border-block-start: 1px solid var(--border);
+  padding: 1.5rem clamp(1.4rem, 4.5vw, 3.25rem) 2.75rem;
+}
+
+.case-prose-column {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+
+.case-article-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-end: 1.35rem;
+}
+
+.case-article-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-start: 2.25rem;
+  padding-block-start: 1.15rem;
+  border-block-start: 1px dashed var(--border);
+  font-size: 0.84rem;
+}
+
+.case-empty-state {
+  display: none;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  color: var(--muted);
+  margin-block-end: 2.5rem;
+}
+
+.case-hidden {
+  display: none !important;
+}
+
+    .hub-wrap { max-inline-size: 62rem; margin: 0 auto; padding: calc(var(--topbar-h) + 3rem) clamp(1.5rem, 4vw, 2.5rem) 5rem; }
+    .hub-hero { text-align: center; margin-block-end: 2.8rem; }
+    .hub-emblem { inline-size: 5rem; block-size: 5rem; margin: 0 auto 1.2rem; }
     .hub-emblem svg { inline-size: 100%; block-size: 100%; display: block; }
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr)); gap: 1.4rem; margin-block-end: 2rem; }
-    .hub-card { background-color: var(--bg-elevated); border: 1px solid var(--border); border-block-start: 3.5px solid var(--accent); border-radius: 8px; padding: 1.45rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .hub-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr)); gap: 1.75rem; margin-block-end: 2.5rem; }
+    .hub-card { background-color: var(--bg-elevated); border: 1px solid var(--border); border-block-start: 3.5px solid var(--accent); border-radius: 12px; padding: 1.85rem 1.95rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.35rem; }
+    .hub-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
   </style>
 </head>
 <body>
@@ -1170,11 +1688,11 @@ math[display="block"] {
   <line x1="18" y1="76" x2="78" y2="76" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
   <circle cx="64" cy="76" r="5.5" fill="#ffffff" stroke="#071822" stroke-width="2"/>
 </svg></div>
-      <div class="book-hero-kicker">FAST TRACK · 10 PRODUCTION SCENARIOS &amp; ARCHITECT INTERVIEW PLAYBOOKS</div>
+      <div class="book-hero-kicker">EMPIRICAL PRODUCTION SCENARIOS · COMPLETE EVALUATION SYSTEM MAP</div>
       <h1 class="book-hero-title">AI Agent Evaluation Case Playbooks</h1>
       <p class="book-hero-subtitle">
-        3-Minute End-to-End Production Evaluation Blueprints &amp; Copy-Paste Scorecards<br>
-        <span lang="zh-CN">AI Agent 评估工程十大高频实战案例库：3 分钟抄作业与架构师面试必答题</span>
+        10 Benchmark-Grounded Production Evaluation Blueprints &amp; Launch Scorecards<br>
+        <span lang="zh-CN">AI Agent 评估工程十大高频实证案例库：从真实工程痛点快速掌握完整评估体系</span>
       </p>
       <div class="book-hero-meta">By <strong>Yuting</strong> · v1.0 · December 2026 / 2026 年 12 月</div>
     </header>
@@ -1182,10 +1700,10 @@ math[display="block"] {
     <section class="hub-grid" aria-label="Case Playbook Editions">
       <article class="hub-card" lang="en">
         <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.35rem;">ENGLISH PLAYBOOKS · 10 SCENARIOS</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.38rem;margin:0 0 0.45rem 0;">Interactive Case Explorer (English)</h2>
-          <p style="font-size:0.9rem;color:var(--ink-secondary);line-height:1.6;margin:0;">
-            Filter by architecture (SQL/Coding, Refund Write-Actions, RAG Attribution, 40-Tool MCP, Deep Research, Multi-Turn Memory, Browser GUI, Multi-Agent, Cost Cascades), copy Python 3.12 assertions, and grab production launch gates.
+          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.45rem;">ENGLISH PLAYBOOKS · 10 SCENARIOS</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin:0 0 0.55rem 0;">Interactive Case Explorer (English)</h2>
+          <p style="font-size:0.91rem;color:var(--ink-secondary);line-height:1.74;margin:0;">
+            Grounded in Spider 2.0, Uber QueryGPT, Stanford RegLab, BFCL, SWE-bench, ALCE, WebArena, UC Berkeley MAST, and RouteLLM—complete with Python 3.12 assertions and launch gates.
           </p>
         </div>
         <div class="hub-actions">
@@ -1196,10 +1714,10 @@ math[display="block"] {
 
       <article class="hub-card" lang="zh-CN">
         <div>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.35rem;">简体中文实战案例库 · 10 大高频场景</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.38rem;margin:0 0 0.45rem 0;">中文交互式案例库与面试作战卡</h2>
-          <p style="font-size:0.9rem;color:var(--ink-secondary);line-height:1.6;margin:0;">
-            支持按标签与关键词秒筛 10 类主流 Agent 评估痛点：看清静默翻车轨迹、避开三个外行评估死穴、直接复用 Python 确定性断言与上线红线指标看板。
+          <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.45rem;">简体中文实战案例库 · 10 大高频场景</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.42rem;margin:0 0 0.55rem 0;">中文交互式实证案例库</h2>
+          <p style="font-size:0.91rem;color:var(--ink-secondary);line-height:1.74;margin:0;">
+            锚定公开学术基准与一线大厂故障复盘：既能按当前项目痛点一键复用 Python 确定性断言与上线红线看板，也能通过 10 个核心支柱快速建立系统化评估认知。
           </p>
         </div>
         <div class="hub-actions">
@@ -1215,12 +1733,12 @@ math[display="block"] {
           <tr>
             <th>#</th>
             <th>Scenario · 实战场景</th>
-            <th>Core Evaluation Architecture</th>
+            <th>Eval Pillar &amp; Empirical Anchor</th>
             <th>Open</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#01</td><td><strong><a href="en/index.html#case-01">Text-to-SQL &amp; Data Analyst Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-01">Text-to-SQL 与数据分析 Agent</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Grade executed result-set invariants against adversarially seeded database fixtures rather than SQL surface text, enforce sub-millisecond AST read-only and tenant-scoping guardrails prior to execution, and reserve calibrated binary LLM judges strictly for metric-ambiguity handling and narrative faithfulness.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-01">EN</a> <a class="btn-chrome" href="zh/index.html#case-01">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#02</td><td><strong><a href="en/index.html#case-02">Customer Refund &amp; State-Mutating Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-02">客服售后与资金写操作 Agent</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Move hard financial eligibility math and tier caps out of prompt prose into deterministic host-code pre-execution gates, split vague compound rubrics into high- κ orthogonal binary judges, and govern releases with risk-stratified Rogan-Gladen 95% confidence bounds plus a 0.38 ms calibrated guardrail.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-02">EN</a> <a class="btn-chrome" href="zh/index.html#case-02">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#03</td><td><strong><a href="en/index.html#case-03">Enterprise RAG Blame Attribution</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-03">企业知识库 RAG 四象限定责</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Partition every trace in a Four-Quadrant Attribution Matrix (Retrieval Hit/Miss × Grounded/Ungrounded), tune chunking and hybrid retrieval offline against graded NDCG@5 on version-distractor queries, and eliminate pretraining overrides via counterfactual Context Swapping.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-03">EN</a> <a class="btn-chrome" href="zh/index.html#case-03">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#04</td><td><strong><a href="en/index.html#case-04">Multi-Step MCP &amp; 40+ Tool Workflows</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-04">多步 MCP 与 40+ 工具编排 Agent</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Scope the host MCP allowlist down to least-privilege (40 -&gt; 6 tools) with SHA-256 schema-drift CI pins, decompose every tool hop into four stages, and concentrate engineering fixes on the top hotspots of a first-failure 6×6 2D State-Transition Heatmap.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-04">EN</a> <a class="btn-chrome" href="zh/index.html#case-04">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#05</td><td><strong><a href="en/index.html#case-05">Coding &amp; Multi-File Refactoring Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-05">Coding 与多文件代码重构 Agent</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Execute cryptographically locked held-out Fail-to-Pass and Pass-to-Pass test harnesses mounted outside the agent&#x27;s write scope to defeat reward hacking, gate diffs through deterministic AST/typecheck/SAST and blast-radius bounds, and restrict calibrated binary judges strictly to root-cause validity and repository idiom reuse.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-05">EN</a> <a class="btn-chrome" href="zh/index.html#case-05">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#06</td><td><strong><a href="en/index.html#case-06">Deep Research &amp; Legal/Clinical Long Docs</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-06">Deep Research 与法律/医疗长文档</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Decompose long-form reports into atomic factual claims anchored to verbatim character spans, verify span containment deterministically in code before running a context-isolated binary NLI judge that sees only the cited passage, and measure completeness via seeded key-clause recall stratified across 0% / 50% / 95% document depths.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-06">EN</a> <a class="btn-chrome" href="zh/index.html#case-06">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#07</td><td><strong><a href="en/index.html#case-07">Multi-Turn Copilots &amp; Long-Term Memory</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-07">多轮对话与跨会话长期记忆</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Stratify session pass rates across turn-length buckets, run the Single-Turn Compression Test on every failed dialogue before touching state code, and audit persistent state across a 4D Cross-Session Memory Suite (Write Precision, Noise Ignore, Conflict Update, and Deletion/TTL Compliance) paired with perturbation brittleness scoring.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-07">EN</a> <a class="btn-chrome" href="zh/index.html#case-07">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#08</td><td><strong><a href="en/index.html#case-08">Browser &amp; GUI Computer-Use Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-08">浏览器与 GUI 自动化操作 Agent</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Evaluate GUI trajectories inside hermetic replayable sandboxes using World-State Milestone Postconditions rather than brittle click sequences, terminate zero-progress modal stalls via normalized DOM-hash circuit breakers, and enforce a sub-millisecond host-level Irreversible-Action Confirmation Gate before any state-mutating click reaches the browser.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-08">EN</a> <a class="btn-chrome" href="zh/index.html#case-08">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#09</td><td><strong><a href="en/index.html#case-09">Multi-Agent Orchestrators (Planner–Worker)</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-09">多智能体协同（Planner-Worker-Verifier）</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Require every multi-agent topology to beat an equally tuned Single-Agent + deterministic workflow baseline on Rogan-Gladen 95% confidence intervals per dollar and second, enforce lossless Pydantic handoff contracts across edges, isolate sub-agent ceilings via Oracle Handoff Counterfactual Ablation, and retain a Verifier agent only when its audited Net-Flip Rate (Fail-&gt;Pass minus Pass-&gt;Fail) is strictly positive.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-09">EN</a> <a class="btn-chrome" href="zh/index.html#case-09">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#10</td><td><strong><a href="en/index.html#case-10">Slashing Agent Inference Spend by 60%+</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-10">高并发 Agent 推理降本 60%+ 实战</a></span></td><td style="font-size:0.84rem;color:var(--ink-secondary);">Harvest lossless savings first by pinning static instructions and tool schemas at byte zero for KV prefix caching (-78.55% input token spend with zero behavior change), layer an offline logprobs -calibrated two-tier model cascade swept on held-out traces to guarantee ≥ 95 % Oracle agreement while routing high-stakes writes directly to the frontier model, and guard live parity via pinned snapshots and shadow-Oracle Rogan-Gladen CI monitoring.</td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-10">EN</a> <a class="btn-chrome" href="zh/index.html#case-10">中文</a></td></tr>
+          <tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#01</td><td><strong><a href="en/index.html#case-01">Text-to-SQL &amp; Data Analyst Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-01">Text-to-SQL 与数据分析 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Result-Set Invariants</span><br><span style="font-size:0.82rem;color:var(--muted);">Spider 2.0 · Uber QueryGPT</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-01">EN</a> <a class="btn-chrome" href="zh/index.html#case-01">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#02</td><td><strong><a href="en/index.html#case-02">Customer Refund &amp; State-Mutating Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-02">客服售后与资金写操作 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Split Rubrics &amp; Rogan-Gladen CI</span><br><span style="font-size:0.82rem;color:var(--muted);">Air Canada Ruling · RLHF Sycophancy</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-02">EN</a> <a class="btn-chrome" href="zh/index.html#case-02">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#03</td><td><strong><a href="en/index.html#case-03">Enterprise RAG Blame Attribution</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-03">企业知识库 RAG 四象限定责</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">4-Quadrant Attribution &amp; NDCG@k</span><br><span style="font-size:0.82rem;color:var(--muted);">Stanford RegLab · LegalBench-RAG</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-03">EN</a> <a class="btn-chrome" href="zh/index.html#case-03">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#04</td><td><strong><a href="en/index.html#case-04">Multi-Step MCP &amp; 40+ Tool Workflows</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-04">多步 MCP 与 40+ 工具编排 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">6×6 State-Transition Heatmap</span><br><span style="font-size:0.82rem;color:var(--muted);">Berkeley BFCL · MSFT MCP Study</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-04">EN</a> <a class="btn-chrome" href="zh/index.html#case-04">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#05</td><td><strong><a href="en/index.html#case-05">Coding &amp; Multi-File Refactoring Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-05">Coding 与多文件代码重构 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Immutable Held-Out F2P/P2P</span><br><span style="font-size:0.82rem;color:var(--muted);">SWE-bench Audits · UTBoost</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-05">EN</a> <a class="btn-chrome" href="zh/index.html#case-05">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#06</td><td><strong><a href="en/index.html#case-06">Deep Research &amp; Legal/Clinical Long Docs</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-06">Deep Research 与法律/医疗长文档</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Atomic-Claim NLI &amp; 30s Review UI</span><br><span style="font-size:0.82rem;color:var(--muted);">Lost in the Middle · Princeton ALCE</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-06">EN</a> <a class="btn-chrome" href="zh/index.html#case-06">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#07</td><td><strong><a href="en/index.html#case-07">Multi-Turn Copilots &amp; Long-Term Memory</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-07">多轮对话与跨会话长期记忆</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Single-Turn Compression &amp; 4D Memory</span><br><span style="font-size:0.82rem;color:var(--muted);">MSFT/Salesforce 200k Study · LongMemEval</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-07">EN</a> <a class="btn-chrome" href="zh/index.html#case-07">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#08</td><td><strong><a href="en/index.html#case-08">Browser &amp; GUI Computer-Use Agents</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-08">浏览器与 GUI 自动化操作 Agent</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">World-State Postconditions</span><br><span style="font-size:0.82rem;color:var(--muted);">WebArena · OSWorld · Indirect Injection</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-08">EN</a> <a class="btn-chrome" href="zh/index.html#case-08">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#09</td><td><strong><a href="en/index.html#case-09">Multi-Agent Orchestrators (Planner–Worker)</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-09">多智能体协同（Planner-Worker-Verifier）</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">Single-Agent ROI &amp; Handoff Schema</span><br><span style="font-size:0.82rem;color:var(--muted);">UC Berkeley MAST (1,642 Traces)</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-09">EN</a> <a class="btn-chrome" href="zh/index.html#case-09">中文</a></td></tr><tr><td style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">#10</td><td><strong><a href="en/index.html#case-10">Slashing Agent Inference Spend by 60%+</a></strong><br><span lang="zh-CN"><a href="zh/index.html#case-10">高并发 Agent 推理降本 60%+ 实战</a></span></td><td><span class="case-pillar-badge" style="display:inline-block;margin-bottom:0.3rem;">KV Cache Audit &amp; logprobs Cascade</span><br><span style="font-size:0.82rem;color:var(--muted);">Stanford FrugalGPT · LMSYS RouteLLM</span></td><td style="white-space:nowrap;"><a class="btn-chrome" href="en/index.html#case-10">EN</a> <a class="btn-chrome" href="zh/index.html#case-10">中文</a></td></tr>
         </tbody>
       </table>
     </div>

@@ -154,22 +154,22 @@ All numbers below are generated offline in under 2 seconds by [`examples/run_all
 
 ---
 
-## 7. Ten Production Case Playbooks & Architect FAQ (3-Minute Fast Track)
+## 7. Ten Empirical Case Playbooks & Architect FAQ (3-Minute Fast Track)
 
-Don't have a full weekend to study all 12 chapters first? Jump directly into **10 self-contained production Battle Cards** ([**Interactive Web Filter View**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [**GitHub Markdown Library**](case-studies/en/README.md))—each pairing a silent failure trace, 3 fatal anti-patterns, a runnable Python 3.12 deterministic assertion, a copy-paste launch scorecard, and a Staff-Architect interview clincher:
+Don't have a full weekend to study all 12 chapters first? Jump directly into **10 empirical production Case Playbooks** ([**Interactive Web Filter View**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [**GitHub Markdown Library**](case-studies/en/README.md))—zero invented problems, each grounded in published benchmarks and postmortems (*Spider 2.0*, Uber *QueryGPT*, *Moffatt v. Air Canada*, Stanford RegLab, *BFCL*, *SWE-bench*, *ALCE*, *WebArena*, UC Berkeley *MAST*, *RouteLLM*) to teach the 10 core pillars of Evaluation Engineering:
 
-| # | Production Scenario & Classic Architect Prompt | Core Evaluation Blueprint & Launch Gate | 3-Min Playbook |
+| # | Production Scenario & Empirical Pain Point | Core Evaluation Blueprint & Launch Gate | Playbook |
 | :-: | :--- | :--- | :--- |
-| **01** | **Text-to-SQL & Data Analyst Agents** — *Every query runs cleanly in 40 ms; how do you catch silent 2.3x join-fanout or missing-filter bugs?* | Read-only AST gate + seeded fixture DB result-set invariants + ambiguity clarification binary judge | [English](case-studies/en/01-text-to-sql-and-data-agent.md) · [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) |
-| **02** | **Customer Refund & Write-Action Agents** — *How do you block social-engineered payouts without turning the agent into a rigid refusal bot?* | Host deterministic eligibility caps + split binary rubrics ($\kappa > 0.80$) + Rogan-Gladen 95% CI gate | [English](case-studies/en/02-refund-and-action-agent.md) · [中文](case-studies/zh/02-refund-and-action-agent.md) |
-| **03** | **Enterprise RAG Knowledge Assistants** — *Retrieval and prompt teams blame each other for hallucinations; how do you settle attribution in 1 day?* | 4-quadrant decoupled matrix + graded `NDCG@5` chunk grid search + Context Swapping grounding test | [English](case-studies/en/03-enterprise-rag-attribution.md) · [中文](case-studies/zh/03-enterprise-rag-attribution.md) |
-| **04** | **Multi-Step MCP & 40+ Tool Workflows** — *Trajectory pass rate stalls at 60%; how do you localize the exact bottleneck without guessing?* | `40 → 6` host tool allowlist + 4-stage call audit + **6×6 2D State-Transition Failure Heatmap** | [English](case-studies/en/04-mcp-multistep-tool-agent.md) · [中文](case-studies/zh/04-mcp-multistep-tool-agent.md) |
-| **05** | **Coding & Multi-File Refactoring Agents** — *Unit tests pass because the agent weakened assertions or duplicated code; how do you prevent reward hacking?* | Hash-locked held-out tests (`F2P`/`P2P`) + AST/Semgrep static gates + scoped idiom binary judge | [English](case-studies/en/05-coding-and-refactoring-agent.md) · [中文](case-studies/zh/05-coding-and-refactoring-agent.md) |
-| **06** | **Deep Research & Legal/Clinical Long Docs** — *Each 3,000-word synthesis takes 30 minutes for an expert to verify; how do you audit citations at scale?* | Span resolver + atomic claim NLI entailment + multi-depth key-clause recall + 30s dual-pane expert UI | [English](case-studies/en/06-deep-research-long-doc-agent.md) · [中文](case-studies/zh/06-deep-research-long-doc-agent.md) |
-| **07** | **Multi-Turn Copilots & Long-Term Memory** — *Nails 2-turn demos, then drops hard constraints by turn 8 or poisons cross-session memory?* | Single-turn compression diagnostic + turn-bucket decay curves + 4D memory & perturbation suite | [English](case-studies/en/07-multiturn-and-memory-agent.md) · [中文](case-studies/zh/07-multiturn-and-memory-agent.md) |
-| **08** | **Browser & GUI Computer-Use Agents** — *DOM shifts break selectors, modals loop endlessly, and hidden text hijacks irreversible clicks?* | Replayable DOM sandbox + world-state milestone postconditions + `< 1ms` irreversible-click gate | [English](case-studies/en/08-browser-and-gui-automation-agent.md) · [中文](case-studies/zh/08-browser-and-gui-automation-agent.md) |
-| **09** | **Multi-Agent Orchestrators (Planner–Worker)** — *4 agents burn 5x tokens while accuracy stagnates; how do you prove ROI and stop error amplification?* | Single-agent baseline gate + Pydantic handoff contracts + oracle ablation & Verifier net-flip audit | [English](case-studies/en/09-multi-agent-orchestration.md) · [中文](case-studies/zh/09-multi-agent-orchestration.md) |
-| **10** | **Slashing Agent Inference Spend by 60%+** — *Daily bill is \$5,000; why does verbalized confidence fail and how do you prove zero quality regression?* | Static prefix KV caching (`-78.55%` input) + offline `logprobs`-calibrated Model Cascade (`96.8%` parity) | [English](case-studies/en/10-cost-latency-model-cascade.md) · [中文](case-studies/zh/10-cost-latency-model-cascade.md) |
+| **01** | **Text-to-SQL & Data Analyst Agents** — *Spider 2.0 drops to 15%–21% on enterprise schemas; queries run cleanly while join fan-out inflates KPIs* | Read-only AST gate + seeded fixture DB result-set invariants + ambiguity clarification binary judge | [English](case-studies/en/01-text-to-sql-and-data-agent.md) · [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) |
+| **02** | **Customer Refund & Write-Action Agents** — *Air Canada liability ruling & RLHF sycophancy: blocking social-engineered payouts without rigid refusals* | Host deterministic eligibility caps + split binary rubrics ($\kappa > 0.80$) + Rogan-Gladen 95% CI gate | [English](case-studies/en/02-refund-and-action-agent.md) · [中文](case-studies/zh/02-refund-and-action-agent.md) |
+| **03** | **Enterprise RAG Knowledge Assistants** — *Stanford RegLab found 17%–33% legal RAG hallucinations; settling retrieval vs. generator blame in 1 day* | 4-quadrant decoupled matrix + graded `NDCG@5` chunk grid search + Context Swapping grounding test | [English](case-studies/en/03-enterprise-rag-attribution.md) · [中文](case-studies/zh/03-enterprise-rag-attribution.md) |
+| **04** | **Multi-Step MCP & 40+ Tool Workflows** — *BFCL & MSFT MCP tool-space interference across 40+ endpoints; localizing mid-chain bottlenecks* | `40 → 6` host tool allowlist + 4-stage call audit + **6×6 2D State-Transition Failure Heatmap** | [English](case-studies/en/04-mcp-multistep-tool-agent.md) · [中文](case-studies/zh/04-mcp-multistep-tool-agent.md) |
+| **05** | **Coding & Multi-File Refactoring Agents** — *SWE-bench trajectory audits expose agents tampering with writable unit tests (reward hacking)* | Hash-locked held-out tests (`F2P`/`P2P`) + AST/Semgrep static gates + scoped idiom binary judge | [English](case-studies/en/05-coding-and-refactoring-agent.md) · [中文](case-studies/zh/05-coding-and-refactoring-agent.md) |
+| **06** | **Deep Research & Legal/Clinical Long Docs** — *Lost in the Middle (-20%+ mid-doc drop) & ALCE citation drift across 3,000-word syntheses* | Span resolver + atomic claim NLI entailment + multi-depth key-clause recall + 30s dual-pane expert UI | [English](case-studies/en/06-deep-research-long-doc-agent.md) · [中文](case-studies/zh/06-deep-research-long-doc-agent.md) |
+| **07** | **Multi-Turn Copilots & Long-Term Memory** — *MSFT/Salesforce 200k-chat study (-39% multi-turn drop) & LongMemEval stale-fact memory leaks* | Single-turn compression diagnostic + turn-bucket decay curves + 4D memory & perturbation suite | [English](case-studies/en/07-multiturn-and-memory-agent.md) · [中文](case-studies/zh/07-multiturn-and-memory-agent.md) |
+| **08** | **Browser & GUI Computer-Use Agents** — *WebArena / OSWorld reliability gaps, third-party DOM indirect injection, and irreversible click safety* | Replayable DOM sandbox + world-state milestone postconditions + `< 1ms` irreversible-click gate | [English](case-studies/en/08-browser-and-gui-automation-agent.md) · [中文](case-studies/zh/08-browser-and-gui-automation-agent.md) |
+| **09** | **Multi-Agent Orchestrators (Planner–Worker)** — *UC Berkeley MAST audited 1,642 traces (41%–86.7% failure rate); proving multi-agent ROI* | Single-agent baseline gate + Pydantic handoff contracts + oracle ablation & Verifier net-flip audit | [English](case-studies/en/09-multi-agent-orchestration.md) · [中文](case-studies/zh/09-multi-agent-orchestration.md) |
+| **10** | **Slashing Agent Inference Spend by 60%+** — *FrugalGPT / RouteLLM & RLHF verbalized overconfidence: cutting daily spend with zero quality drop* | Static prefix KV caching (`-78.55%` input) + offline `logprobs`-calibrated Model Cascade (`96.8%` parity) | [English](case-studies/en/10-cost-latency-model-cascade.md) · [中文](case-studies/zh/10-cost-latency-model-cascade.md) |
 
 <details>
 <summary><strong>Core Methodology FAQ (Click to Expand 6 Foundational Architect Questions)</strong></summary>
@@ -191,19 +191,19 @@ Don't have a full weekend to study all 12 chapters first? Jump directly into **1
 
 ```text
 ai-agent-evals-handbook/
-├── README.md                    # English landing page (dual-track: 10 Case Playbooks + 12-Ch Monograph)
+├── README.md                    # English landing page (dual-track: 10 Empirical Playbooks + 12-Ch Monograph)
 ├── README.zh-CN.md              # 简体中文仓库首页（快慢双通道分流）
 ├── llms.txt                     # Machine-readable GEO/AEO index for AI search & coding agents
 ├── Makefile                     # One-command workflows: labs, test, cases, serve, pages, build
-├── case-studies/                # FAST TRACK: 10 bilingual 3-min production Battle Cards & interview playbooks
-│   ├── en/                      #   01..10 English case playbooks + scenario matrix (case-studies/en/README.md)
-│   └── zh/                      #   01..10 中文实战案例作战卡 + 面试题导览 (case-studies/zh/README.md)
+├── case-studies/                # FAST TRACK: 10 empirical bilingual production playbooks & system pillars
+│   ├── en/                      #   01..10 English case playbooks + system map (case-studies/en/README.md)
+│   └── zh/                      #   01..10 中文实证案例库 + 方法论坐标 (case-studies/zh/README.md)
 ├── dist/                        # Compiled publication binaries (see dist/README.md)
 │   ├── en/                      #   English Print PDF (138 pp) & EPUBCheck-verified EPUB 3.0
 │   └── zh/                      #   Chinese Print PDF (122 pp) & EPUBCheck-verified EPUB 3.0
 ├── site/                        # Self-contained interactive HTML workbench (see site/README.md)
 │   ├── index.html               #   Bilingual Edition Hub (Monograph + Fast-Track Case Playbooks)
-│   ├── cases/{en,zh}/index.html #   Interactive filterable Case Playbooks Explorer (tag pills + live search)
+│   ├── cases/{en,zh}/index.html #   Spacious progressive-disclosure Case Playbooks Explorer & System Map
 │   ├── en/index.html            #   English 12-Chapter Online Monograph + 3 live simulators
 │   └── zh/index.html            #   Chinese 12-Chapter Online Monograph + 3 live simulators
 ├── docs/                        # Clean Markdown book manuscripts & 36 vector diagrams (see docs/README.md)
@@ -221,16 +221,19 @@ ai-agent-evals-handbook/
 
 ## 9. Attribution, Key References & License
 
-This monograph builds upon and pays tribute to the foundational methodology established by **Shreya Shankar** and **Hamel Husain** in ***Evals for AI Engineers*** (O'Reilly Media). Readers are strongly encouraged to study their original book and practitioner courses. Empirical implementations also draw on:
+This monograph builds upon and pays tribute to the foundational methodology established by **Shreya Shankar** and **Hamel Husain** in ***Evals for AI Engineers*** (O'Reilly Media). Readers are strongly encouraged to study their original book and practitioner courses. Empirical implementations and case playbooks also draw on:
 
 - Rogan, W. J., & Gladen, B. (1978). *Estimating prevalence from the results of a screening test.* American Journal of Epidemiology.
-- Cormack, G. V., Clarke, C. L., & Buettcher, S. (2009). *Reciprocal rank fusion outperforms condorcet and individual rank learning methods.* SIGIR.
-- Khattab, O., & Zaharia, M. (2020). *ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.* SIGIR.
+- Gao, T., et al. (2023). *ALCE: Enabling Large Language Models to Generate Text with Citations.* EMNLP.
 - Tian, K., et al. (2023). *Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback.* EMNLP.
-- Chen, L., Zaharia, M., & Zou, J. (2023 / 2024). *FrugalGPT* · *How Is ChatGPT's Behavior Changing over Time?* Harvard Data Science Review.
+- Jimenez, C. E., et al. (2024). *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* ICLR · Yu, B., et al. (2025). *UTBoost.* ACL.
+- Zhou, S., et al. (2024). *WebArena.* ICLR · Xie, T., et al. (2024). *OSWorld.* NeurIPS · Greshake, K., et al. (2023). *Indirect Prompt Injection.* AISec.
 - Liu, N. F., et al. (2024). *Lost in the Middle: How Language Models Use Long Contexts.* TACL.
-- Ong, I., et al. (2024). *RouteLLM: Learning to Route LLMs with Preference Data.*
-- Shankar, S., et al. (2024 / 2025 / 2026). *EvalGen* (UIST) · *DocWrangler* · *Task Cascades*.
-- Laban, P., et al. (2025). *LLMs Get Lost in Multi-Turn Conversation.*
+- Magesh, V., et al. (2024 / 2025). *Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools.* Stanford RegLab / JELS · *Moffatt v. Air Canada*, 2024 BCCRT 149.
+- Chen, L., Zaharia, M., & Zou, J. (2024). *FrugalGPT.* TMLR · Ong, I., et al. (2025). *RouteLLM: Learning to Route LLMs with Preference Data.* ICLR.
+- Lei, F., et al. (2025). *Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows.* ICLR · Uber Engineering (2024). *QueryGPT.*
+- Patil, S. G., et al. (2025). *The Berkeley Function Calling Leaderboard (BFCL).* ICML · Microsoft Research (2025). *Tool-Space Interference in the MCP Era.*
+- Laban, P., et al. (2025). *LLMs Get Lost in Multi-Turn Conversation.* · Wu, D., et al. (2025). *LongMemEval.* ICLR.
+- Cemri, M., et al. (2025). *Why Do Multi-Agent LLM Systems Fail? (MAST).* UC Berkeley / NeurIPS.
 
 Released under the [MIT License](LICENSE) by **Yuting**. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CITATION.cff](CITATION.cff) for contribution and citation guidelines.
