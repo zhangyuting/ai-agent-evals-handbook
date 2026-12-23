@@ -13,9 +13,10 @@
 [![Chinese PDF](https://img.shields.io/badge/PDF_%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-122_%E9%A1%B5-008B8B?style=flat-square)](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf)
 [![EPUB 3.0](https://img.shields.io/badge/E--Book-EPUB_3.0_(EN_%26_%E4%B8%AD%E6%96%87)-16325C?style=flat-square)](dist/README.md)
 [![Interactive Web](https://img.shields.io/badge/Online_Reader-Interactive_Web-008B8B?style=flat-square)](https://zhangyuting.github.io/ai-agent-evals-handbook/)
+[![Case Playbooks](https://img.shields.io/badge/Fast_Track-10_Case_Playbooks-D97706?style=flat-square)](case-studies/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-57606A?style=flat-square)](LICENSE)
 
-*An open-source bilingual monograph, interactive web workbench, and deterministic Python lab suite for AI Agent Architects and Engineers — by **Yuting** (`v1.0`, December 2026).*
+*An open-source bilingual monograph, 10-scenario production playbook library, interactive web workbench, and deterministic Python lab suite for AI Agent Architects and Engineers — by **Yuting** (`v1.0`, December 2026).*
 
 </div>
 
@@ -23,15 +24,16 @@
   <img src="assets/preview-editions.png" alt="Bilingual Print PDFs, Interactive Web Simulators, and OpenType MathML Typography" width="100%">
 </p>
 
-> **Start Reading in 10 Seconds — Choose Your Edition & Format**
+> **Start in 10 Seconds — Two Clear Tracks (Fast Problem-Solving vs. Deep Mastery)**
 >
-> | Format | English Edition (`v1.0`) | 简体中文版（`v1.0`） | Best For |
+> | Track & Format | English Edition (`v1.0`) | 简体中文版（`v1.0`） | Best For |
 > | :--- | :--- | :--- | :--- |
-> | **Print Book (PDF)** | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.4 MB)* | [GitHub 预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *(122 页 · 3.6 MB)* | Tablet annotation (iPad / GoodNotes), deep offline study, printing |
-> | **E-Book (EPUB 3.0)** | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(1.5 MB · EPUBCheck verified)* | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *(1.5 MB · EPUBCheck 校验通过)* | Apple Books, Kindle, Kobo, Calibre, WeRead (微信读书) |
-> | **Interactive HTML** | [**Read Live Online (EN)**](https://zhangyuting.github.io/ai-agent-evals-handbook/en/) · [Setup Guide](site/README.md) | [**在线交互阅读（中文）**](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/) · [阅读指南](site/README.md) | 3 live browser simulators (Ch 5 / 8 / 12), dark mode, collapsible TOC |
-> | **Read on GitHub** | [Browse All 12 Chapters (Markdown)](docs/en/README.md) | [在线浏览全书 12 章（Markdown）](docs/zh/README.md) | Zero-download reading with native GitHub math & inline SVGs |
-> | **Python Eval Labs** | [OpsPilot 6-Lab Suite (`< 2s`, zero API keys)](examples/README.md) | [OpsPilot 六组离线实验（免密钥 2 秒跑通）](examples/README.md) | Reproducing Kappa, Rogan-Gladen CIs, Heatmaps, Guardrails & Cascades |
+> | **⚡ Fast Track: 10 Case Playbooks** | [**Interactive Case Explorer**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [GitHub Markdown](case-studies/en/README.md) | [**中文实战案例库（网页筛选）**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [GitHub 直读](case-studies/zh/README.md) | **In a hurry / Interview prep**: 3-min production blueprints, Python assertions & launch scorecards |
+> | **📖 Print Book (PDF)** | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.4 MB)* | [GitHub 预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *(122 页 · 3.6 MB)* | Tablet annotation (iPad / GoodNotes), deep offline study, printing |
+> | **📱 E-Book (EPUB 3.0)** | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(1.5 MB · EPUBCheck verified)* | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *(1.5 MB · EPUBCheck 校验通过)* | Apple Books, Kindle, Kobo, Calibre, WeRead (微信读书) |
+> | **🌐 Interactive Book (HTML)** | [**Read Live Online (EN)**](https://zhangyuting.github.io/ai-agent-evals-handbook/en/) · [Setup Guide](site/README.md) | [**在线交互专著（中文）**](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/) · [阅读指南](site/README.md) | Full 12 chapters + 3 live browser simulators (Ch 5 / 8 / 12), dark mode |
+> | **📄 Read Chapters on GitHub** | [Browse All 12 Chapters (Markdown)](docs/en/README.md) | [在线浏览全书 12 章（Markdown）](docs/zh/README.md) | Zero-download reading with native GitHub math & inline SVGs |
+> | **🧪 Python Eval Labs** | [OpsPilot 6-Lab Suite (`< 2s`, zero API keys)](examples/README.md) | [OpsPilot 六组离线实验（免密钥 2 秒跑通）](examples/README.md) | Reproducing Kappa, Rogan-Gladen CIs, Heatmaps, Guardrails & Cascades |
 >
 > *All four PDF and EPUB binaries are also organized in [`dist/`](dist/README.md) and published under [**GitHub Releases**](https://github.com/zhangyuting/ai-agent-evals-handbook/releases).*
 
@@ -152,25 +154,36 @@ All numbers below are generated offline in under 2 seconds by [`examples/run_all
 
 ---
 
-## 7. Frequently Asked Questions (AI Agent Evals FAQ)
+## 7. Ten Production Case Playbooks & Architect FAQ (3-Minute Fast Track)
 
-### How do you evaluate an AI agent before you have production traffic?
-Avoid generic single-prompt synthetic tests that suffer from mode collapse. Define 3–4 orthogonal business dimensions (e.g., feature, user tier, scenario), sample structured tuples first, expand each tuple into realistic queries (raising distinct bigram diversity from `2.86%` to `26.30%`), inspect 80–100 full execution traces via symptom-first open coding, and consolidate recurring failures into a binary axial matrix ([Chapter 3](docs/en/ch03-error-analysis.md), [`01_tuple_trace_coding.py`](examples/01_tuple_trace_coding.py)).
+Don't have a full weekend to study all 12 chapters first? Jump directly into **10 self-contained production Battle Cards** ([**Interactive Web Filter View**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [**GitHub Markdown Library**](case-studies/en/README.md))—each pairing a silent failure trace, 3 fatal anti-patterns, a runnable Python 3.12 deterministic assertion, a copy-paste launch scorecard, and a Staff-Architect interview clincher:
 
-### Why is raw percent agreement misleading for LLM evaluation, and what Cohen's $\kappa$ should teams target?
-When an agent already passes 90% of requests, two annotators can agree 87.5% of the time purely by chance while still scoring a weak Cohen's $\kappa = 0.4213$ on actual edge cases. Decompose compound rubrics ("accurate and appropriate") into orthogonal Pass/Fail criteria until inter-annotator agreement reaches $\kappa \ge 0.70$ on subjective tasks—in OpsPilot, splitting lifts $\kappa$ to `0.8526` and `0.8103` ([Chapter 4](docs/en/ch04-collaborative-evaluation.md), [`02_iaa_kappa_calibration.py`](examples/02_iaa_kappa_calibration.py)).
+| # | Production Scenario & Classic Architect Prompt | Core Evaluation Blueprint & Launch Gate | 3-Min Playbook |
+| :-: | :--- | :--- | :--- |
+| **01** | **Text-to-SQL & Data Analyst Agents** — *Every query runs cleanly in 40 ms; how do you catch silent 2.3x join-fanout or missing-filter bugs?* | Read-only AST gate + seeded fixture DB result-set invariants + ambiguity clarification binary judge | [English](case-studies/en/01-text-to-sql-and-data-agent.md) · [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) |
+| **02** | **Customer Refund & Write-Action Agents** — *How do you block social-engineered payouts without turning the agent into a rigid refusal bot?* | Host deterministic eligibility caps + split binary rubrics ($\kappa > 0.80$) + Rogan-Gladen 95% CI gate | [English](case-studies/en/02-refund-and-action-agent.md) · [中文](case-studies/zh/02-refund-and-action-agent.md) |
+| **03** | **Enterprise RAG Knowledge Assistants** — *Retrieval and prompt teams blame each other for hallucinations; how do you settle attribution in 1 day?* | 4-quadrant decoupled matrix + graded `NDCG@5` chunk grid search + Context Swapping grounding test | [English](case-studies/en/03-enterprise-rag-attribution.md) · [中文](case-studies/zh/03-enterprise-rag-attribution.md) |
+| **04** | **Multi-Step MCP & 40+ Tool Workflows** — *Trajectory pass rate stalls at 60%; how do you localize the exact bottleneck without guessing?* | `40 → 6` host tool allowlist + 4-stage call audit + **6×6 2D State-Transition Failure Heatmap** | [English](case-studies/en/04-mcp-multistep-tool-agent.md) · [中文](case-studies/zh/04-mcp-multistep-tool-agent.md) |
+| **05** | **Coding & Multi-File Refactoring Agents** — *Unit tests pass because the agent weakened assertions or duplicated code; how do you prevent reward hacking?* | Hash-locked held-out tests (`F2P`/`P2P`) + AST/Semgrep static gates + scoped idiom binary judge | [English](case-studies/en/05-coding-and-refactoring-agent.md) · [中文](case-studies/zh/05-coding-and-refactoring-agent.md) |
+| **06** | **Deep Research & Legal/Clinical Long Docs** — *Each 3,000-word synthesis takes 30 minutes for an expert to verify; how do you audit citations at scale?* | Span resolver + atomic claim NLI entailment + multi-depth key-clause recall + 30s dual-pane expert UI | [English](case-studies/en/06-deep-research-long-doc-agent.md) · [中文](case-studies/zh/06-deep-research-long-doc-agent.md) |
+| **07** | **Multi-Turn Copilots & Long-Term Memory** — *Nails 2-turn demos, then drops hard constraints by turn 8 or poisons cross-session memory?* | Single-turn compression diagnostic + turn-bucket decay curves + 4D memory & perturbation suite | [English](case-studies/en/07-multiturn-and-memory-agent.md) · [中文](case-studies/zh/07-multiturn-and-memory-agent.md) |
+| **08** | **Browser & GUI Computer-Use Agents** — *DOM shifts break selectors, modals loop endlessly, and hidden text hijacks irreversible clicks?* | Replayable DOM sandbox + world-state milestone postconditions + `< 1ms` irreversible-click gate | [English](case-studies/en/08-browser-and-gui-automation-agent.md) · [中文](case-studies/zh/08-browser-and-gui-automation-agent.md) |
+| **09** | **Multi-Agent Orchestrators (Planner–Worker)** — *4 agents burn 5x tokens while accuracy stagnates; how do you prove ROI and stop error amplification?* | Single-agent baseline gate + Pydantic handoff contracts + oracle ablation & Verifier net-flip audit | [English](case-studies/en/09-multi-agent-orchestration.md) · [中文](case-studies/zh/09-multi-agent-orchestration.md) |
+| **10** | **Slashing Agent Inference Spend by 60%+** — *Daily bill is \$5,000; why does verbalized confidence fail and how do you prove zero quality regression?* | Static prefix KV caching (`-78.55%` input) + offline `logprobs`-calibrated Model Cascade (`96.8%` parity) | [English](case-studies/en/10-cost-latency-model-cascade.md) · [中文](case-studies/zh/10-cost-latency-model-cascade.md) |
 
-### How do you calibrate an LLM-as-a-Judge with the Rogan-Gladen estimator?
-Use an inverted, zero-leakage split (`15%` Train for few-shot examples, `42.5%` Dev for iterative prompt tuning, `42.5%` held-out Test) to estimate prevalence-invariant True Positive Rate (TPR) and True Negative Rate (TNR) against human gold labels. Apply the Rogan-Gladen correction $\hat{\theta} = (\hat{p}_{\text{obs}} + \text{TNR} - 1) / (\text{TPR} + \text{TNR} - 1)$ with 20,000-resample Bootstrap 95% confidence intervals, and gate deployment on the lower confidence bound rather than raw pass rate ([Chapter 5](docs/en/ch05-automated-evaluators.md), [`03_judge_rogan_gladen_ci.py`](examples/03_judge_rogan_gladen_ci.py)).
+<details>
+<summary><strong>Core Methodology FAQ (Click to Expand 6 Foundational Architect Questions)</strong></summary>
 
-### How do you separate retrieval failures from generation hallucinations in RAG systems?
-Decouple retrieval from generation using a 4-quadrant attribution matrix. Tune chunk size and overlap offline against graded `NDCG@k` and `MRR@k` (in OpsPilot, `256` tokens with `50%` overlap wins at `NDCG@5 = 0.7651`), and run **Context Swapping** (injecting counterfactual facts into retrieved chunks) to verify whether the generator actually adheres to retrieved evidence (`35.0% → 0.0%` parametric leakage) ([Chapter 7](docs/en/ch07-evaluating-rag.md), [`05_multiturn_rag_diagnostics.py`](examples/05_multiturn_rag_diagnostics.py)).
+<br>
 
-### How do you debug multi-step tool-calling failures in MCP and agentic workflows?
-Restrict the model to a least-privilege host allowlist (scoping 40 MCP endpoints down to 6 authorized tools), audit every tool call across four isolated stages (tool selection, argument generation, execution, and output handling), and aggregate first-failure transitions into a **2D State-Transition Failure Heatmap**. Localizing the top two OpsPilot transition hotspots reduced total failures by `72.37%` (`76 → 21`) ([Chapter 8](docs/en/ch08-tool-use-and-agents.md), [`04_agent_tool_heatmap.py`](examples/04_agent_tool_heatmap.py)).
+- **How do you evaluate an AI agent before you have production traffic?** Define 3–4 orthogonal business dimensions, sample structured tuples first, expand each tuple into realistic queries (lifting distinct bigram diversity from `2.86%` to `26.30%`), and perform symptom-first open coding on 80–100 full traces ([Chapter 3](docs/en/ch03-error-analysis.md), [`01_tuple_trace_coding.py`](examples/01_tuple_trace_coding.py)).
+- **Why is raw percent agreement misleading, and what Cohen's $\kappa$ should teams target?** At a 90% base pass rate, two raters can agree 87.5% of the time while scoring only $\kappa = 0.4213$ on actual edge cases. Split compound rubrics into orthogonal binary Pass/Fail criteria until $\kappa \ge 0.70$ (`0.8526` and `0.8103` in OpsPilot; [Chapter 4](docs/en/ch04-collaborative-evaluation.md)).
+- **How do you calibrate an LLM-as-a-Judge with the Rogan-Gladen estimator?** Measure prevalence-invariant TPR and TNR on an inverted `15% / 42.5% / 42.5%` zero-leakage split, apply $\hat{\theta} = (\hat{p}_{\text{obs}} + \text{TNR} - 1) / (\text{TPR} + \text{TNR} - 1)$ with 20,000-resample Bootstrap 95% CIs, and gate release on the lower bound ([Chapter 5](docs/en/ch05-automated-evaluators.md)).
+- **How do you separate retrieval misses from generator hallucinations in RAG?** Combine a 4-quadrant attribution matrix with offline graded `NDCG@k` chunk grid search and **Context Swapping** counterfactual tests (`35.0% → 0.0%` parametric leakage; [Chapter 7](docs/en/ch07-evaluating-rag.md)).
+- **How do you debug multi-step MCP tool-calling failures?** Enforce a `40 → 6` least-privilege tool allowlist, audit 4 isolated stages per call, and aggregate first failures into a **2D State-Transition Failure Heatmap** (`76 → 21` failures; [Chapter 8](docs/en/ch08-tool-use-and-agents.md)).
+- **How do you cut inference spend without hurting accuracy?** Pin static prompt prefixes for KV caching (`-78.55%` input cost) and calibrate an offline `logprobs` Model Cascade (`-61.0%` daily spend at `96.8%` oracle agreement; [Chapter 12](docs/en/ch12-improving-agents.md)).
 
-### How can you cut AI agent inference cost without degrading production accuracy?
-Follow a disciplined three-tier improvement ladder—prompt specification first, workflow and context purification second, fine-tuning last. Pin static system instructions ahead of dynamic context to unlock KV prefix caching (`-78.55%` input cost), then deploy an offline **`logprobs`-calibrated Model Cascade** that handles high-confidence queries on a small proxy model and escalates uncertain cases to a frontier model (`-61.0%` daily spend and `-56.11%` latency at `96.8%` oracle agreement) ([Chapter 12](docs/en/ch12-improving-agents.md), [`06_prod_guardrails_cascade.py`](examples/06_prod_guardrails_cascade.py)).
+</details>
 
 ---
 
@@ -178,26 +191,30 @@ Follow a disciplined three-tier improvement ladder—prompt specification first,
 
 ```text
 ai-agent-evals-handbook/
-├── README.md                    # English landing page (you are here)
-├── README.zh-CN.md              # 简体中文仓库首页
-├── llms.txt                     # Machine-readable GEO/AEO index for AI search & agents
-├── Makefile                     # One-command workflows: labs, test, serve, pages, build
+├── README.md                    # English landing page (dual-track: 10 Case Playbooks + 12-Ch Monograph)
+├── README.zh-CN.md              # 简体中文仓库首页（快慢双通道分流）
+├── llms.txt                     # Machine-readable GEO/AEO index for AI search & coding agents
+├── Makefile                     # One-command workflows: labs, test, cases, serve, pages, build
+├── case-studies/                # FAST TRACK: 10 bilingual 3-min production Battle Cards & interview playbooks
+│   ├── en/                      #   01..10 English case playbooks + scenario matrix (case-studies/en/README.md)
+│   └── zh/                      #   01..10 中文实战案例作战卡 + 面试题导览 (case-studies/zh/README.md)
 ├── dist/                        # Compiled publication binaries (see dist/README.md)
-│   ├── en/                      #   English Print PDF (138 pp) & EPUB 3.0
-│   └── zh/                      #   Chinese Print PDF (122 pp) & EPUB 3.0
-├── site/                        # Self-contained interactive HTML readers (see site/README.md)
-│   ├── index.html               #   Bilingual Edition Hub & simulator launcher (JSON-LD + hreflang)
-│   ├── en/index.html            #   English Online Monograph + 3 live simulators
-│   └── zh/index.html            #   Chinese Online Monograph + 3 live simulators
-├── docs/                        # Clean Markdown manuscripts & 36 vector diagrams (see docs/README.md)
+│   ├── en/                      #   English Print PDF (138 pp) & EPUBCheck-verified EPUB 3.0
+│   └── zh/                      #   Chinese Print PDF (122 pp) & EPUBCheck-verified EPUB 3.0
+├── site/                        # Self-contained interactive HTML workbench (see site/README.md)
+│   ├── index.html               #   Bilingual Edition Hub (Monograph + Fast-Track Case Playbooks)
+│   ├── cases/{en,zh}/index.html #   Interactive filterable Case Playbooks Explorer (tag pills + live search)
+│   ├── en/index.html            #   English 12-Chapter Online Monograph + 3 live simulators
+│   └── zh/index.html            #   Chinese 12-Chapter Online Monograph + 3 live simulators
+├── docs/                        # Clean Markdown book manuscripts & 36 vector diagrams (see docs/README.md)
 │   ├── en/                      #   preface.md, ch01..ch12 + 18 English SVGs
 │   └── zh/                      #   preface.md, ch01..ch12 + 18 Chinese SVGs
 ├── examples/                    # OpsPilot domain contract & 6 deterministic labs (see examples/README.md)
-├── tests/                       # 14 pytest invariants (math, schemas, guardrails, repo hygiene)
+├── tests/                       # Pytest suite (math, schemas, EPUBCheck, guardrails, repo hygiene)
 ├── results/                     # Canonical empirical JSON & Markdown truth tables
-├── scripts/                     # Bilingual PDF/EPUB/Web compiler, SVG, SEO/Pages staging scripts
+├── scripts/                     # Bilingual PDF/EPUB/Web/Cases compilers, SVG, SEO/Pages staging scripts
 ├── assets/                      # GitHub Social Preview (1280x640) & Editions Showcase banner
-└── .github/workflows/           # Automated CI, GitHub Pages (sitemap/robots/llms.txt), and Releases
+└── .github/workflows/           # Automated CI (with EPUBCheck), GitHub Pages, and Releases
 ```
 
 ---

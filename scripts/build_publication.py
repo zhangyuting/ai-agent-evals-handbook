@@ -89,6 +89,8 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "mobile_close_lbl": "✕ 关闭",
         "hide_toc": "收起目录",
         "hub_link_lbl": "双语首页",
+        "cases_link_href": "../cases/zh/index.html",
+        "cases_link_lbl": "实战案例库",
         "switch_lang_href": "../en/index.html",
         "switch_lang_lbl": "English",
         "dl_pdf_top": "下载 PDF",
@@ -100,6 +102,7 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "hero_btn_pdf": "阅读印刷级 PDF 版",
         "hero_btn_epub": "下载 EPUB 3.0 电子书",
         "hero_btn_lab": "跳转在线交互实验台",
+        "hero_btn_cases": "10 大实战案例速查",
         "hero_meta_fmt": "作者：Yuting · 2026 年 12 月 · v1.0 · 四部分十二章（约 {count:,} 汉字） · 理论致敬《<em>Evals for AI Engineers</em>》",
         "footer_line1": "《AI Agent 评估工程：从误差分析、统计校准到生产级持续改进》 · Yuting · v1.0（2026 年 12 月）",
         "footer_line2": "理论致敬：Shreya Shankar &amp; Hamel Husain《<em>Evals for AI Engineers</em>》 · 配套实验基于 OpsPilot 确定性评测套件（seed=42）。",
@@ -159,6 +162,8 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "mobile_close_lbl": "✕ Close",
         "hide_toc": "Hide Contents",
         "hub_link_lbl": "Editions",
+        "cases_link_href": "../cases/en/index.html",
+        "cases_link_lbl": "Case Playbooks",
         "switch_lang_href": "../zh/index.html",
         "switch_lang_lbl": "简体中文",
         "dl_pdf_top": "PDF",
@@ -170,6 +175,7 @@ LANG_CONFIG: dict[str, dict[str, Any]] = {
         "hero_btn_pdf": "Download Print PDF",
         "hero_btn_epub": "Download EPUB 3.0",
         "hero_btn_lab": "Jump to Interactive Simulators",
+        "hero_btn_cases": "10 Field Case Playbooks",
         "hero_meta_fmt": "By Yuting · December 2026 · v1.0 · Four Parts, Twelve Chapters (~{count:,} Words) · Inspired by <em>Evals for AI Engineers</em>",
         "footer_line1": "<em>AI Agent Evaluation Engineering: From Error Analysis and Statistical Calibration to Production Improvement</em> · Yuting · v1.0 (December 2026)",
         "footer_line2": "Conceptual lineage: Shreya Shankar &amp; Hamel Husain, <em>Evals for AI Engineers</em> · Empirical benchmarks powered by the deterministic OpsPilot suite (seed=42).",
@@ -1317,6 +1323,7 @@ def assemble_web_reader_html(
     </div>
     <div class="topbar-actions">
       <a class="btn-chrome" href="../index.html">{html.escape(cfg['hub_link_lbl'])}</a>
+      <a class="btn-chrome" href="{cfg['cases_link_href']}">{html.escape(cfg['cases_link_lbl'])}</a>
       <a class="btn-chrome" href="{cfg['switch_lang_href']}">{html.escape(cfg['switch_lang_lbl'])}</a>
       <button type="button" class="btn-chrome" id="desktop-toc-toggle" aria-expanded="true">{html.escape(cfg['hide_toc'])}</button>
       <a class="btn-chrome btn-chrome-primary" href="{pdf_href}" target="_blank" rel="noopener">{html.escape(cfg['dl_pdf_top'])}</a>
@@ -1351,6 +1358,7 @@ def assemble_web_reader_html(
           <div class="book-hero-actions">
             <a class="btn-chrome btn-chrome-primary" href="{pdf_href}" target="_blank" rel="noopener">{html.escape(cfg['hero_btn_pdf'])}</a>
             <a class="btn-chrome" href="{epub_href}" download>{html.escape(cfg['hero_btn_epub'])}</a>
+            <a class="btn-chrome" href="{cfg['cases_link_href']}">{html.escape(cfg['hero_btn_cases'])}</a>
             <a class="btn-chrome" href="#lab-widget-1">{html.escape(cfg['hero_btn_lab'])}</a>
             <a class="btn-chrome" href="{cfg['switch_lang_href']}">{html.escape(cfg['switch_lang_lbl'])}</a>
           </div>
@@ -1618,6 +1626,7 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
       </a>
     </div>
     <div class="topbar-actions">
+      <a class="btn-chrome" href="cases/index.html">10 Case Playbooks · 实战案例库</a>
       <a class="btn-chrome btn-chrome-primary" href="en/index.html">English Reader</a>
       <a class="btn-chrome btn-chrome-primary" href="zh/index.html">中文在线阅读</a>
       <button type="button" class="btn-chrome" id="hub-theme-btn" aria-label="Toggle color theme">
@@ -1629,7 +1638,7 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
   <main class="hub-wrap" id="hub-top">
     <header class="hub-hero">
       <div class="hub-emblem">{emblem}</div>
-      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; INTERACTIVE LABS</div>
+      <div class="book-hero-kicker">BILINGUAL ENGINEERING MONOGRAPH &amp; 10 PRODUCTION CASE PLAYBOOKS</div>
       <h1 class="book-hero-title">AI Agent Evaluation Engineering</h1>
       <p class="book-hero-subtitle">
         From Error Analysis and Statistical Calibration to Production Improvement<br>
@@ -1639,6 +1648,23 @@ def assemble_bilingual_hub_html(web_css: str) -> str:
         By <strong>Yuting</strong> · v1.0 · December 2026 / 2026 年 12 月 · Inspired by <em>Evals for AI Engineers</em> (Shreya Shankar &amp; Hamel Husain)
       </div>
     </header>
+
+    <section class="hub-section" style="border-block-start:3.5px solid #d97706;" aria-label="Fast Track Field Case Playbooks">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+        <div style="flex:1 1 26rem;">
+          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.12em;color:var(--warn);margin-bottom:0.3rem;">FAST TRACK · 3-MINUTE BATTLE CARDS &amp; ARCHITECT INTERVIEW SCENARIOS</div>
+          <h2 style="font-size:1.18rem;margin:0 0 0.35rem 0;">In a Hurry? Jump Straight Into 10 Production Case Playbooks · 急用查方案？直达十大高频实战案例库</h2>
+          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-secondary);margin:0;">
+            Filterable 3-minute blueprints with failure traces, anti-patterns, Python 3.12 assertions, and launch gates: <strong>Text-to-SQL · Refund Write-Actions · RAG Blame Attribution · 40-Tool MCP · Coding · Deep Research · Multi-Turn Memory · Browser GUI · Multi-Agent · 60% Cost Cascades</strong>.<br>
+            <span lang="zh-CN">不想从头啃整本书？直接按痛点筛选 10 张“3 分钟实战作战卡”，一键复制 Python 确定性断言、上线红线指标看板与架构师面试点睛回答。</span>
+          </p>
+        </div>
+        <div class="hub-actions">
+          <a class="btn-chrome btn-chrome-primary" href="cases/en/index.html">Explore 10 Playbooks (EN) →</a>
+          <a class="btn-chrome btn-chrome-primary" href="cases/zh/index.html">进入中文实战案例库 →</a>
+        </div>
+      </div>
+    </section>
 
     <section class="hub-grid" aria-label="Language Editions">
       <article class="hub-card" lang="en">

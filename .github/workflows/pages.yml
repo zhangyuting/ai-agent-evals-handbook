@@ -5,9 +5,11 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "case-studies/**"
       - "dist/**"
       - "assets/social-preview.png"
       - "scripts/stage_github_pages.py"
+      - "scripts/build_case_studies.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

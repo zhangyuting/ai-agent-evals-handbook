@@ -321,6 +321,7 @@ def test_public_repo_hygiene_and_metadata() -> None:
     checked_paths = (
         list(EXAMPLES_DIR.glob("*.py"))
         + list((REPO_ROOT / "tests").glob("*.py"))
+        + list((REPO_ROOT / "case-studies").rglob("*.md"))
         + [
             REPO_ROOT / "results" / "lab_outputs.json",
             REPO_ROOT / "results" / "summary_metrics.md",
@@ -347,6 +348,12 @@ def test_github_publish_packaging_and_pages_staging(tmp_path: Path) -> None:
         REPO_ROOT / "llms.txt",
         REPO_ROOT / "assets" / "social-preview.png",
         REPO_ROOT / "assets" / "preview-editions.png",
+        REPO_ROOT / "case-studies" / "README.md",
+        REPO_ROOT / "case-studies" / "en" / "README.md",
+        REPO_ROOT / "case-studies" / "zh" / "README.md",
+        REPO_ROOT / "site" / "cases" / "index.html",
+        REPO_ROOT / "site" / "cases" / "en" / "index.html",
+        REPO_ROOT / "site" / "cases" / "zh" / "index.html",
         REPO_ROOT / "dist" / "README.md",
         REPO_ROOT / "site" / "README.md",
         REPO_ROOT / "docs" / "README.md",
@@ -360,6 +367,7 @@ def test_github_publish_packaging_and_pages_staging(tmp_path: Path) -> None:
         REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "book-feedback.yml",
         REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "lab-bug.yml",
         REPO_ROOT / "scripts" / "stage_github_pages.py",
+        REPO_ROOT / "scripts" / "build_case_studies.py",
         REPO_ROOT / "scripts" / "configure_github_urls.py",
     ]
     for path in required_files:
@@ -376,15 +384,67 @@ def test_github_publish_packaging_and_pages_staging(tmp_path: Path) -> None:
         base_url="https://example.github.io/ai-agent-evals-handbook",
         verify=True,
     )
-    assert stats["files"] >= 12
-    assert stats["verified_links"] >= 20
+    assert stats["files"] >= 15
+    assert stats["verified_links"] >= 40
     robots_txt = (staged / "robots.txt").read_text(encoding="utf-8")
     assert "OAI-SearchBot" in robots_txt and "PerplexityBot" in robots_txt and "Sitemap:" in robots_txt
     sitemap_xml = (staged / "sitemap.xml").read_text(encoding="utf-8")
     assert 'hreflang="zh-Hans"' in sitemap_xml and "llms.txt" in sitemap_xml
+    assert "/cases/en/" in sitemap_xml and "/cases/zh/" in sitemap_xml
     hub_html = (staged / "index.html").read_text(encoding="utf-8")
     assert 'rel="canonical"' in hub_html and '"FAQPage"' in hub_html
+    assert (staged / "cases" / "en" / "index.html").is_file()
+    assert (staged / "cases" / "zh" / "index.html").is_file()
     assert (staged / "llms.txt").is_file()
+
+
+def test_bilingual_case_playbooks_integrity() -> None:
+    import ast
+    import re
+
+    cases_root = REPO_ROOT / "case-studies"
+    en_files = sorted(p for p in (cases_root / "en").glob("[0-9][0-9]-*.md"))
+    zh_files = sorted(p for p in (cases_root / "zh").glob("[0-9][0-9]-*.md"))
+    assert len(en_files) == 10
+    assert len(zh_files) == 10
+    assert [p.name for p in en_files] == [p.name for p in zh_files]
+
+    link_re = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)\s]*)?\)")
+    py_fence_re = re.compile(r"```python\s*\n(.*?)```", re.S)
+
+    for lang, files in (("en", en_files), ("zh", zh_files)):
+        for md_file in files:
+            txt = md_file.read_text(encoding="utf-8")
+            if lang == "en":
+                assert not re.search(r"[\u4e00-\u9fff]", txt), f"CJK character leaked in {md_file}"
+            else:
+                assert len(re.findall(r"[\u4e00-\u9fff]", txt)) >= 1800, f"Too short Chinese playbook: {md_file}"
+
+            # Every case playbook must contain at least one syntactically valid Python 3.12 assertion snippet
+            py_blocks = py_fence_re.findall(txt)
+            assert len(py_blocks) >= 1, f"Missing Python 3.12 evaluator snippet in {md_file}"
+            for block in py_blocks:
+                ast.parse(block)
+
+            # Verify every relative Markdown link resolves cleanly on disk
+            for target in link_re.findall(txt):
+                if target.startswith(("http://", "https://", "mailto:")):
+                    continue
+                resolved = (md_file.parent / target).resolve()
+                assert resolved.exists(), f"Broken relative link '{target}' in {md_file} -> {resolved}"
+
+    # Also verify relative links in case-studies README files
+    for idx_md in (
+        cases_root / "README.md",
+        cases_root / "en" / "README.md",
+        cases_root / "zh" / "README.md",
+    ):
+        txt = idx_md.read_text(encoding="utf-8")
+        for target in link_re.findall(txt):
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
+            resolved = (idx_md.parent / target).resolve()
+            assert resolved.exists(), f"Broken relative link '{target}' in {idx_md} -> {resolved}"
 
 
 def test_bilingual_epub3_compliance_and_epubcheck() -> None:
@@ -405,7 +465,3 @@ def test_bilingual_epub3_compliance_and_epubcheck() -> None:
             assert "META-INF/com.apple.ibooks.display-options.xml" in names
             container_text = zf.read("META-INF/container.xml").decode("utf-8")
             assert 'media-type="application/oebps-package+xml"' in container_text
-
-
-
-

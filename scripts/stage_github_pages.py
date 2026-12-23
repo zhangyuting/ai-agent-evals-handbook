@@ -32,11 +32,17 @@ LLMS_TXT = REPO_ROOT / "llms.txt"
 HREF_RE = re.compile(r"""(?:href|src)=["']([^"'#?]+)(?:[?#][^"']*)?["']""")
 
 
-def _inject_absolute_seo_tags(html_text: str, page_rel: str, base_url: str) -> str:
+def _inject_absolute_seo_tags(
+    html_text: str,
+    page_rel: str,
+    base_url: str,
+    alt_prefix: str = "",
+) -> str:
     """Upgrade relative canonical, hreflang, and og:image tags to absolute URLs for search & social crawlers."""
     base = base_url.rstrip("/")
     page_url = f"{base}/" if page_rel == "" else f"{base}/{page_rel.strip('/')}/"
     og_img_url = f"{base}/assets/social-preview.png"
+    pfx = f"{base}/{alt_prefix.strip('/')}" if alt_prefix else base
 
     canonical_tag = f'  <link rel="canonical" href="{page_url}">\n  <meta property="og:url" content="{page_url}">\n'
     html_text = html_text.replace(
@@ -51,17 +57,17 @@ def _inject_absolute_seo_tags(html_text: str, page_rel: str, base_url: str) -> s
     )
     html_text = re.sub(
         r'<link rel="alternate" hreflang="en" href="[^"]+">',
-        f'<link rel="alternate" hreflang="en" href="{base}/en/">',
+        f'<link rel="alternate" hreflang="en" href="{pfx}/en/">',
         html_text,
     )
     html_text = re.sub(
         r'<link rel="alternate" hreflang="zh-Hans" href="[^"]+">',
-        f'<link rel="alternate" hreflang="zh-Hans" href="{base}/zh/">',
+        f'<link rel="alternate" hreflang="zh-Hans" href="{pfx}/zh/">',
         html_text,
     )
     html_text = re.sub(
         r'<link rel="alternate" hreflang="x-default" href="[^"]+">',
-        f'<link rel="alternate" hreflang="x-default" href="{base}/">',
+        f'<link rel="alternate" hreflang="x-default" href="{pfx}/">',
         html_text,
     )
     return html_text
@@ -102,25 +108,42 @@ def _build_robots_txt(base_url: str | None) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _build_sitemap_xml(base_url: str) -> str:
+def _build_sitemap_xml(base_url: str, has_cases: bool = True) -> str:
     base = base_url.rstrip("/")
     today = date.today().isoformat()
-    alt_links = (
+    book_alt = (
         f'    <xhtml:link rel="alternate" hreflang="en" href="{base}/en/"/>\n'
         f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{base}/zh/"/>\n'
         f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base}/"/>'
     )
-    urls = [
-        (f"{base}/", "1.0", True),
-        (f"{base}/en/", "0.95", True),
-        (f"{base}/zh/", "0.95", True),
-        (f"{base}/llms.txt", "0.85", False),
-        (f"{base}/dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf", "0.80", False),
-        (f"{base}/dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf", "0.80", False),
+    cases_alt = (
+        f'    <xhtml:link rel="alternate" hreflang="en" href="{base}/cases/en/"/>\n'
+        f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{base}/cases/zh/"/>\n'
+        f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base}/cases/"/>'
+    )
+    urls: list[tuple[str, str, str]] = [
+        (f"{base}/", "1.0", book_alt),
+        (f"{base}/en/", "0.95", book_alt),
+        (f"{base}/zh/", "0.95", book_alt),
     ]
+    if has_cases:
+        urls.extend(
+            [
+                (f"{base}/cases/", "0.95", cases_alt),
+                (f"{base}/cases/en/", "0.95", cases_alt),
+                (f"{base}/cases/zh/", "0.95", cases_alt),
+            ]
+        )
+    urls.extend(
+        [
+            (f"{base}/llms.txt", "0.85", ""),
+            (f"{base}/dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf", "0.80", ""),
+            (f"{base}/dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf", "0.80", ""),
+        ]
+    )
     entries = []
-    for loc, prio, with_alt in urls:
-        alt_block = f"\n{alt_links}" if with_alt else ""
+    for loc, prio, alt_str in urls:
+        alt_block = f"\n{alt_str}" if alt_str else ""
         entries.append(
             f"  <url>\n"
             f"    <loc>{loc}</loc>\n"
@@ -164,18 +187,53 @@ def stage_pages(out_dir: Path, base_url: str | None = None, verify: bool = True)
         shutil.copy2(social_img, out_dir / "assets" / "social-preview.png")
 
     # 3. Copy & rewrite HTML entrypoints so download paths work at web root
+    staged_html_files: list[Path] = []
+
     hub_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     hub_html = hub_html.replace('href="../dist/', 'href="dist/')
     if base_url:
         hub_html = _inject_absolute_seo_tags(hub_html, "", base_url)
-    (out_dir / "index.html").write_text(hub_html, encoding="utf-8")
+    dst_hub = out_dir / "index.html"
+    dst_hub.write_text(hub_html, encoding="utf-8")
+    staged_html_files.append(dst_hub)
 
     for lang in ("en", "zh"):
         reader_html = (SITE_DIR / lang / "index.html").read_text(encoding="utf-8")
         reader_html = reader_html.replace('href="../../dist/', 'href="../dist/')
         if base_url:
             reader_html = _inject_absolute_seo_tags(reader_html, lang, base_url)
-        (out_dir / lang / "index.html").write_text(reader_html, encoding="utf-8")
+        dst_reader = out_dir / lang / "index.html"
+        dst_reader.write_text(reader_html, encoding="utf-8")
+        staged_html_files.append(dst_reader)
+
+    # 3b. Stage interactive Field Case Playbooks (`site/cases/`) if compiled
+    has_cases = (SITE_DIR / "cases" / "index.html").is_file()
+    if has_cases:
+        (out_dir / "cases").mkdir(parents=True, exist_ok=True)
+        cases_hub = (SITE_DIR / "cases" / "index.html").read_text(encoding="utf-8")
+        cases_hub = cases_hub.replace('href="../../dist/', 'href="../dist/')
+        if base_url:
+            cases_hub = _inject_absolute_seo_tags(cases_hub, "cases", base_url, alt_prefix="cases")
+        dst_chub = out_dir / "cases" / "index.html"
+        dst_chub.write_text(cases_hub, encoding="utf-8")
+        staged_html_files.append(dst_chub)
+
+        for lang in ("en", "zh"):
+            src_clang = SITE_DIR / "cases" / lang / "index.html"
+            if src_clang.is_file():
+                (out_dir / "cases" / lang).mkdir(parents=True, exist_ok=True)
+                clang_html = src_clang.read_text(encoding="utf-8")
+                clang_html = clang_html.replace('href="../../../dist/', 'href="../../dist/')
+                if base_url:
+                    clang_html = _inject_absolute_seo_tags(
+                        clang_html,
+                        f"cases/{lang}",
+                        base_url,
+                        alt_prefix="cases",
+                    )
+                dst_clang = out_dir / "cases" / lang / "index.html"
+                dst_clang.write_text(clang_html, encoding="utf-8")
+                staged_html_files.append(dst_clang)
 
     # 4. Copy llms.txt (rewriting relative links to live Pages URLs if base_url provided)
     if LLMS_TXT.is_file():
@@ -184,29 +242,28 @@ def stage_pages(out_dir: Path, base_url: str | None = None, verify: bool = True)
             base = base_url.rstrip("/")
             llms_content = llms_content.replace("(site/en/index.html)", f"({base}/en/)")
             llms_content = llms_content.replace("(site/zh/index.html)", f"({base}/zh/)")
+            llms_content = llms_content.replace("(site/cases/en/index.html)", f"({base}/cases/en/)")
+            llms_content = llms_content.replace("(site/cases/zh/index.html)", f"({base}/cases/zh/)")
+            llms_content = llms_content.replace("(site/cases/index.html)", f"({base}/cases/)")
             llms_content = llms_content.replace("(dist/", f"({base}/dist/")
         (out_dir / "llms.txt").write_text(llms_content, encoding="utf-8")
 
     # 5. Generate robots.txt, sitemap.xml, and .nojekyll
     effective_base = (base_url or "https://example.github.io/ai-agent-evals-handbook").rstrip("/")
     (out_dir / "robots.txt").write_text(_build_robots_txt(base_url), encoding="utf-8")
-    sitemap_xml = _build_sitemap_xml(effective_base)
+    sitemap_xml = _build_sitemap_xml(effective_base, has_cases=has_cases)
     (out_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     checked_links = 0
     if verify:
         ET.fromstring(sitemap_xml.encode("utf-8"))
-        for html_file in (
-            out_dir / "index.html",
-            out_dir / "en" / "index.html",
-            out_dir / "zh" / "index.html",
-        ):
+        for html_file in staged_html_files:
             text = html_file.read_text(encoding="utf-8")
             if "../dist/" in text and html_file.parent == out_dir:
                 raise AssertionError(f"Unrewritten '../dist/' link remained in {html_file}")
-            if "../../dist/" in text:
-                raise AssertionError(f"Unrewritten '../../dist/' link remained in {html_file}")
+            if "../../../dist/" in text:
+                raise AssertionError(f"Unrewritten '../../../dist/' link remained in {html_file}")
 
             for m in HREF_RE.finditer(text):
                 target = m.group(1).strip()

@@ -13,9 +13,10 @@
 [![英文 PDF](https://img.shields.io/badge/PDF_English-138_Pages-008B8B?style=flat-square)](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf)
 [![EPUB 3.0](https://img.shields.io/badge/%E7%94%B5%E5%AD%90%E4%B9%A6-EPUB_3.0_(%E4%B8%AD%E8%8B%B1%E5%8F%8C%E7%89%88)-16325C?style=flat-square)](dist/README.md)
 [![在线交互阅读](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BA%A4%E4%BA%92%E9%98%85%E8%AF%BB-Interactive_Web-008B8B?style=flat-square)](https://zhangyuting.github.io/ai-agent-evals-handbook/)
+[![十大实战案例](https://img.shields.io/badge/%E5%AE%9E%E6%88%98%E5%BF%AB%E8%BD%A6%E9%81%93-10_%E5%A4%A7%E9%AB%98%E9%A2%91%E6%A1%88%E4%BE%8B%E5%BA%93-D97706?style=flat-square)](case-studies/zh/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-57606A?style=flat-square)](LICENSE)
 
-*面向 AI Agent 架构师与一线开发者的中英双语开源技术专著、在线交互实验台与离线可复现 Python 评估套件 —— **Yuting**（`v1.0`，2026 年 12 月）。*
+*面向 AI Agent 架构师与一线开发者的中英双语开源技术专著、十大高频实战案例库、在线交互实验台与离线可复现 Python 评估套件 —— **Yuting**（`v1.0`，2026 年 12 月）。*
 
 </div>
 
@@ -23,15 +24,16 @@
   <img src="assets/preview-editions.png" alt="中英双语印刷级 PDF、在线交互模拟器与教科书级公式排版预览" width="100%">
 </p>
 
-> **10 秒开始阅读 —— 按你的习惯选择版本与格式**
+> **10 秒对号入座 —— 快慢双通道分流（急用查方案 vs. 系统学体系）**
 >
-> | 阅读形态 | 简体中文版（`v1.0`） | English Edition (`v1.0`) | 适用场景 |
+> | 通道与形态 | 简体中文版（`v1.0`） | English Edition (`v1.0`) | 适用场景 |
 > | :--- | :--- | :--- | :--- |
-> | **印刷级图书（PDF）** | [GitHub 在线预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载 PDF**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *（122 页 · 3.6 MB）* | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.4 MB)* | iPad / GoodNotes 批注精读、离线收藏、A4 打印 |
-> | **电子书（EPUB 3.0）** | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *（1.5 MB · EPUBCheck 校验通过）* | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(1.5 MB · EPUBCheck verified)* | Apple Books、Kindle、Calibre、微信读书 |
-> | **交互式网页（HTML）** | [**在线交互阅读（中文版）**](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/) · [阅读指南](site/README.md) | [**Read Live Online (EN)**](https://zhangyuting.github.io/ai-agent-evals-handbook/en/) · [Setup Guide](site/README.md) | 第 5/8/12 章实时交互模拟器、暗色模式、折叠目录 |
-> | **GitHub 直接阅读** | [在线浏览中文全书 12 章（Markdown）](docs/zh/README.md) | [Browse All 12 Chapters (Markdown)](docs/en/README.md) | 免下载即开即读，原生渲染数学公式与矢量插图 |
-> | **配套 Python 实验** | [OpsPilot 六组离线实验（免密钥 2 秒复现）](examples/README.md) | [OpsPilot 6-Lab Suite (`< 2s`, zero API keys)](examples/README.md) | 亲手验证 Kappa、Rogan-Gladen 门禁、热力图与级联降本 |
+> | **⚡ 快车道：10 大实战案例库** | [**在线交互筛选版（推荐）**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [GitHub 直读](case-studies/zh/README.md) | [**Interactive Case Explorer**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/en/) · [Markdown](case-studies/en/README.md) | **急用救火 / 架构师面试**：3 分钟抄走生产评估方案、Python 断言与红线看板 |
+> | **📖 印刷级专著（PDF）** | [GitHub 在线预览](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf) · [**直接下载 PDF**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.pdf?raw=1) *（122 页 · 3.6 MB）* | [Preview on GitHub](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf) · [**Direct Download**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.pdf?raw=1) *(138 pp · 1.4 MB)* | iPad / GoodNotes 批注精读、离线收藏、A4 打印 |
+> | **📱 电子书（EPUB 3.0）** | [**直接下载 EPUB**](dist/zh/AI_Agent_Evaluation_Architect_Handbook_zh.epub?raw=1) *（1.5 MB · EPUBCheck 校验通过）* | [**Direct Download EPUB**](dist/en/AI_Agent_Evaluation_Architect_Handbook_en.epub?raw=1) *(1.5 MB · EPUBCheck verified)* | Apple Books、Kindle、Calibre、微信读书 |
+> | **🌐 交互式专著（HTML）** | [**在线交互专著（中文版）**](https://zhangyuting.github.io/ai-agent-evals-handbook/zh/) · [阅读指南](site/README.md) | [**Read Live Online (EN)**](https://zhangyuting.github.io/ai-agent-evals-handbook/en/) · [Setup Guide](site/README.md) | 12 章完整正文 + 第 5/8/12 章实时交互模拟器、暗色模式 |
+> | **📄 GitHub 章节直读** | [在线浏览中文全书 12 章（Markdown）](docs/zh/README.md) | [Browse All 12 Chapters (Markdown)](docs/en/README.md) | 免下载即开即读，原生渲染数学公式与矢量插图 |
+> | **🧪 配套 Python 实验** | [OpsPilot 六组离线实验（免密钥 2 秒复现）](examples/README.md) | [OpsPilot 6-Lab Suite (`< 2s`, zero API keys)](examples/README.md) | 亲手验证 Kappa、Rogan-Gladen 门禁、热力图与级联降本 |
 >
 > *全部 4 份中英文 PDF 与 EPUB 电子书亦集中收录于 [`dist/`](dist/README.md) 目录，并同步发布在仓库 [**Releases 发行页**](https://github.com/zhangyuting/ai-agent-evals-handbook/releases)。*
 
@@ -152,25 +154,36 @@ make pages       # 生成并校验 GitHub Pages 静态部署包 _pages/
 
 ---
 
-## 七、常见问题解答（AI Agent 评估工程 FAQ）
+## 七、十大高频实战案例库与架构师必答题（3 分钟快车道）
 
-### 还没有真实线上流量时，如何给 AI Agent 做冷启动评估？
-不要直接让大模型一次生成几十条测试问句（极易出现句式坍塌）。应先定义 3～4 个正交业务维度（如功能模块、客户等级、异常场景），通过笛卡尔元组采样再逐条扩写为贴近真实口吻的请求（词法多样性由 `2.86%` 跃升至 `26.30%`），随后对 80～100 条完整执行轨迹做“只记外显症状”的开放式编码并收敛为二元故障矩阵（详见 [第 3 章](docs/zh/ch03-error-analysis.md) 与 [`01_tuple_trace_coding.py`](examples/01_tuple_trace_coding.py)）。
+来不及从第 1 章系统啃完全书？直接切入专门面向实战救火与架构师系统设计面试的 **10 张“3 分钟实战作战卡”**（[**在线交互筛选版**](https://zhangyuting.github.io/ai-agent-evals-handbook/cases/zh/) · [**GitHub Markdown 案例库**](case-studies/zh/README.md)）——每篇统一拆解：**真实静默翻车轨迹 → 三个外行评估死穴 → 分步评估架构（含 Python 3.12 确定性断言代码）→ 可直接复制的上线红线指标看板 → 架构师点睛追问**：
 
-### 为什么“原始一致率 87.5%”依然不可信，团队应该看什么指标？
-当系统整体合格率达到九成时，两名标注员即使在真正难判断的边界样本上分歧严重，表面一致率也会因高基础概率虚高至 `87.5%`，而剔除偶然一致后的 Cohen's $\kappa$ 仅 `0.4213`。将含糊的复合要求拆成互不纠缠的二元“通过/不通过”准则后，OpsPilot 的 $\kappa$ 立即提升至 `0.8526` 与 `0.8103`（详见 [第 4 章](docs/zh/ch04-collaborative-evaluation.md) 与 [`02_iaa_kappa_calibration.py`](examples/02_iaa_kappa_calibration.py)）。
+| # | 高频实战场景与面试/评审追问 | 核心破局评估架构与门禁 | 3 分钟作战卡 |
+| :-: | :--- | :--- | :--- |
+| **01** | **Text-to-SQL 与数据分析 Agent** —— *SQL 语法零报错却因多表扇出/漏过滤算错 GMV 口径，怎么防静默幻觉？* | 只读 AST 门禁 + 种子库结果集不变量断言 + 模糊问句澄清二元评委 | [中文](case-studies/zh/01-text-to-sql-and-data-agent.md) · [EN](case-studies/en/01-text-to-sql-and-data-agent.md) |
+| **02** | **客服售后与资金写操作 Agent** —— *怎么既防住用户话术套现乱退钱，又不变成死板拒赔机器？* | 硬资格上限下沉宿主代码 + 复合准则拆分为二元评委（$\kappa > 0.80$）+ Rogan-Gladen 门禁 | [中文](case-studies/zh/02-refund-and-action-agent.md) · [EN](case-studies/en/02-refund-and-action-agent.md) |
+| **03** | **企业知识库 RAG 问答系统** —— *回答半真半假，检索组与模型组互相甩锅，怎么一天内铁证定责？* | 四象限解耦归因 + 分块网格搜索（`NDCG@5`）+ 上下文替换反事实压测 | [中文](case-studies/zh/03-enterprise-rag-attribution.md) · [EN](case-studies/en/03-enterprise-rag-attribution.md) |
+| **04** | **多步 MCP 与 40+ 工具编排 Agent** —— *长链路成功率卡在 60%，不靠盲猜看日志怎么精准定位修哪一环？* | `40 → 6` 最小权限白名单 + 四阶段解耦审计 + **6×6 二维状态转移失败热力图** | [中文](case-studies/zh/04-mcp-multistep-tool-agent.md) · [EN](case-studies/en/04-mcp-multistep-tool-agent.md) |
+| **05** | **Coding 与多文件代码重构 Agent** —— *单测全绿却靠篡改断言或复制粘贴糊弄，怎么防奖励黑客与架构腐化？* | 哈希锁死隔离测试集（`F2P`/`P2P`）+ AST/Semgrep 静态门禁 + 架构习语二元评委 | [中文](case-studies/zh/05-coding-and-refactoring-agent.md) · [EN](case-studies/en/05-coding-and-refactoring-agent.md) |
+| **06** | **Deep Research 与法律/医疗长文档** —— *单次输出三千字引述十余处，专家审一篇半小时，怎么自动化查漏验真？* | 引用片段解析 + 原子事实拆解 NLI 蕴含核验 + 多深度必查条款召回 + 30 秒双栏审阅台 | [中文](case-studies/zh/06-deep-research-long-doc-agent.md) · [EN](case-studies/en/06-deep-research-long-doc-agent.md) |
+| **07** | **多轮对话与跨会话长期记忆助手** —— *前两轮惊艳，聊到第 8 轮忘掉前置约束或跨会话污染记忆怎么测？* | 单轮压缩对照诊断 + 轮次分桶衰减曲线 + 四维长期记忆与自然扰动压测 | [中文](case-studies/zh/07-multiturn-and-memory-agent.md) · [EN](case-studies/en/07-multiturn-and-memory-agent.md) |
+| **08** | **浏览器与 GUI 自动化操作 Agent** —— *前端改版点歪、弹窗死循环、网页隐藏注入与高危付款误触怎么评？* | 可重放 DOM 沙箱 + 世界状态里程碑后置断言 + `< 1ms` 不可逆动作人工确认门禁 | [中文](case-studies/zh/08-browser-and-gui-automation-agent.md) · [EN](case-studies/en/08-browser-and-gui-automation-agent.md) |
+| **09** | **多智能体协同（Planner-Worker-Verifier）** —— *拆成 4 个 Agent 后 Token 翻 5 倍效果却没涨，怎么评估协同收益？* | 强制单 Agent 等效基线 + 节点交接 Pydantic 契约 + 反事实消融与 Verifier 净纠错审计 | [中文](case-studies/zh/09-multi-agent-orchestration.md) · [EN](case-studies/en/09-multi-agent-orchestration.md) |
+| **10** | **高并发线上 Agent 推理降本 60%+ 实战** —— *日账单 \$5,000 要砍半，为何口头自信度路由必崩，怎么证明精度没掉？* | 静态前缀固定吃满 KV 缓存（输入费 `-78.55%`）+ 离线 `logprobs` 校准模型级联（`96.8%` 一致） | [中文](case-studies/zh/10-cost-latency-model-cascade.md) · [EN](case-studies/en/10-cost-latency-model-cascade.md) |
 
-### 如何用 Rogan-Gladen 公式校准 LLM-as-a-Judge 并制定上线门禁？
-采用反转零泄露切分（`15%` 训练集、`42.5%` 开发集、`42.5%` 独立测试集）在人工真值上测出不受合格率漂移影响的灵敏度（TPR）与特异度（TNR），再代入 Rogan-Gladen 公式 $\hat{\theta} = (\hat{p}_{\text{obs}} + \text{TNR} - 1) / (\text{TPR} + \text{TNR} - 1)$ 并结合 20,000 次 Bootstrap 重采样计算 95% 置信区间；用 **置信下界**（而非表观通过率）卡住上线红线（详见 [第 5 章](docs/zh/ch05-automated-evaluators.md) 与 [`03_judge_rogan_gladen_ci.py`](examples/03_judge_rogan_gladen_ci.py)）。
+<details>
+<summary><strong>核心方法论速答 FAQ（点击展开 6 道底层统计与评估原理高频问答题）</strong></summary>
 
-### 如何把 RAG 系统的“检索没召回”和“大模型瞎编”彻底拆开归因？
-建立四象限归因框架：检索端用 `Recall@k`、`MRR@k` 与多级 `NDCG@k` 做分块与重叠率网格搜索（OpsPilot 中 `256 token + 50% 重叠` 取得最高 `NDCG@5 = 0.7651`）；生成端用 **上下文替换测试**（人为修改检索片段中的关键数值）检验模型是否真正忠实于外部证据，将脱离文档的参数臆测从 `35.0%` 压至 `0.0%`（详见 [第 7 章](docs/zh/ch07-evaluating-rag.md) 与 [`05_multiturn_rag_diagnostics.py`](examples/05_multiturn_rag_diagnostics.py)）。
+<br>
 
-### 多步工具调用与 MCP Agent 经常半路出错，怎么快速定位根因？
-第一步在宿主侧收紧最小权限白名单（将 40 个 MCP 接口裁剪至 6 个授权工具）；第二步按“选工具、填参数、执行、处理返回值”四阶段解耦检查；第三步把每条失败轨迹的 **首个出错环节** 汇总进 **二维状态转移失败热力图**。在 OpsPilot 中，聚焦最热的两组转移缺陷直接将总失败数从 `76` 次压降至 `21` 次（降幅 `72.37%`）（详见 [第 8 章](docs/zh/ch08-tool-use-and-agents.md) 与 [`04_agent_tool_heatmap.py`](examples/04_agent_tool_heatmap.py)）。
+- **还没有真实线上流量时，如何给 AI Agent 做冷启动评估？** 先定义 3～4 个正交业务维度做笛卡尔元组采样再扩写自然问句（词法多样性由 `2.86%` 跃升至 `26.30%`），随后对 80～100 条完整执行轨迹做“只记外显症状”的开放编码（[第 3 章](docs/zh/ch03-error-analysis.md)）。
+- **为什么“原始一致率 87.5%”依然不可信？** 九成高合格率下随机一致率极高，表面 `87.5%` 一致背后的 Cohen's $\kappa$ 仅 `0.4213`；将复合准则拆为正交二元标准后 $\kappa$ 跃升至 `0.8526` 与 `0.8103`（[第 4 章](docs/zh/ch04-collaborative-evaluation.md)）。
+- **如何用 Rogan-Gladen 公式校准 LLM-as-a-Judge 上线门禁？** 用 `15% / 42.5% / 42.5%` 反转零泄露切分测准评委 TPR 与 TNR，代入 $\hat{\theta} = (\hat{p}_{\text{obs}} + \text{TNR} - 1) / (\text{TPR} + \text{TNR} - 1)$ 与 20,000 次 Bootstrap 计算 95% 置信下界卡住发版红线（[第 5 章](docs/zh/ch05-automated-evaluators.md)）。
+- **如何把 RAG 的“检索漏召回”和“生成瞎编”彻底拆开？** 用四象限解耦矩阵 + `NDCG@5` 分块网格搜索 + **上下文替换反事实压测**（脱离证据臆测从 `35.0%` 压至 `0.0%`；[第 7 章](docs/zh/ch07-evaluating-rag.md)）。
+- **多步 MCP 工具调用半路出错怎么快速定位？** 宿主侧 `40 → 6` 白名单收敛 + 四阶段解耦断言 + 首错归因汇总 **二维状态转移失败热力图**（失败数 `76 → 21`；[第 8 章](docs/zh/ch08-tool-use-and-agents.md)）。
+- **如何大幅降低推理账单且不伤精度？** 固定静态系统前缀吃满 KV 缓存（输入费 `-78.55%`）+ 基于离线验证集对数概率校准 **模型级联**（总成本 `-61.0%`、一致率 `96.8%`；[第 12 章](docs/zh/ch12-improving-agents.md)）。
 
-### 如何在不牺牲生产精度的前提下大幅降低 Agent 推理成本？
-恪守“先调提示词、再改工作流与上下文、最后微调模型”三阶次序；把静态系统提示词固定在最前方以吃满 KV 前缀缓存（输入成本立降 `78.55%`）；再基于离线验证集用输出对数概率（`logprobs`）校准 **模型级联（Model Cascade）**，高置信度请求由轻量模型直接放行、低置信度自动升级前沿模型，实现日推理账单降低 `61.0%`、延迟降低 `56.11%` 且端到端一致率保持 `96.8%`（详见 [第 12 章](docs/zh/ch12-improving-agents.md) 与 [`06_prod_guardrails_cascade.py`](examples/06_prod_guardrails_cascade.py)）。
+</details>
 
 ---
 
@@ -178,26 +191,30 @@ make pages       # 生成并校验 GitHub Pages 静态部署包 _pages/
 
 ```text
 ai-agent-evals-handbook/
-├── README.md                    # 英文主门面
-├── README.zh-CN.md              # 简体中文门面（当前页面）
+├── README.md                    # 英文主门面（双入口：10 大实战案例库 + 12 章系统专著）
+├── README.zh-CN.md              # 简体中文门面（当前页面，快慢双通道分流）
 ├── llms.txt                     # 面向 AI 搜索引擎与 Agent 的结构化知识索引（GEO/AEO）
-├── Makefile                     # 常用命令封装：labs / test / serve / pages / build
+├── Makefile                     # 常用命令封装：labs / test / cases / serve / pages / build
+├── case-studies/                # 【快车道】10 大高频场景 3 分钟实战作战卡与架构师面试题库
+│   ├── zh/                      #   01..10 中文实战案例与速查矩阵 (case-studies/zh/README.md)
+│   └── en/                      #   01..10 英文实战案例与速查矩阵 (case-studies/en/README.md)
 ├── dist/                        # 出版级电子书下载货架（详见 dist/README.md）
-│   ├── zh/                      #   中文印刷级 PDF（122 页）与 EPUB 3.0
-│   └── en/                      #   英文印刷级 PDF（138 页）与 EPUB 3.0
-├── site/                        # 自包含交互式网页阅读器（详见 site/README.md）
-│   ├── index.html               #   双语总门户与三组交互模拟器直达入口（含 JSON-LD + hreflang）
-│   ├── zh/index.html            #   中文在线阅读器（含 3 组实时交互实验台）
-│   └── en/index.html            #   英文在线阅读器（含 3 组实时交互实验台）
-├── docs/                        # 书稿源文档与 36 幅独立矢量图（详见 docs/README.md）
+│   ├── zh/                      #   中文印刷级 PDF（122 页）与 EPUBCheck 零错 EPUB 3.0
+│   └── en/                      #   英文印刷级 PDF（138 页）与 EPUBCheck 零错 EPUB 3.0
+├── site/                        # 自包含交互式网页工作台（详见 site/README.md）
+│   ├── index.html               #   双语总门户（专著入口 + 实战案例快车道 + 三组模拟器）
+│   ├── cases/{zh,en}/index.html #   交互式实战案例库（支持场景分类标签 + 关键词实时秒筛）
+│   ├── zh/index.html            #   中文 12 章在线专著（含 3 组实时交互实验台）
+│   └── en/index.html            #   英文 12 章在线专著（含 3 组实时交互实验台）
+├── docs/                        # 12 章专著源文档与 36 幅独立矢量图（详见 docs/README.md）
 │   ├── zh/                      #   中文前言、第 1～12 章与 18 幅中文矢量图
 │   └── en/                      #   英文前言、第 1～12 章与 18 幅英文矢量图
 ├── examples/                    # OpsPilot 领域契约与 6 组确定性实验（详见 examples/README.md）
-├── tests/                       # 14 项数学公式、Schema、护栏与公开仓库合规测试
+├── tests/                       # 数学公式、Schema、EPUBCheck、护栏与公开仓库合规测试套件
 ├── results/                     # 实验导出的结构化真值数据与指标速查表
-├── scripts/                     # 双语 PDF/EPUB/Web 编译引擎、矢量图与 SEO/Pages 打包脚本
+├── scripts/                     # 双语 PDF/EPUB/Web/案例库编译引擎、矢量图与 SEO/Pages 打包脚本
 ├── assets/                      # GitHub 社交分享卡片（1280×640）与三形态展示横幅
-└── .github/workflows/           # 自动 CI 测试、GitHub Pages（含 sitemap/robots/llms.txt）与 Releases
+└── .github/workflows/           # 自动 CI（含 EPUBCheck）、GitHub Pages 与 Releases 工作流
 ```
 
 ---
